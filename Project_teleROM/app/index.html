@@ -1801,13 +1801,14 @@ function renderHistory(){
   $("histFigure").innerHTML =
     (delta >= 0 ? "+" : "&minus;") + Math.abs(delta).toFixed(1) + "<small>&deg;</small>";
 
-  const between = `<b>${Math.round(p.arc)}&deg;</b> on ${esc(fmtWhen(p.at))} to ` +
-                  `<b>${Math.round(b.arc)}&deg;</b> ${esc(fmtWhen(b.at))}.`;
-  let verdict;
+  const between = `From <b>${Math.round(p.arc)}&deg;</b> (${esc(fmtWhen(p.at))}) to ` +
+                  `<b>${Math.round(b.arc)}&deg;</b> (${esc(fmtWhen(b.at))}).`;
+  let verdict, cleared = false;
   if(!noise){
     verdict = "Neither take had enough repetitions to show how much they disagreed with one " +
       "another, so there is nothing here to judge this change against.";
   } else if(Math.abs(delta) > noise){
+    cleared = true;
     verdict = `Inside those two takes the repetitions disagreed by up to <b>${noise}&deg;</b>, ` +
       `and this change is larger than that, so it is <b>not simply the spread</b>. ` +
       `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;.`;
@@ -1817,9 +1818,13 @@ function renderHistory(){
       `<b>is no larger than the measurement's own spread</b>. Film more repetitions, ` +
       `or wait &mdash; a week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;.`;
   }
-  $("histWhy").innerHTML = between + "<br><br>" + verdict +
-    "<br><br>Neither number was checked against a goniometer, so this says the two takes " +
-    "differ by more than the takes wobble &mdash; not that the knee has truly gained that much.";
+  // The goniometer caveat only qualifies a change that cleared the spread. Saying
+  // "the two takes differ by more than the takes wobble" under a verdict that they
+  // do not was a contradiction on screen (fixed 2026-12-03).
+  $("histWhy").innerHTML = between + "<br><br>" + verdict + "<br><br>" + (cleared
+    ? "Neither number was checked against a goniometer, so this says the two takes " +
+      "differ by more than the takes wobble &mdash; not that the knee has truly gained that much."
+    : "Neither number was checked against a goniometer.");
 }
 
 $("histClear").addEventListener("click", () => {

@@ -811,3 +811,38 @@ reason. Testing on other people is now on the deck's "Next" list. Cache `telerom
 Deck Version 61: slide 18 has a fourth screen (the close-up warning), slide 19 shows the
 six checks and both refusals (front-on and close-up), slide 23 moves close-ups to
 "Settled" and adds "Test the close-up rule on other people".
+
+## 2026-12-03 — The same clip does not always give the same answer
+
+Found while capturing the History screen for the deck. The example clip, measured at 44–47°
+on every run the day before, came back refused ("Your upper body was not in the picture").
+
+The app measures a file by **playing** it and taking whatever frames the pose model has time
+for. A slower or busier machine gets fewer frames. The example clip through the same headless
+browser, the only difference being how fast it played:
+
+| playback | frames measured | result |
+|---|---|---|
+| 0.1× (time for nearly every frame) | 368, 374 | 47°, 45° |
+| 0.4× | 88, 137 | **refused**, 48° |
+| 1× on CPU | 52, 57 | 42°, **31°** |
+
+Two things go wrong with fewer frames. The ends of each repetition get skipped, so the range
+shrinks (47° became 31°). And the rule that picks the exercised leg can pick the **far** leg:
+the refused run chose the left leg by ankle travel, the left shoulder and hip are hidden behind
+the body, and the upper-body check judged the tracker's guess at them (72° lean, against 14°
+on the right). The refusal the day the History screen was first captured was the server under
+load from other users.
+
+So far the 44–47° quoted for this clip holds only when nearly every frame is measured. On a
+slow phone the answer can change from one try to the next. Not yet fixed. The fix proposed:
+step through an uploaded file frame by frame instead of playing it, and on the live camera
+refuse a take when too few frames were measured for its length.
+
+The History screen on slide 3 was captured with each take in a fresh browser at 0.08×, all
+three takes giving their expected verdict at the first attempt.
+
+Two wording faults on the History screen, fixed the same day: "45° on today 11:37" now reads
+"From 45° (today 11:37)", and the closing sentence "this says the two takes differ by more
+than the takes wobble" was shown even under the verdict that they do **not**. It is now shown
+only when the change clears the spread. Cache `telerom-v15`.
