@@ -188,7 +188,7 @@ script that leaves out the example clip (footage with a face), old backups and t
 script, and takes server names and folder paths out of these notes. GitHub Pages serves
 it over https, so the camera works on a phone:
 
-https://shinnew9.github.io/CSE498_AI-Healthcare-Robotics/Project_teleROM/
+https://shinnew9.github.io/CSE498_AI-Healthcare-Robotics/Project_teleROM/app/
 
 ## Size
 

@@ -1,0 +1,5 @@
+clip,near_leg,frames,usable,usable_pct,knee_conf_near,knee_conf_far,p5,p95,arc,min,max,n_ext_reps,n_flex_reps
+LeftHorizontal,R,285,261,91.6,9.54,8.1,,,,,,,
+LeftVertical,L,255,254,99.6,11.03,6.82,,,,,,,
+RightHorizontal,R,158,102,64.6,9.74,8.9,,,,,,,
+RightVertical,L,173,169,97.7,11.05,3.94,,,,,,,

@@ -1,0 +1,38 @@
+samples 78156   subjects 30   features 11
+baseline (predict the mean error for everything): MAE = 15.46 deg
+
+grouped 5-fold CV (subject-disjoint):  MAE = 7.75 deg   R2 = 0.718
+corr(predicted, actual) = 0.848
+
+### coverage-risk: keep only the clips with the lowest predicted error
+  keep      n   mean err    median      p95  % within 5 deg
+------------------------------------------------------------
+  100%  78156      20.2d     13.4d    67.0d             24%
+   90%  70340      15.2d     11.4d    41.8d             26%
+   80%  62524      12.6d      9.8d    33.3d             30%
+   70%  54709      10.7d      8.3d    28.1d             33%
+   60%  46893       9.2d      7.1d    24.6d             38%
+   50%  39078       7.9d      6.1d    21.8d             43%
+   40%  31262       6.9d      5.1d    19.4d             49%
+   30%  23446       5.9d      4.3d    16.9d             55%
+   20%  15631       5.0d      3.5d    14.5d             62%
+   10%   7815       3.9d      2.6d    11.9d             72%
+
+### permutation importance (MAE increase when the feature is shuffled)
+  rom_measured_2d            6.42 deg
+  mm_prox                    2.75 deg
+  mm_dist                    2.17 deg
+  limb_len_ratio             1.67 deg
+  cv_dist                    1.63 deg
+  cv_prox                    1.22 deg
+  n_frames                   1.10 deg
+  hipw_over_torso            0.72 deg
+  shoulderw_over_torso       0.63 deg
+  cv_shoulderw               0.50 deg
+  cv_hipw                    0.44 deg
+
+saved -> results_full/coverage_risk.png , coverage_risk.json
+
+### ablation: drop rom_measured_2d
+  MAE = 9.69 deg   R2 = 0.558   corr = 0.748
+  keep best 20%: mean err 6.4 deg, 53% within 5 deg

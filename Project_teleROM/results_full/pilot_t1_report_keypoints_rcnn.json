@@ -1,0 +1,180 @@
+[
+ {
+  "clip": "FrameIn_LeftVertical",
+  "frames": 349,
+  "frames_before_trim": 385,
+  "seated_window_s": [
+   0.0,
+   23.2
+  ],
+  "view": "side",
+  "intended": "leg kept in frame",
+  "exercised_leg": "L",
+  "ankle_travel": {
+   "L": 1.36,
+   "R": 0.13
+  },
+  "ankle_separation_thighs": 0.52,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": 78.4,
+   "R": 58.1
+  },
+  "leg_chosen_by": "knee arc",
+  "leg_used": "L",
+  "hip_confident_frames": 103,
+  "hip_confident_pct": 29.5,
+  "hip_pin_scatter_thighs": 0.02,
+  "hip_pinned": true,
+  "usable_pct": 99.1,
+  "shank_over_thigh": 1.22,
+  "limb_plausible": true,
+  "p5": 14.4,
+  "p95": 87.1,
+  "arc": 72.6,
+  "n_extensions": 10,
+  "n_flexions": 9,
+  "extension_ends": [
+   8.2,
+   17.7,
+   14.4,
+   6.0,
+   19.6,
+   16.9,
+   19.4,
+   20.0,
+   12.2,
+   20.0
+  ],
+  "flexion_ends": [
+   87.1,
+   81.4,
+   64.5,
+   82.6,
+   81.9,
+   87.1,
+   84.2,
+   82.7,
+   85.7
+  ],
+  "rep_spread_extension": 4.9,
+  "rep_spread_flexion": 6.5,
+  "verdict": "measurable"
+ },
+ {
+  "clip": "FrameIn_RightVertical",
+  "frames": 366,
+  "frames_before_trim": 427,
+  "seated_window_s": [
+   0.0,
+   24.3
+  ],
+  "view": "side",
+  "intended": "leg kept in frame",
+  "exercised_leg": "R",
+  "ankle_travel": {
+   "L": 1.33,
+   "R": 1.15
+  },
+  "ankle_separation_thighs": 0.34,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": 38.8,
+   "R": null
+  },
+  "leg_chosen_by": "ankle travel",
+  "leg_used": "L",
+  "hip_confident_frames": 28,
+  "hip_confident_pct": 7.7,
+  "hip_pin_scatter_thighs": 0.3,
+  "hip_pinned": true,
+  "usable_pct": 95.1,
+  "shank_over_thigh": 1.52,
+  "limb_plausible": true,
+  "p5": 21.7,
+  "p95": 79.7,
+  "arc": 58.0,
+  "n_extensions": 9,
+  "n_flexions": 9,
+  "extension_ends": [
+   16.7,
+   24.1,
+   19.5,
+   22.1,
+   23.7,
+   21.7,
+   21.5,
+   22.0,
+   17.9
+  ],
+  "flexion_ends": [
+   77.1,
+   76.4,
+   81.8,
+   78.2,
+   78.3,
+   78.3,
+   77.7,
+   78.9,
+   78.5
+  ],
+  "rep_spread_extension": 2.4,
+  "rep_spread_flexion": 1.4,
+  "verdict": "measurable"
+ },
+ {
+  "clip": "FrameOut_RightVertical",
+  "frames": 228,
+  "frames_before_trim": 274,
+  "seated_window_s": [
+   0.0,
+   15.1
+  ],
+  "view": "side",
+  "intended": "leg allowed to leave",
+  "exercised_leg": "R",
+  "ankle_travel": {
+   "L": 0.6,
+   "R": 0.83
+  },
+  "ankle_separation_thighs": 0.24,
+  "legs_merged": true,
+  "tracker_found_the_moving_leg": false,
+  "knee_arc_per_leg": {
+   "L": 59.6,
+   "R": 56.4
+  },
+  "leg_chosen_by": "ankle travel",
+  "leg_used": "R",
+  "hip_confident_frames": 69,
+  "hip_confident_pct": 30.3,
+  "hip_pin_scatter_thighs": 0.28,
+  "hip_pinned": true,
+  "usable_pct": 76.3,
+  "shank_over_thigh": 0.99,
+  "limb_plausible": true,
+  "p5": 47.7,
+  "p95": 99.1,
+  "arc": 51.4,
+  "n_extensions": 4,
+  "n_flexions": 5,
+  "extension_ends": [
+   30.6,
+   60.2,
+   54.7,
+   49.1
+  ],
+  "flexion_ends": [
+   81.9,
+   78.6,
+   81.4,
+   82.1,
+   105.9
+  ],
+  "rep_spread_extension": 11.1,
+  "rep_spread_flexion": 10.1,
+  "verdict": "both chains on one leg -- the arc belongs to the leg that did not move"
+ }
+]

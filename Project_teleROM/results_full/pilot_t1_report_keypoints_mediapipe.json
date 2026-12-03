@@ -1,0 +1,260 @@
+[
+ {
+  "clip": "FrameIn_LeftVertical",
+  "frames": 283,
+  "frames_before_trim": 379,
+  "seated_window_s": [
+   4.3,
+   23.4
+  ],
+  "view": "side",
+  "intended": "leg kept in frame",
+  "exercised_leg": "L",
+  "ankle_travel": {
+   "L": 1.78,
+   "R": 5.03
+  },
+  "ankle_separation_thighs": 1.46,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": 48.7,
+   "R": 70.9
+  },
+  "leg_chosen_by": "knee arc",
+  "leg_used": "R",
+  "hip_confident_frames": 283,
+  "hip_confident_pct": 100.0,
+  "hip_pinned": false,
+  "usable_pct": 100.0,
+  "shank_over_thigh": 1.04,
+  "limb_plausible": true,
+  "p5": 3.9,
+  "p95": 47.9,
+  "arc": 44.1,
+  "n_extensions": 16,
+  "n_flexions": 18,
+  "extension_ends": [
+   0.3,
+   4.6,
+   0.8,
+   19.2,
+   6.5,
+   9.7,
+   6.0,
+   3.5,
+   13.1,
+   12.0,
+   6.9,
+   6.9,
+   5.2,
+   14.1,
+   14.4,
+   6.4
+  ],
+  "flexion_ends": [
+   21.3,
+   29.3,
+   48.1,
+   35.7,
+   41.6,
+   48.8,
+   30.6,
+   33.6,
+   34.6,
+   27.5,
+   37.3,
+   28.3,
+   38.1,
+   39.2,
+   48.7,
+   104.0,
+   58.5,
+   115.9
+  ],
+  "rep_spread_extension": 5.1,
+  "rep_spread_flexion": 24.5,
+  "verdict": "measurable"
+ },
+ {
+  "clip": "FrameIn_RightVertical",
+  "frames": 206,
+  "frames_before_trim": 412,
+  "seated_window_s": [
+   10.7,
+   24.3
+  ],
+  "view": "side",
+  "intended": "leg kept in frame",
+  "exercised_leg": "R",
+  "ankle_travel": {
+   "L": 1.81,
+   "R": 1.79
+  },
+  "ankle_separation_thighs": 0.45,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": 40.1,
+   "R": 63.4
+  },
+  "leg_chosen_by": "knee arc",
+  "leg_used": "R",
+  "hip_confident_frames": 206,
+  "hip_confident_pct": 100.0,
+  "hip_pinned": false,
+  "usable_pct": 100.0,
+  "shank_over_thigh": 0.88,
+  "limb_plausible": true,
+  "p5": 3.6,
+  "p95": 55.6,
+  "arc": 52.0,
+  "n_extensions": 10,
+  "n_flexions": 9,
+  "extension_ends": [
+   14.9,
+   32.1,
+   10.5,
+   9.4,
+   4.4,
+   17.6,
+   1.1,
+   10.9,
+   4.9,
+   2.4
+  ],
+  "flexion_ends": [
+   50.8,
+   70.0,
+   51.2,
+   57.9,
+   46.3,
+   43.1,
+   53.8,
+   58.1,
+   51.8
+  ],
+  "rep_spread_extension": 8.7,
+  "rep_spread_flexion": 7.4,
+  "verdict": "measurable"
+ },
+ {
+  "clip": "FrameOut_LeftVertical",
+  "frames": 345,
+  "frames_before_trim": 364,
+  "seated_window_s": [
+   0.0,
+   23.0
+  ],
+  "view": "side",
+  "intended": "leg allowed to leave",
+  "exercised_leg": "L",
+  "ankle_travel": {
+   "L": 1.21,
+   "R": 0.87
+  },
+  "ankle_separation_thighs": 0.47,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": 72.6,
+   "R": 69.5
+  },
+  "leg_chosen_by": "ankle travel",
+  "leg_used": "L",
+  "hip_confident_frames": 345,
+  "hip_confident_pct": 100.0,
+  "hip_pinned": false,
+  "usable_pct": 100.0,
+  "shank_over_thigh": 0.95,
+  "limb_plausible": true,
+  "p5": 11.3,
+  "p95": 82.6,
+  "arc": 71.2,
+  "n_extensions": 10,
+  "n_flexions": 10,
+  "extension_ends": [
+   11.3,
+   23.4,
+   13.2,
+   14.9,
+   12.0,
+   6.7,
+   9.9,
+   12.5,
+   14.0,
+   12.8
+  ],
+  "flexion_ends": [
+   83.5,
+   76.6,
+   78.1,
+   81.6,
+   83.6,
+   79.5,
+   81.9,
+   82.0,
+   84.6,
+   33.5
+  ],
+  "rep_spread_extension": 4.1,
+  "rep_spread_flexion": 14.5,
+  "verdict": "measurable"
+ },
+ {
+  "clip": "FrameOut_RightVertical",
+  "frames": 231,
+  "frames_before_trim": 274,
+  "seated_window_s": [
+   0.0,
+   15.3
+  ],
+  "view": "side",
+  "intended": "leg allowed to leave",
+  "exercised_leg": "R",
+  "ankle_travel": {
+   "L": 0.65,
+   "R": 1.39
+  },
+  "ankle_separation_thighs": 0.36,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": 53.9,
+   "R": 63.3
+  },
+  "leg_chosen_by": "ankle travel",
+  "leg_used": "R",
+  "hip_confident_frames": 231,
+  "hip_confident_pct": 100.0,
+  "hip_pinned": false,
+  "usable_pct": 100.0,
+  "shank_over_thigh": 1.02,
+  "limb_plausible": true,
+  "p5": 15.0,
+  "p95": 72.7,
+  "arc": 57.8,
+  "n_extensions": 7,
+  "n_flexions": 6,
+  "extension_ends": [
+   17.2,
+   17.1,
+   25.5,
+   27.3,
+   23.7,
+   33.2,
+   1.9
+  ],
+  "flexion_ends": [
+   61.8,
+   63.9,
+   69.9,
+   66.1,
+   82.7,
+   65.1
+  ],
+  "rep_spread_extension": 9.3,
+  "rep_spread_flexion": 6.9,
+  "verdict": "measurable"
+ }
+]

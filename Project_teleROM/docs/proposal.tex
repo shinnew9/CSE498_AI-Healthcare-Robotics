@@ -1,0 +1,401 @@
+%==============================================================
+%  CSE 498 --- Project Proposal
+%  "Knowing When the Measurement Is Wrong"
+%  Compile with pdfLaTeX on Overleaf.
+%
+%  Optional: upload coverage-risk.png next to this
+%  file and the figure in Section 3.3 appears automatically.
+%  Without it the document still compiles.
+%==============================================================
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% --- shorthands ---------------------------------------------
+\newcommand{\dg}{\ensuremath{^\circ}}
+\newcommand{\yes}{\textcolor{sea}{\ding{51}}}
+\newcommand{\no}{\textcolor{rust}{\ding{55}}}
+\definecolor{sea}{HTML}{1F6F54}
+\definecolor{rust}{HTML}{B24A20}
+\definecolor{ink}{HTML}{16212B}
+\definecolor{panel}{HTML}{F0EEE7}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% a lightweight call-out box, no extra packages needed
+\newcommand{\keypoint}[1]{%
+  \par\medskip\noindent
+  \colorbox{panel}{\parbox{\dimexpr\linewidth-2\fboxsep}{\medskip#1\medskip}}%
+  \par\medskip}
+
+\setlist[enumerate]{itemsep=3pt, topsep=4pt}
+\setlist[itemize]{itemsep=3pt, topsep=4pt}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% --- title ---------------------------------------------------
+\title{\vspace{-2.6em}
+  \textbf{Knowing When the Measurement Is Wrong}\\[0.35em]
+  \large A capture-validity layer for video-based joint range-of-motion\\
+  assessment in orthopedic telemedicine}
+\author{Your Name \\ \small CSE 498 --- AI, Healthcare and Robotics $\cdot$ Prof.\ Chuah $\cdot$ Individual project}
+\date{\small Proposal, 13 October 2026 \quad$\cdot$\quad Class ends 5 December 2026 (7 weeks 4 days)}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+%==============================================================
+\section{Problem}
+
+Post-operative orthopedic follow-up is dominated by one number: \textbf{joint range of motion (ROM)}.
+It is a decision threshold, not a descriptive statistic. After total knee arthroplasty, failure to
+regain flexion by the expected point can trigger intervention. A measurement error of 15\dg{} can flip
+that decision.
+
+Remote measurement of ROM already works --- in the lab:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L L L@{}}
+\toprule
+\textbf{Study} & \textbf{Joint} & \textbf{Agreement} \\
+\midrule
+Teleconference goniometry & ankle, great toe & ICC 0.82--0.93 \\
+Zoom $+$ smartphone app & shoulder flexion & ICC 0.91--0.99 \\
+Virtual vs in-person goniometry & upper extremity & ICC $\ge$ 0.78 (wrist only 0.60--0.65) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Every one of those results assumes a trained measurer and a controlled recording.} In the ankle
+study the measurer had been trained by a licensed occupational therapist. When the patient films
+themselves at home, nobody has characterised what happens. A systematic review of remote ROM methods
+concludes that \emph{``there is a lack of evidence for the use of observational goniometry or visual
+estimation alone when precise measurements are required''}, and that most remote techniques
+\emph{``required the use of photographs \dots\ and the identification of landmarks (post-examination) to
+maximize accuracy.''} Surveys of clinicians working in telehealth name \textbf{camera angle, limited
+field of view and movement tracking} as their primary obstacles.
+
+So the clinical bottleneck is not measurement. It is \textbf{trust}: given a number extracted from a home
+video, the clinician has no way to know whether it reflects the patient's joint or the patient's camera
+position.
+
+\keypoint{\textbf{This project does not try to measure ROM better. It tries to know when the measurement
+is invalid, and to tell the patient how to fix it.}}
+
+\subsection*{What this is, and is not}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}c L L@{}}
+\toprule
+& \textbf{} & \textbf{} \\[-0.9em]
+\midrule
+\yes & A measuring instrument that reports its own validity & ``Flexion 105\dg{} $\pm$ 8\dg, low confidence --- refilm from the side'' \\
+\yes & Capture guidance & ``Your knee is cut off; step back and film from your left'' \\
+\no  & Not a therapy coach & It never says \emph{how to exercise} \\
+\no  & Not a diagnostic or counselling agent & It never says \emph{whether this is normal} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Clinical judgment stays with the clinician. The system's only claim is about its own numbers.
+
+%==============================================================
+\section{Why the camera angle is the core difficulty}
+
+A 3D joint angle projected onto a 2D image is foreshortened. If the plane of motion is tilted by
+$\varphi$ from the image plane, the measured angle is wrong by an amount that grows with $\varphi$. With a
+single camera there is no depth, so $\varphi$ is unknown --- and for a limb pointing directly at the
+camera the true angle is \textbf{information-theoretically unrecoverable}. No amount of modelling fixes
+that case; the correct response is to refuse to answer.
+
+There are, however, several software levers between ``ignore it'' and ``give up'':
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}c L l@{}}
+\toprule
+& \textbf{Strategy} & \textbf{Cost} \\
+\midrule
+0 & Use the 2D angle as-is (current practice) & none \\
+1 & Estimate $\varphi$ and correct geometrically & low \\
+2 & Monocular 3D pose, compute the angle in 3D & medium \\
+3 & Exploit parallax from the patient's own movement, or two recordings & low (protocol) \\
+4 & Fit a constrained body model (fixed bone lengths, joint DOF limits) & high \\
+5 & Learn the correction from (oblique view $\rightarrow$ true angle) pairs & medium \\
+6 & Abstain & none \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\keypoint{\textbf{Where each lever stops working, and where 6 becomes the right answer, has not been
+published.} Mapping that boundary is the contribution.}
+
+%==============================================================
+\section{Preliminary results (already obtained, 13 Oct)}
+
+Using \textbf{IntelliRehabDS} (Zenodo 4610859, CC-BY-4.0): 2{,}589 recordings, 30 subjects,
+9 rehabilitation gestures, Kinect v2 25-joint 3D skeletons, subjects standing / seated / in wheelchairs,
+with clinician-assigned correct/incorrect labels.
+
+Because the dataset provides \textbf{3D} joint positions, the true joint angle is computed directly, and a
+virtual camera can be rotated to any azimuth and the skeleton re-projected. This generates
+\textbf{(oblique 2D view $\rightarrow$ true 3D angle) training pairs at zero marginal cost} --- work that
+would otherwise require a motion-capture laboratory.
+
+\subsection{How fast does the measurement degrade off-axis?}
+
+All 2{,}582 usable recordings, 4{,}342 joint-recordings, 78{,}156 view-pairs. Error is measured relative to
+each recording's own best camera view; ROM is a robust 5th--95th percentile span.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L R R R R@{}}
+\toprule
+\textbf{Deviation from best view} & \textbf{mean error} & \textbf{median} & \textbf{p95} & \textbf{within clinical 5\dg} \\
+\midrule
+0\dg  & 3.4\dg  & 1.2\dg  & 14.8\dg & \textbf{78\,\%} \\
+10\dg & 6.1\dg  & 3.8\dg  & 19.3\dg & \textbf{60\,\%} \\
+20\dg & 9.6\dg  & 6.7\dg  & 26.9\dg & \textbf{37\,\%} \\
+30\dg & 13.6\dg & 9.8\dg  & 38.0\dg & \textbf{21\,\%} \\
+60\dg & 26.9\dg & 21.7\dg & 76.3\dg & 10\,\% \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\keypoint{\textbf{20\dg{} of camera misalignment halves the fraction of clinically usable measurements
+(78\,\% $\rightarrow$ 37\,\%).} Even at the ideal view only 78\,\% fall within 5\dg, a floor set by
+skeleton noise and projection loss.}
+
+A secondary finding: for these predominantly sagittal-plane movements the optimal camera sits
+\textbf{70--110\dg{} from the frontal view} --- the frontal view used for the original recordings is close
+to the worst possible one. This is itself an argument that capture guidance matters more than measurement
+technique.
+
+\subsection{Can the system detect a bad view from the 2D keypoints alone?}
+
+A regressor is given \textbf{only} features computable from the projected 2D keypoints --- what a pose
+estimator would output from the patient's single video --- and asked to predict the ROM error it is about
+to make. Ground truth is used for training and evaluation only. All 2{,}589 recordings, all 30 subjects,
+\textbf{78{,}156 view-pairs}, subject-disjoint 5-fold grouping.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L R R R@{}}
+\toprule
+& \textbf{MAE} & \textbf{$R^2$} & \textbf{corr} \\
+\midrule
+Baseline (predict the mean error for everything) & 15.46\dg & --- & --- \\
+\textbf{Model} & \textbf{7.75\dg} & \textbf{0.718} & \textbf{0.848} \\
+Model without its strongest feature & 9.69\dg & 0.558 & 0.748 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Most informative features after the measured ROM itself: the \textbf{ratio of minimum to maximum projected
+segment length} (direct evidence of foreshortening) and the \textbf{temporal coefficient of variation of
+segment length}. In 3D a bone length is constant; any variation in its projection is out-of-plane motion.
+The physics is visible in the features --- and the model survives removal of its strongest single
+predictor.
+
+\subsection{Does abstention buy clinical usability?}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L R R R@{}}
+\toprule
+\textbf{Coverage kept} & \textbf{mean error} & \textbf{median} & \textbf{within 5\dg} \\
+\midrule
+100\,\% & 20.2\dg & 13.4\dg & 24\,\% \\
+50\,\%  & 7.9\dg  & 6.1\dg  & 43\,\% \\
+20\,\%  & 5.0\dg  & 3.5\dg  & \textbf{62\,\%} \\
+10\,\%  & 3.9\dg  & 2.6\dg  & \textbf{72\,\%} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Discarding the clips the model expects to be wrong raises the clinically usable fraction from 24\,\% to
+62\,\% at 20\,\% coverage, and to 72\,\% at 10\,\%. Without the strongest feature the same operating point
+still reaches 53\,\%. In deployment a discarded clip is not lost --- it becomes a \textbf{refilm
+instruction}, so coverage is recovered on the second attempt rather than abandoned.
+
+\IfFileExists{coverage-risk.png}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{coverage-risk.png}
+\caption{Coverage--risk on all 30 subjects. Left: mean absolute ROM error against the fraction of clips
+retained; the dashed line is the clinical 5\dg{} threshold. Right: the fraction of retained clips that
+fall within it.}
+\end{figure}}{}
+
+\noindent\footnotesize\emph{Figures: \texttt{results\_full/coverage\_risk.png}; log in
+\texttt{results\_full/}. Both \S3.1 and \S3.2 are now computed on the full dataset.}\normalsize
+
+%==============================================================
+\section{Proposed features}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}c L L l@{}}
+\toprule
+& \textbf{Feature} & \textbf{What the user sees} & \textbf{Source lab} \\
+\midrule
+\textbf{F1} & Capture-validity gate & ``This clip cannot be measured --- the knee leaves frame. Film from your left side, two steps back.'' & Lab 1 \\
+\textbf{F2} & ROM with an uncertainty bound, and abstention & ``Flexion 105\dg{} $\pm$ 8\dg'' / ``not measurable'' & Lab 2 \\
+\textbf{F3} & Longitudinal change validation & ``Week 6 vs week 2: the 14\dg{} gain exceeds measurement uncertainty --- real improvement'' & Lab 3b \\
+\textbf{F4} & Learned geometric correction, benchmarked against abstention & fewer refilms for the same error level & Lab 2 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+F3 matters because between-session reliability is the weakest link in the literature (one hip study
+reports within-session agreement near perfect but between-session ICC $\approx$ 0.6), and post-operative
+decisions are made on the \textbf{trend}, not a single number.
+
+%==============================================================
+\section{Evaluation}
+
+\textbf{No new rubric is invented.} All criteria are external:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L L@{}}
+\toprule
+\textbf{Quantity} & \textbf{External standard} \\
+\midrule
+What to measure, how to document & \textbf{AO Neutral-0 method} (Ryf \& Weymann); AAOS \emph{Joint Motion: Method of Measuring and Recording} \\
+Acceptable measurement error & \textbf{5\dg}, the conventional clinical goniometry threshold \\
+Movement correctness & IntelliRehabDS clinician-assigned correct/incorrect labels \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Metrics}, each reported on its own:
+
+\begin{enumerate}
+  \item \textbf{Error budget} --- ROM error as a function of camera deviation, framing and frame rate.
+  \item \textbf{Calibration} --- correlation and MAE between predicted and actual error; reliability diagram.
+  \item \textbf{Coverage--risk} --- residual error and clinically-usable fraction as a function of abstention rate.
+  \item \textbf{Correction gain} --- reduction in refilm rate at a fixed error level (F4 vs F2 alone).
+  \item \textbf{Change detection} --- true/false positive rate for ``real improvement'' across simulated visits (F3).
+\end{enumerate}
+
+Subject-disjoint splits throughout; no subject appears in both train and test.
+
+%==============================================================
+\section{Timeline}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+\textbf{Week} & & \textbf{Deliverable} \\
+\midrule
+W1 & 10/13--10/19 & \yes\ \textbf{done} --- dataset, angle extraction, error budget, first calibration result \\
+W2 & 10/20--10/26 & Camera-deviation estimation from 2D keypoints; full 30-subject run \\
+W3 & 10/27--11/02 & Capture-validity gate (F1) with refilm reasons \\
+W4 & 11/03--11/09 & Abstention $+$ coverage--risk (F2) --- \textbf{core result complete} \\
+W5 & 11/10--11/16 & Learned correction (F4); correction vs abstention \\
+W6 & 11/17--11/23 & Longitudinal change validation (F3); VLM arm if time \\
+W7 & 11/24--11/30 & \emph{Thanksgiving --- buffer} \\
+W8 & 12/01--12/05 & Report and presentation \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\keypoint{\textbf{W1--W5 require no RGB video, no pose estimator and no large model.} The core result is
+already de-risked.}
+
+%==============================================================
+\section{Risks}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}L L@{}}
+\toprule
+\textbf{Risk} & \textbf{Mitigation} \\
+\midrule
+\textbf{No RGB video in either public dataset.} IntelliRehabDS ships depth only; KIMORE's RGB is gated behind an email request to the authors.
+& The core study needs only skeletons. A half-day self-filmed pilot (2 subjects, 5 camera angles, goniometer reference) checks that the synthetic projection study transfers to real pixels. Request to the KIMORE authors sent in parallel. \\
+\addlinespace
+Kinect skeleton is itself noisy, so ``ground truth'' is approximate
+& Report the ideal-view floor (78\,\% within 5\dg) explicitly as the noise ceiling; it bounds every claim. \\
+\addlinespace
+Dataset is rehabilitation gestures, not post-operative orthopedics
+& Stated as a limitation; the method is dataset-agnostic and clinical validation in the target population is future work. \\
+\addlinespace
+VLM component fails to estimate angles
+& Expected. The VLM is given only the \emph{usability judgment}, never the angle. A negative result there is still a reportable comparison. \\
+\addlinespace
+Subsample could weaken generalisation
+& Resolved --- the calibration result is on all 30 subjects, 78{,}156 view-pairs, subject-disjoint. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+%==============================================================
+\section{Relation to the course}
+
+Stated honestly:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+& \textbf{Contribution} \\
+\midrule
+\textbf{Lab 2} \newline (ReVA VQA)
+& \textbf{Central.} The evaluation discipline is lifted directly --- the Lab 2 scorer had to \emph{``report completion separately from accuracy''}, and the coverage--risk analysis here is that same separation with one change: an abstention is no longer automatically counted as wrong. LoRA fine-tuning and the 11\,GB-GPU workflow carry over to the optional VLM arm. \\
+\addlinespace
+\textbf{Lab 3b} \newline (counselling trainer)
+& \textbf{F3 only.} What transfers is the cross-session state design --- the persisted object changes from a patient persona to a measurement history. \\
+\addlinespace
+\textbf{Lab 1} \newline (object detection)
+& \textbf{Weak without RGB.} Frame-coverage checks apply; open-vocabulary detection of support objects (strap, chair, assisting hand --- distinguishing active from active-assisted ROM) is a genuine use but requires the self-filmed pilot. \\
+\addlinespace
+\textbf{New skills}
+& Pose estimation and projective geometry are not from the course and are budgeted as learning time in W2--W3. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The assigned reading connects directly. DRAGON, GuideNav and Guide-LLM all concern AI compensating for
+what a body cannot do, and all three share the failure this project targets: \textbf{Guide-LLM raises a
+false hazard alarm in one case out of three and never computes its own precision; DRAGON's VQA answers
+``far'' or ``close'' with no depth and never abstains.} \emph{More than Decision Support} (CHI '26)
+documents the patient side of the longitudinal clinic-to-home gap; this project addresses the clinician
+side of the same gap.
+
+%==============================================================
+\section{Deliverables}
+
+\begin{itemize}
+  \item Reproducible pipeline (\texttt{src/}), subject-disjoint evaluation, pinned environment.
+  \item Error-budget table and coverage--risk curves on all 30 subjects.
+  \item Report in the course format, and a presentation.
+  \item The (oblique view $\rightarrow$ true angle) pair set released as a derived artifact, licence permitting.
+\end{itemize}
+
+%==============================================================
+\section*{References}
+\small
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+  \item Capecci M.\ et al. The KIMORE Dataset. \emph{IEEE TNSRE} 27(7):1436--1448, 2019.
+  \item IntelliRehabDS --- A dataset of physical rehabilitation movements. Zenodo 4610859, CC-BY-4.0.
+  \item Ryf C., Weymann A. \emph{Range of Motion --- AO Neutral-0 Method.} Thieme, 1999.
+  \item AAOS. \emph{Joint Motion: Method of Measuring and Recording.} 1965.
+  \item Considerations surrounding remote medicolegal assessments: a systematic search and narrative synthesis of the range of motion literature. PMC9291801.
+  \item Agreement and concurrent validity between telehealth and in-person diagnosis of musculoskeletal conditions: a systematic review. PMC11177434.
+  \item Validity and Reliability of Teleconference-Based Goniometry for Ankle and Great Toe ROM. PMC12064147.
+  \item Reliability Analysis of In-person and Virtual Goniometric Measurements of the Upper Extremity. PMC10399114.
+  \item Technologies to Support Assessment of Movement During Video Consultations: Exploratory Study.
+  \item Liu S.\ et al. DRAGON: A Dialogue-Based Robot for Assistive Navigation with Visual Language Grounding. \emph{IEEE RA-L}, 2024.
+  \item Hwang H.\ et al. GuideNav: User-Informed Development of a Vision-Only Robotic Navigation Assistant for Blind Travelers. \emph{HRI}, 2026.
+  \item Song S.\ et al. Guide-LLM: An Embodied LLM Agent and Text-Based Topological Map. arXiv:2410.20666.
+  \item Cao Y.\ et al. More than Decision Support. \emph{CHI}, 2026.
+\end{enumerate}
+
+\end{document}

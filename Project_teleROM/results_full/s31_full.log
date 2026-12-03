@@ -1,0 +1,35 @@
+recordings used: 2582   joint-recordings kept: 4342   rows: 78156
+
+### which camera azimuth is actually best?  (0deg = the Kinect's own frontal view)
+    0deg    127  ( 2.9%)  #
+   10deg    139  ( 3.2%)  #
+   20deg    171  ( 3.9%)  ##
+   30deg    191  ( 4.4%)  ##
+   40deg    198  ( 4.6%)  ##
+   50deg    188  ( 4.3%)  ##
+   60deg    217  ( 5.0%)  ##
+   70deg    352  ( 8.1%)  ####
+   80deg    404  ( 9.3%)  #####
+   90deg    450  (10.4%)  ######
+  100deg    419  ( 9.6%)  #####
+  110deg    329  ( 7.6%)  ####
+  120deg    247  ( 5.7%)  ###
+  130deg    194  ( 4.5%)  ##
+  140deg    137  ( 3.2%)  #
+  150deg    151  ( 3.5%)  ##
+  160deg    187  ( 4.3%)  ##
+  170deg    241  ( 5.6%)  ###
+
+### ROM error vs deviation from that recording's best camera view
+ deviation      n     mean   median      p95    <=5deg  <=10deg
+--------------------------------------------------------------
+       0deg   4342     3.4d     1.2d    14.8d       78%      90%
+      10deg   8684     6.1d     3.8d    19.3d       60%      82%
+      20deg   8684     9.6d     6.7d    26.9d       37%      69%
+      30deg   8684    13.6d     9.8d    38.0d       21%      51%
+      40deg   8684    17.8d    13.5d    51.9d       15%      35%
+      50deg   8684    22.3d    17.6d    64.1d       12%      25%
+      60deg   8684    26.9d    21.7d    76.3d       10%      21%
+      70deg   8684    31.1d    25.7d    81.6d        9%      18%
+      80deg   8684    34.4d    28.8d    88.0d        8%      16%
+      90deg   4342    35.8d    30.0d    92.0d        8%      16%

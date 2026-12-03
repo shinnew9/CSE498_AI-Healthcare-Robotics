@@ -1,221 +1,91 @@
-# The app
+# teleROM
 
-One static page. Film one leg from the side; it says whether the recording can be
-measured, and only then gives an angle.
+After knee surgery, a patient's recovery is tracked by how far the knee bends and straightens,
+which is called its range of motion. A clinic measures it with a protractor-like tool. teleROM
+asks whether a phone video the patient films at home can stand in for that visit, and
+answers with an app that measures the knee from the video **and refuses to give a number when
+the recording cannot support one**.
 
-It is the capture-validity layer from `docs/PROPOSAL.md` §1, made usable:
+CSE 498, AI, Healthcare and Robotics (Prof. Chuah), fall 2026. It is also the basis of a Lee
+Family AI Challenge entry.
 
-> ✅ A measuring instrument that reports its own validity
-> ✅ Capture guidance — *"Your knee is cut off; step back and film from your left"*
+## Try the app
 
-Nothing leaves the device. The pose model runs in the browser.
+**https://shinnew9.github.io/CSE498_AI-Healthcare-Robotics/Project_teleROM/app/**
 
-## The screens
+It opens on a phone or a laptop. Sit side-on to the camera and bend and straighten one knee a
+few times. The pose model runs inside the browser, so the video never leaves the device. The
+code is in [`app/`](app/), and [`app/README.md`](app/README.md) explains every check it makes.
 
-Four tabs, and no home screen behind them. There was one for a day: two cards, *On your own* and
-*With your clinician*, which went to the same two places as the first two tabs -- the same job
-offered twice, with the bottom half of the screen empty to prove it. The tab bar won that
-argument, because it is always on screen and costs no taps.
+## What the project found
 
-| tab | what it is |
+1. **The camera angle matters more than people expect.** Real 3D recordings of people doing
+   rehabilitation exercises were viewed again from eighteen directions around them, and the
+   knee angle was measured each time. Turning the camera by less than you would turn a chair
+   is already enough to push many measurements outside what a clinician would accept.
+   [`docs/SIMULATED-CAMERA.md`](docs/SIMULATED-CAMERA.md) explains how this was done. It uses
+   real measured joints only, with no virtual scene and no rendered images.
+2. **Real video fails in ways that study cannot show.** On self-filmed phone video the ankle
+   leaves the picture, the two legs get mixed up when they overlap, and with the upper body cut
+   off the tracker puts the hip on the thigh. Each of these gives a wrong angle that still looks
+   believable, so the viewing-angle study is a best case.
+3. **The pose model's own confidence score does not say when it is wrong.** It gave low scores
+   to correct joints and high scores to misplaced ones. So the app judges a recording by its
+   geometry: whether the joints stayed in the picture, whether the leg has the shape of a leg,
+   whether the upper body is in shot, and whether the knee actually moved.
+
+Not yet done: no measurement has been compared with a clinician's protractor, and the
+self-filmed pilot is one person in one room. The app reports when repetitions agree with each
+other, never that its angle is the true angle.
+
+## What is in here
+
+| | |
 |---|---|
-| **Measure** | the claim, the privacy line, and the one question left: camera, a file you filmed, or the example clip |
-| **Call** | the clinician call, patient side or clinician side |
-| **History** | every take kept on this device, and whether the change between two of them clears their own spread -- **F3** |
-| **Guide** | the warnings, what this is and is not, how to film it |
+| [`app/`](app/) | the app: one web page, with the pose model in `app/vendor/` |
+| [`src/`](src/) | the analysis, numbered in the order it was done (see below) |
+| [`docs/`](docs/) | the proposal, the report draft, status notes and figures |
+| [`results/`](results/), [`results_full/`](results_full/) | outputs: a small test run, then the full run |
+| [`data/raw/pilot_t0/`](data/raw/pilot_t0/), [`data/raw/pilot_t1/`](data/raw/pilot_t1/) | the two self-filmed pilots: session logs, hand-marked angles and tracked joint positions (no video) |
+| [`data/derived/`](data/derived/) | joint positions the app itself saw on the pilot recordings |
 
-**History is the one that was missing.** The result screen ends by telling you to treat the angle
-as a figure to watch over weeks, and it was saying that inside an app with no store of any kind:
-every take was measured and thrown away. Takes the app refused are kept alongside the measured
-ones, because a history that drops them flatters the app, and the pattern in the refusals is the
-useful half for a clinician. It is `localStorage`, so it is this browser on this device and
-nowhere else -- not the clinician's screen, not a server.
+The scripts in `src/`, roughly:
 
-The change it reports is judged against the disagreement *between repetitions inside the two
-takes*, which is the only uncertainty this app has measured. It is not a validated error bar, and
-the wording never claims it is: a change that clears it is "not simply the spread", never "a real
-improvement".
+| | |
+|---|---|
+| 01–05, 13–18 | the viewing-angle study on public 3D datasets: error against camera angle, predicting the error, refusing the worst recordings |
+| 06, 08–12, 28–32 | the self-filmed pilots: printable angle board, face blurring, tracking, framing checks, comparing pose models, face scan |
+| 21–27 | the same measurement on a public rehabilitation video dataset, and pose models compared head to head |
+| 19, 33 | figures |
+| 20 | asking a vision-language model to judge recordings |
+| 34–36 | screenshots of the app, and the upper-body check |
+| 37, 38 | making the public copy of this folder in the class repository |
 
-A result never asserts a check it did not reach. When a take is refused early -- too short, or
-nobody in shot -- the checks that were never tested say *not checked* rather than passing or
-failing from an unset field.
+## What is not in here
 
-## Run it
+| | why | where to get it |
+|---|---|---|
+| the pilot videos | they show the author's face | not shared |
+| IntelliRehabDS | public dataset, CC-BY-4.0 | Zenodo record 4610859 |
+| UI-PRMD | public dataset | from its authors at the University of Idaho |
+| REHAB24-6 | public dataset, CC-BY-NC-4.0 | Zenodo record 13305826 |
+| YOLOv8 pose weights | model files | Ultralytics downloads them on first use |
+| MediaPipe pose landmarker (heavy) | model file | Google's MediaPipe model page; put it in `models/` |
 
-Needs a web server, because the camera only works in a secure context and ES modules
-do not load from `file://`. `localhost` counts as secure, so this is enough on a laptop:
+Put the datasets under `data/raw/` with the folder names above.
+
+## Run
+
+```bash
+python3 -m venv rom && rom/bin/pip install -r requirements.txt
+```
+
+```bash
+rom/bin/python src/02_error_vs_viewpoint.py data/raw/IntelliRehabDS results/error_vs_viewpoint.csv
+```
+
+To run the app locally, serve the folder and open `http://localhost:8000`:
 
 ```bash
 cd app && python3 -m http.server 8000
 ```
-
-Then open `http://localhost:8000`.
-
-On a phone it needs real https. GitHub Pages serves this folder as-is with no build step.
-Without https the camera fails and the app says so; **Use a video I filmed** still works
-everywhere, including from `localhost`.
-
-## It installs as an app
-
-`manifest.webmanifest` and `sw.js` make it a PWA. Chrome and Edge offer **Install** in the
-address bar; Safari offers **Add to Home Screen**. Installed, it opens in its own window with
-no address bar, and the worker keeps the shell and the 9 MB model, so it opens again with the
-network off. The layout is an app shell -- a bar, one scrolling region, three tabs -- and it
-holds itself to phone width on a wide screen, so a screenshot taken on a laptop is a
-screenshot of the same app. `SCREENSHOTS.md` is the runbook for capturing those for a deck.
-
-The worker is network-first for the page and cache-first for everything else, so an edit to
-`index.html` shows up on reload while the model is never fetched twice.
-
-`DEMO.md` has the runbook for presenting it and the steps for publishing it.
-
-## It needs no network
-
-`vendor/` holds the pose library, the WASM and the 9 MB model. The page loads them from
-there if they are present and from the CDN if they are not, so a checkout with `vendor/`
-works with the cable pulled out. Nothing is uploaded in either case — the video never
-leaves the device.
-
-`sample/clip.mp4` is optional. When it is there the page offers **Use the example clip**;
-when it is not, that button never appears. It is gitignored, because it is footage of a
-person and a public repo publishes it permanently.
-
-## What it checks
-
-Live, while you film **and while you record**, and while a clip you already filmed plays
-through — one instruction at a time, because a person can only act on one. The warning is a
-coloured band across the top of the picture, with a chip per joint (hip, knee, ankle, toe)
-marking in / on-the-edge / out, and every warning is logged with a timestamp and shown again
-on the result screen:
-
-| | |
-|---|---|
-| no pose at all | *No one in shot.* |
-| hip→shoulder line leaning more than 60° from upright | *Step back — your upper body has to be in shot.* |
-| hip, knee or ankle over the edge | *Your ankle is out of shot.* |
-| lower leg / thigh outside 0.55–1.75 | *Step back* (torso cut off) or *turn side-on* (leg pointing at the lens) |
-| ankles on top of each other | *Your two legs are on top of each other.* |
-| any joint within 3% of an edge | *You are right on the edge of the frame.* |
-
-Record unlocks only after the framing has held good for a second, so you cannot start a
-take the app already knows it cannot measure.
-
-After filming — the measurement, then six checks, then the two end frames with the
-skeleton drawn on them.
-
-## Where the numbers come from
-
-Every threshold is carried over from the python, so the app and the report cannot drift:
-
-| | | |
-|---|---|---|
-| `MARGIN_PX` 20, `TIGHT_FRAC` 0.03 | frame edges | `src/28_framing_check.py` |
-| `MERGE_FRAC` 0.30 | ankles closer than this share of a thigh = one leg tracked | `src/29_pilot_t1_report.py` |
-| `PLAUSIBLE` 0.55–1.75 | shank/thigh in the image, for a real leg | `src/29` |
-| `MIN_ARC` 15° | below this the knee did not do a repetition | `src/28` |
-| `TORSO_TILT` 60° | hip→shoulder line further than this from upright = upper body not in shot | `src/36_torso_tilt.py` |
-| median filter 5, prominence `max(8, 0.25·arc)` | repetition finding | `src/29` |
-
-Three places where the app deliberately departs from `src/29`, each for a reason the
-project established:
-
-1. **No confidence gate.** MediaPipe scored the knee 0.05 and the ankle 0.12 on
-   self-filmed video while the positions were right. Gating on that throws away good
-   measurements and keeps bad ones, so the checks here are geometric only.
-2. **`MOVER` (1.2 thigh-lengths of ankle travel) is not a gate.** It picks which leg
-   moved, which is what `src/29` uses it for. As a measurability gate it implies an arc
-   of about 74°, which would reject the entire clinically interesting range. The arc is
-   gated directly instead.
-3. **Legs-told-apart is judged at the 95th percentile, not the mean.** In a seated
-   extension both ankles genuinely meet under the chair at the bent end of every
-   repetition. A mean condemns the exercise for doing what it is meant to do.
-Those three are departures. A fourth change was made in both places at once, so the app
-and `src/29` still agree:
-
-4. **The exercised leg is picked by knee angle where that is trustworthy, and by ankle
-   travel where it is not.** `src/28` defines the worked leg as the one whose knee angle
-   moves; `src/29` used how far the ankle travels. Ankle travel is confounded by the body
-   shifting on the chair and by the planted foot sliding, and against the clip filenames
-   it is right on two of five side-view takes where the knee-angle rule is right on four.
-   But the knee angle hinges on the hip, which is the broken part on the YOLO and R-CNN
-   runs: there both legs produce a similar meaningless arc and a degree or two flips the
-   choice. So the arc decides only when the winning limb is leg-shaped and its arc is at
-   least a quarter larger than the other leg's; otherwise ankle travel, which uses no hip
-   at all, decides. `src/29` was changed to match on 2026-11-30 and one stored result
-   moved — see the session log.
-
-## Is the port right
-
-`verify_port.py` transcribes the JavaScript back into python and runs it over the
-MediaPipe keypoints the deck's one successful measurement came from.
-
-```bash
-rom/bin/python app/verify_port.py
-```
-
-On `FrameOut_RightVertical` it gives **5 repetitions, 25.5° to 75.3°, arc 49.8°,
-shank/thigh 1.04**, against the deck's 5 repetitions, 21.5° to 72.8°, arc 51.3°,
-shank/thigh 1.02. Same leg, same repetition count, within a couple of degrees. The gap
-is the confidence gate and the in-shot filter, both listed above.
-
-## What it cannot do yet
-
-**Close-ups are now caught; the general problem is not.** The deck's failures were close-up
-takes with the upper body cut off. The length check could not see them, because a misplaced
-hip still comes out a plausible length. What does give them away is the line from hip to
-shoulder: with no upper body in the picture the tracker puts the shoulder beside the hip, so
-that line lies nearly flat instead of upright. The sixth check refuses a take when it leans
-more than 60° from upright. On the ten pilot recordings it refuses all three close-ups, and
-no other recording switches between measured and refused.
-
-That threshold was chosen by looking at the same ten recordings, so it is not yet tested:
-one person, one room, one chair. Someone leaning far back, or lying down, would be refused
-for the wrong reason. And a hip can be misplaced in other ways that this check will not see.
-
-So the app still does the one thing that needs no threshold: it shows you the
-straightest and the most bent frame with the tracked hip, knee and ankle drawn on them,
-and tells you that if the hip dot is not on your hip, the number is wrong whatever the
-checks said.
-
-The one place the numbers do separate the clips is repetition-to-repetition spread —
-26.2° at the bent end on `FrameIn_LeftVertical` against 7.4° on the clip that worked. The
-app reports that spread next to the angle and says what it means, but does not gate on
-it: four clips is not enough to set a threshold on, and setting one here would be exactly
-the overfitting the deck argues against.
-
-Nothing on this page has been checked against a goniometer. It reports that repetitions
-agree with each other, never that the angle is the true angle.
-
-## Resolution matters more than expected
-
-Found while building the demo clip. The same fourteen seconds, through the same code,
-twice:
-
-| | leg | shank/thigh | in shot | range of motion |
-|---|---|---|---|---|
-| 1080 px wide (native) | right | 1.02 | 100% | **47.3°** |
-| 720 px wide | right | 0.96 | 100% | **28.1°** |
-
-Downscaling to 720 px costs nineteen degrees and passes every check while doing it. The
-geometry still looks like a leg and the repetitions still look consistent; the arc is
-simply wrong. Worth knowing before anyone compresses video to save bandwidth, and worth
-a line in the write-up — it is the same failure mode as the misplaced hip, arriving by a
-different route.
-
-## A discrepancy, found here and fixed upstream
-
-Building this app turned up a bug in the python it was ported from.
-`results_full/pilot_t1_report_keypoints_mediapipe.json` was marking **all four**
-side-view clips `measurable` and giving `FrameOut_RightVertical` an arc of 13.9° on the
-**left** leg — nothing like the deck's 51.3° on the right. The cause was `src/29`'s
-`CONF = 0.5`, a floor written for YOLO probabilities: applied to MediaPipe's
-`visibility` it rejected the exercised leg outright and the analysis fell through to the
-still one.
-
-Fixed on 2026-11-30: the floor is per-estimator in `src/29` and `src/30`, MediaPipe's is
-0, and `src/30` now picks the leg that moved and finds the seated window explicitly.
-`data/raw/pilot_t1/session_log.md` has the full note, including the one figure on the
-submitted deck that moves as a result (slide 16's "1 frame in 100" was the leg that did
-not move; the exercised leg is 11 in 100).
-
-This app never had the bug — it does not gate on confidence at all, for the reason above.

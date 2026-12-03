@@ -1,0 +1,34 @@
+[
+ {
+  "clip": "FrameIn_RightVertical",
+  "frames": 427,
+  "frames_before_trim": 427,
+  "seated_window_s": [
+   0.0,
+   28.4
+  ],
+  "view": "side",
+  "intended": "leg kept in frame",
+  "exercised_leg": "R",
+  "ankle_travel": {
+   "L": 9.03,
+   "R": 9.46
+  },
+  "ankle_separation_thighs": 1.84,
+  "legs_merged": false,
+  "tracker_found_the_moving_leg": true,
+  "knee_arc_per_leg": {
+   "L": null,
+   "R": null
+  },
+  "leg_chosen_by": "ankle travel",
+  "leg_used": "R",
+  "hip_confident_frames": 0,
+  "hip_confident_pct": 0.0,
+  "hip_pinned": false,
+  "usable_pct": 0.0,
+  "shank_over_thigh": 4.59,
+  "limb_plausible": false,
+  "verdict": "too few frames with a complete leg"
+ }
+]

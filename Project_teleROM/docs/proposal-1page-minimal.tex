@@ -1,0 +1,88 @@
+%==============================================================
+%  CSE 498 — Project Proposal  (target: 0.5–1 page, 4 new features)
+%  Compile with pdfLaTeX on Overleaf.  No image file needed.
+%  Variant with NO tables.  Sibling files: proposal-1page.tex (one table),
+%  proposal.tex (full, for the Lee Challenge).
+%
+%  ---- LENGTH KNOBS ------------------------------------------
+%  Sized for about one page, which the 0.5-1 page brief allows.
+%  IF IT SPILLS ONTO PAGE 2, do one of these (in this order):
+%    1. uncomment the \linespread line below
+%    2. margin 0.7in -> 0.65in
+%    3. delete the last paragraph ("Relation to the labs...")
+%  IF THERE IS A LOT OF WHITE SPACE, margin 0.7in -> 0.8in.
+%==============================================================
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.7in]{geometry}
+%\linespread{0.95}   % <- uncomment if it spills to page 2
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\dg}{\ensuremath{^\circ}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\smallskip\noindent\textbf{#1}\quad\ignorespaces}
+
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Knowing When the Measurement Is Wrong}\\[2pt]
+{\small Checking whether a joint angle measured from a patient's home video can be trusted}\\[3pt]
+{\footnotesize Your Name \quad$\cdot$\quad CSE 498, AI/Healthcare/Robotics (Prof.\ Chuah) \quad$\cdot$\quad individual \quad$\cdot$\quad 14 Oct 2026}
+\end{center}
+\vspace{-4pt}\hrule
+
+\lead{Problem.}
+After orthopedic surgery, follow-up decisions turn on one number: the \textbf{range of motion (ROM)}, how
+far a joint can bend, in degrees. It is a threshold, so a 15\dg{} error can change whether a surgeon
+intervenes. Video measurement of ROM agrees well with in-person measurement (agreement scores of 0.82 to
+0.99, where 1.0 is perfect), but in every such study a trained clinician operated the camera. Nobody has
+studied the patient filming themselves. The bottleneck is therefore not measurement but \textbf{trust}: a
+clinician given a number from a home video cannot tell whether it reflects the patient's joint or their
+camera position.
+
+\lead{Four new features.}
+The system reports each measurement with an estimate of how far it can be trusted, and guides the patient
+toward a better recording when the current one is unusable.
+\textbf{F1.} It rejects a clip it cannot measure and explains why (``your knee leaves the frame --- please
+film from your left, two steps back'').
+\textbf{F2.} It reports ROM with an uncertainty range, and declines to answer when that range is too wide.
+\textbf{F3.} It reports a change between visits only when the change exceeds its own uncertainty, because
+recovery follows the trend rather than any single visit.
+\textbf{F4.} It learns to correct for a tilted camera, and we test whether correcting beats declining.
+The system is an instrument, not an advisor: it never prescribes an exercise and never interprets a finding.
+
+\lead{Preliminary work (13 Oct).}
+We use IntelliRehabDS (Zenodo 4610859, CC-BY-4.0): 2{,}589 recordings of 30 people doing rehabilitation
+exercises, with every body joint located in three dimensions by a depth camera. The true angle is therefore
+exact, and a virtual camera placed at any horizontal angle gives a matched pair: what an off-angle camera
+would have measured, and what the angle truly was. A first pass over the whole set confirms that the
+problem is real and sizes it: \textbf{a camera 20\dg{} off the best angle halves the share of measurements
+that fall within the clinically accepted 5\dg{} tolerance, and even the ideal angle reaches only 78\,\%}, a
+floor set by sensor noise. A first attempt at F2 also suggests the error is predictable from the
+two-dimensional joint positions alone, which is what the rest of the plan depends on.
+
+\lead{Evaluation and plan.}
+We define no new scoring rubric: the AO Neutral-0 method and the AAOS reference define what to measure,
+5\dg{} is the conventional clinical tolerance, and IntelliRehabDS supplies clinician-assigned correctness
+labels. Weeks 2 to 6 build the camera-angle estimator, the rejection gate, the uncertainty estimate, the
+learned correction and the between-visit check; week 8 produces the report. Weeks 1 to 5 need no colour
+video and no large model, so the core result is secured.
+
+\lead{Relation to the labs, and to robotics.}
+Lab 2 is the direct ancestor: its scorer had to report completion separately from accuracy, and the
+analysis here is that same separation with one change --- a declined answer is no longer counted as wrong.
+The cross-session memory from Lab 3b becomes F3. No robot is involved, but the discipline is a robotic one:
+a robot never reports its position without also reporting how uncertain it is, and it discards readings
+that fail a consistency check, neither of which clinical video measurement does.
+
+\end{document}

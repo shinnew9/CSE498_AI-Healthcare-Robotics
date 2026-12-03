@@ -1,0 +1,79 @@
+{
+ "n": 736,
+ "tol": 5.0,
+ "vlm_parse_failures": 0,
+ "base_rate": 17.1,
+ "systems": {
+  "geometric gate": {
+   "accept_rate": 70.9,
+   "precision": 15.1,
+   "recall": 62.7,
+   "n_accepted": 522,
+   "n_good": 126,
+   "median_err_accepted": 20.4
+  },
+  "VLM zero-shot": {
+   "accept_rate": 56.2,
+   "precision": 19.6,
+   "recall": 64.3,
+   "n_accepted": 414,
+   "n_good": 126,
+   "median_err_accepted": 16.9
+  },
+  "VLM at gate's accept rate": {
+   "accept_rate": 70.9,
+   "precision": 17.8,
+   "recall": 73.8,
+   "n_accepted": 522,
+   "n_good": 126,
+   "median_err_accepted": 18.0
+  }
+ },
+ "vlm_confidence_levels": [
+  20.0,
+  30.0,
+  90.0,
+  95.0
+ ],
+ "matched_cuts_inside_tie": true,
+ "by_view": {
+  "side": {
+   "n": 185,
+   "median_err": 7.5,
+   "pct_good": 35.7,
+   "gate_keeps": 38.4,
+   "vlm_keeps": 85.9
+  },
+  "half-profile": {
+   "n": 366,
+   "median_err": 15.9,
+   "pct_good": 16.4,
+   "gate_keeps": 81.4,
+   "vlm_keeps": 43.7
+  },
+  "front": {
+   "n": 185,
+   "median_err": 55.1,
+   "pct_good": 0.0,
+   "gate_keeps": 82.7,
+   "vlm_keeps": 51.4
+  }
+ },
+ "agreement": {
+  "both_accept": 263,
+  "both_refuse": 63,
+  "gate_only": 259,
+  "vlm_only": 151,
+  "agree_pct": 44.3
+ },
+ "vlm_reasons": {
+  "joint_off_frame": 322,
+  "none": 414
+ },
+ "gate_reasons": {
+  "implausible_limb": 71,
+  "legs_merged": 148,
+  "low_confidence": 15,
+  "joint_off_frame": 1
+ }
+}

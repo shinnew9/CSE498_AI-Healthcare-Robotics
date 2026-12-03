@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><rect width="1600" height="900" fill="#ffffff"/>
+<text x="60.0" y="78.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="38" font-weight="700" fill="#111110" text-anchor="start">What re-projection cannot see</text>
+<text x="60.0" y="116.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="19" font-weight="400" fill="#6c6c66" text-anchor="start">Because no picture is ever made, the joints arrive already correct — so the only thing the study can measure is the geometry of a bad angle.</text>
+<rect x="60.0" y="180" width="480.0" height="480" rx="12" fill="#ffffff" stroke="#d8d8d2" stroke-width="1.4"/>
+<rect x="214.0" y="234" width="172" height="116" rx="6" fill="none" stroke="#111110" stroke-width="2.6"/>
+<polyline points="260.0,258 294.0,306 342.0,362" fill="none" stroke="#111110" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="260.0" cy="258" r="5.6" fill="#0d6b40"/>
+<circle cx="294.0" cy="306" r="5.6" fill="#0d6b40"/>
+<circle cx="342.0" cy="362" r="7" fill="#8f1d1d"/>
+<text x="356.0" y="367.0" font-family="'DejaVu Sans Mono',monospace" font-size="14" font-weight="700" fill="#8f1d1d" text-anchor="start">ankle</text>
+<text x="86.0" y="404.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#111110" text-anchor="start">A joint can never leave the picture</text>
+<text x="86.0" y="448.0" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="700" fill="#6c6c66" text-anchor="start">IN THE STUDY</text>
+<text x="86.0" y="476.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#6c6c66" text-anchor="start">Every joint is handed over, so the whole swing is always</text>
+<text x="86.0" y="498.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#6c6c66" text-anchor="start">visible.</text>
+<line x1="86.0" y1="532" x2="514.0" y2="532" stroke="#d8d8d2" stroke-width="1.4"/>
+<text x="86.0" y="564.0" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="700" fill="#8f1d1d" text-anchor="start">ON REAL VIDEO</text>
+<text x="86.0" y="592.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">On video the ankle leaves the frame at the bent end and</text>
+<text x="86.0" y="614.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">the knee leaves it at the straight end. The arc goes with</text>
+<text x="86.0" y="636.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">them.</text>
+<rect x="560.0" y="180" width="480.0" height="480" rx="12" fill="#ffffff" stroke="#d8d8d2" stroke-width="1.4"/>
+<polyline points="766.0,246 794.0,296 840.0,322" fill="none" stroke="#d8d8d2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="763.0,244 791.0,294 837.0,320" fill="none" stroke="#0d6b40" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="769.0,248 797.0,298 843.0,324" fill="none" stroke="#8f1d1d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="854.0" y="316.0" font-family="'DejaVu Sans Mono',monospace" font-size="14" font-weight="700" fill="#0d6b40" text-anchor="start">left</text>
+<text x="854.0" y="336.0" font-family="'DejaVu Sans Mono',monospace" font-size="14" font-weight="700" fill="#8f1d1d" text-anchor="start">right</text>
+<text x="586.0" y="404.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#111110" text-anchor="start">The two legs can never be mixed up</text>
+<text x="586.0" y="448.0" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="700" fill="#6c6c66" text-anchor="start">IN THE STUDY</text>
+<text x="586.0" y="476.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#6c6c66" text-anchor="start">Left and right are labelled in the data. They cannot be</text>
+<text x="586.0" y="498.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#6c6c66" text-anchor="start">confused.</text>
+<line x1="586.0" y1="532" x2="1014.0" y2="532" stroke="#d8d8d2" stroke-width="1.4"/>
+<text x="586.0" y="564.0" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="700" fill="#8f1d1d" text-anchor="start">ON REAL VIDEO</text>
+<text x="586.0" y="592.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">Filmed from the side the legs overlap, and the estimator</text>
+<text x="586.0" y="614.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">puts both of them in the same place for most of a take.</text>
+<rect x="1060.0" y="180" width="480.0" height="480" rx="12" fill="#ffffff" stroke="#d8d8d2" stroke-width="1.4"/>
+<line x1="1212.0" y1="242" x2="1388.0" y2="242" stroke="#8f1d1d" stroke-width="2.6" stroke-dasharray="7 5"/>
+<text x="1388.0" y="232.0" font-family="'DejaVu Sans Mono',monospace" font-size="13" font-weight="400" fill="#8f1d1d" text-anchor="end">top of frame</text>
+<polyline points="1274.0,210 1286.0,274 1306.0,312 1336.0,354" fill="none" stroke="#d8d8d2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1286.0" cy="274" r="7" fill="#8f1d1d"/>
+<text x="1302.0" y="272.0" font-family="'DejaVu Sans Mono',monospace" font-size="14" font-weight="700" fill="#8f1d1d" text-anchor="start">hip?</text>
+<circle cx="1306.0" cy="312" r="5.6" fill="#0d6b40"/>
+<circle cx="1336.0" cy="354" r="5.6" fill="#0d6b40"/>
+<text x="1086.0" y="404.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#111110" text-anchor="start">A joint is never in the wrong place</text>
+<text x="1086.0" y="448.0" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="700" fill="#6c6c66" text-anchor="start">IN THE STUDY</text>
+<text x="1086.0" y="476.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#6c6c66" text-anchor="start">The positions are measurements, not guesses. There is</text>
+<text x="1086.0" y="498.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#6c6c66" text-anchor="start">nothing to get wrong.</text>
+<line x1="1086.0" y1="532" x2="1514.0" y2="532" stroke="#d8d8d2" stroke-width="1.4"/>
+<text x="1086.0" y="564.0" font-family="'DejaVu Sans Mono',monospace" font-size="12.5" font-weight="700" fill="#8f1d1d" text-anchor="start">ON REAL VIDEO</text>
+<text x="1086.0" y="592.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">With the torso out of shot the hip marker lands</text>
+<text x="1086.0" y="614.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">somewhere on the thigh, and the angle is built on top of</text>
+<text x="1086.0" y="636.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="15" font-weight="400" fill="#111110" text-anchor="start">that.</text>
+<line x1="60" y1="712" x2="60" y2="852" stroke="#0d6b40" stroke-width="4"/>
+<text x="80.0" y="748.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#111110" text-anchor="start">All three run the same way, so the study is optimistic by construction.</text>
+<text x="80.0" y="788.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#6c6c66" text-anchor="start">Its error against viewing angle is a floor, not an estimate: it is what you would get if the joints were found perfectly.</text>
+<text x="80.0" y="834.0" font-family="'DejaVu Sans',Verdana,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#6c6c66" text-anchor="start">That is the argument for refusing a recording rather than reporting it — the capture check matters more in reality than the study could show.</text></svg>

@@ -1,0 +1,162 @@
+[
+ {
+  "clip": "LeftHorizontal.MOV",
+  "frames_scored": 47,
+  "size": "1920x1080",
+  "hdr": true,
+  "problems": [
+   [
+    "joint_off_frame",
+    "the ankle leaves the frame in 13% of sampled frames"
+   ],
+   [
+    "low_confidence",
+    "the tracker is unsure where the leg is in 100% of frames"
+   ]
+  ],
+  "notes": [
+   "53% of the frame is empty to the right \u2014 resolution spent away from the knee, but the measurement still works",
+   "filmed in HDR \u2014 everything downstream has to tonemap first"
+  ],
+  "leg": "right",
+  "arc_deg": 42.5,
+  "arc_other_leg_deg": 32.5,
+  "edge_margins": {
+   "left": 12.9,
+   "right": 52.9,
+   "top": 37.4,
+   "bottom": 0.0
+  },
+  "legs_merged_frac": 0.0,
+  "leg_spans_pct": {
+   "height": 32.6,
+   "width": 5.2
+  },
+  "low_conf_frac": 1.0,
+  "verdict": "reshoot",
+  "duration_s": 24.42,
+  "fps": 29.98
+ },
+ {
+  "clip": "LeftVertical.MOV",
+  "frames_scored": 47,
+  "size": "1080x1920",
+  "hdr": true,
+  "problems": [
+   [
+    "edge_tight",
+    "the leg comes within a hair of the left edge (2.2% of the frame to spare)"
+   ],
+   [
+    "legs_merged",
+    "the tracker puts both legs in the same place in 81% of frames, so one of the two traces is invented"
+   ],
+   [
+    "low_confidence",
+    "the tracker is unsure where the leg is in 34% of frames"
+   ]
+  ],
+  "notes": [
+   "36% of the frame is empty below the foot \u2014 resolution spent away from the knee, but the measurement still works",
+   "filmed in HDR \u2014 everything downstream has to tonemap first"
+  ],
+  "leg": "right",
+  "arc_deg": 120.2,
+  "arc_other_leg_deg": 92.3,
+  "edge_margins": {
+   "left": 2.2,
+   "right": 32.8,
+   "top": 13.6,
+   "bottom": 35.8
+  },
+  "legs_merged_frac": 0.809,
+  "leg_spans_pct": {
+   "height": 28.8,
+   "width": 26.8
+  },
+  "low_conf_frac": 0.34,
+  "verdict": "reshoot",
+  "duration_s": 30.89,
+  "fps": 29.98
+ },
+ {
+  "clip": "RightHorizontal.MOV",
+  "frames_scored": 48,
+  "size": "1920x1080",
+  "hdr": true,
+  "problems": [
+   [
+    "joint_off_frame",
+    "the ankle leaves the frame in 54% of sampled frames"
+   ],
+   [
+    "low_confidence",
+    "the tracker is unsure where the leg is in 98% of frames"
+   ]
+  ],
+  "notes": [
+   "27% of the frame is empty above the hip \u2014 resolution spent away from the knee, but the measurement still works",
+   "filmed in HDR \u2014 everything downstream has to tonemap first"
+  ],
+  "leg": "right",
+  "arc_deg": 54.7,
+  "arc_other_leg_deg": 42.4,
+  "edge_margins": {
+   "left": 17.6,
+   "right": 5.5,
+   "top": 26.7,
+   "bottom": 0.0
+  },
+  "legs_merged_frac": 0.188,
+  "leg_spans_pct": {
+   "height": 38.1,
+   "width": 2.8
+  },
+  "low_conf_frac": 0.979,
+  "verdict": "reshoot",
+  "duration_s": 23.05,
+  "fps": 29.98
+ },
+ {
+  "clip": "RightVertical.MOV",
+  "frames_scored": 48,
+  "size": "1080x1920",
+  "hdr": true,
+  "problems": [
+   [
+    "joint_off_frame",
+    "the knee leaves the frame in 2% of sampled frames"
+   ],
+   [
+    "legs_merged",
+    "the tracker puts both legs in the same place in 75% of frames, so one of the two traces is invented"
+   ],
+   [
+    "low_confidence",
+    "the tracker is unsure where the leg is in 71% of frames"
+   ]
+  ],
+  "notes": [
+   "35% of the frame is empty to the right \u2014 resolution spent away from the knee, but the measurement still works",
+   "filmed in HDR \u2014 everything downstream has to tonemap first"
+  ],
+  "leg": "right",
+  "arc_deg": 99.8,
+  "arc_other_leg_deg": 86.7,
+  "edge_margins": {
+   "left": 0.9,
+   "right": 35.2,
+   "top": 14.6,
+   "bottom": 33.2
+  },
+  "legs_merged_frac": 0.75,
+  "leg_spans_pct": {
+   "height": 25.7,
+   "width": 23.6
+  },
+  "low_conf_frac": 0.708,
+  "verdict": "reshoot",
+  "duration_s": 21.45,
+  "fps": 29.97
+ }
+]

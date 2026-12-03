@@ -1,0 +1,244 @@
+[
+ {
+  "n": 736,
+  "tol": 5.0,
+  "vlm_parse_failures": 0,
+  "base_rate": 22.8,
+  "systems": {
+   "geometric gate": {
+    "accept_rate": 78.7,
+    "precision": 18.1,
+    "recall": 62.5,
+    "n_accepted": 579,
+    "n_good": 168,
+    "median_err_accepted": 17.8
+   },
+   "VLM zero-shot": {
+    "accept_rate": 56.2,
+    "precision": 29.5,
+    "recall": 72.6,
+    "n_accepted": 414,
+    "n_good": 168,
+    "median_err_accepted": 11.3
+   },
+   "VLM at gate's accept rate": {
+    "accept_rate": 78.7,
+    "precision": 26.4,
+    "recall": 91.1,
+    "n_accepted": 579,
+    "n_good": 168,
+    "median_err_accepted": 12.6
+   }
+  },
+  "vlm_confidence_levels": [
+   20.0,
+   30.0,
+   90.0,
+   95.0
+  ],
+  "matched_cuts_inside_tie": true,
+  "by_view": {
+   "side": {
+    "n": 185,
+    "median_err": 4.1,
+    "pct_good": 59.5,
+    "gate_keeps": 51.9,
+    "vlm_keeps": 85.9
+   },
+   "half-profile": {
+    "n": 366,
+    "median_err": 14.8,
+    "pct_good": 15.8,
+    "gate_keeps": 86.3,
+    "vlm_keeps": 43.7
+   },
+   "front": {
+    "n": 185,
+    "median_err": 43.9,
+    "pct_good": 0.0,
+    "gate_keeps": 90.3,
+    "vlm_keeps": 51.4
+   }
+  },
+  "agreement": {
+   "both_accept": 289,
+   "both_refuse": 32,
+   "gate_only": 290,
+   "vlm_only": 125,
+   "agree_pct": 43.6
+  },
+  "vlm_reasons": {
+   "joint_off_frame": 322,
+   "none": 414
+  },
+  "gate_reasons": {
+   "implausible_limb": 68,
+   "legs_merged": 89
+  },
+  "_label": "Keypoint R-CNN (used in the report)",
+  "_tag": "keypoints",
+  "_measure_csv": "results_full/rehab_measure__keypoints.csv"
+ },
+ {
+  "n": 736,
+  "tol": 5.0,
+  "vlm_parse_failures": 0,
+  "base_rate": 17.1,
+  "systems": {
+   "geometric gate": {
+    "accept_rate": 70.9,
+    "precision": 15.1,
+    "recall": 62.7,
+    "n_accepted": 522,
+    "n_good": 126,
+    "median_err_accepted": 20.4
+   },
+   "VLM zero-shot": {
+    "accept_rate": 56.2,
+    "precision": 19.6,
+    "recall": 64.3,
+    "n_accepted": 414,
+    "n_good": 126,
+    "median_err_accepted": 16.9
+   },
+   "VLM at gate's accept rate": {
+    "accept_rate": 70.9,
+    "precision": 17.8,
+    "recall": 73.8,
+    "n_accepted": 522,
+    "n_good": 126,
+    "median_err_accepted": 18.0
+   }
+  },
+  "vlm_confidence_levels": [
+   20.0,
+   30.0,
+   90.0,
+   95.0
+  ],
+  "matched_cuts_inside_tie": true,
+  "by_view": {
+   "side": {
+    "n": 185,
+    "median_err": 7.5,
+    "pct_good": 35.7,
+    "gate_keeps": 38.4,
+    "vlm_keeps": 85.9
+   },
+   "half-profile": {
+    "n": 366,
+    "median_err": 15.9,
+    "pct_good": 16.4,
+    "gate_keeps": 81.4,
+    "vlm_keeps": 43.7
+   },
+   "front": {
+    "n": 185,
+    "median_err": 55.1,
+    "pct_good": 0.0,
+    "gate_keeps": 82.7,
+    "vlm_keeps": 51.4
+   }
+  },
+  "agreement": {
+   "both_accept": 263,
+   "both_refuse": 63,
+   "gate_only": 259,
+   "vlm_only": 151,
+   "agree_pct": 44.3
+  },
+  "vlm_reasons": {
+   "joint_off_frame": 322,
+   "none": 414
+  },
+  "gate_reasons": {
+   "implausible_limb": 71,
+   "legs_merged": 148,
+   "low_confidence": 15,
+   "joint_off_frame": 1
+  },
+  "_label": "YOLOv8n-Pose (what the protocol names)",
+  "_tag": "keypoints_yolov8n",
+  "_measure_csv": "results_full/rehab_measure__keypoints_yolov8n.csv"
+ },
+ {
+  "n": 736,
+  "tol": 5.0,
+  "vlm_parse_failures": 0,
+  "base_rate": 16.7,
+  "systems": {
+   "geometric gate": {
+    "accept_rate": 79.6,
+    "precision": 13.1,
+    "recall": 62.6,
+    "n_accepted": 586,
+    "n_good": 123,
+    "median_err_accepted": 19.0
+   },
+   "VLM zero-shot": {
+    "accept_rate": 56.2,
+    "precision": 22.0,
+    "recall": 74.0,
+    "n_accepted": 414,
+    "n_good": 123,
+    "median_err_accepted": 12.8
+   },
+   "VLM at gate's accept rate": {
+    "accept_rate": 79.6,
+    "precision": 19.6,
+    "recall": 93.5,
+    "n_accepted": 586,
+    "n_good": 123,
+    "median_err_accepted": 14.8
+   }
+  },
+  "vlm_confidence_levels": [
+   20.0,
+   30.0,
+   90.0,
+   95.0
+  ],
+  "matched_cuts_inside_tie": true,
+  "by_view": {
+   "side": {
+    "n": 185,
+    "median_err": 6.0,
+    "pct_good": 40.0,
+    "gate_keeps": 47.0,
+    "vlm_keeps": 85.9
+   },
+   "half-profile": {
+    "n": 366,
+    "median_err": 16.1,
+    "pct_good": 13.4,
+    "gate_keeps": 89.1,
+    "vlm_keeps": 43.7
+   },
+   "front": {
+    "n": 185,
+    "median_err": 49.5,
+    "pct_good": 0.0,
+    "gate_keeps": 93.5,
+    "vlm_keeps": 51.4
+   }
+  },
+  "agreement": {
+   "both_accept": 298,
+   "both_refuse": 34,
+   "gate_only": 288,
+   "vlm_only": 116,
+   "agree_pct": 45.1
+  },
+  "vlm_reasons": {
+   "joint_off_frame": 322,
+   "none": 414
+  },
+  "gate_reasons": {
+   "implausible_limb": 51,
+   "legs_merged": 99
+  },
+  "_label": "YOLOv8x-Pose (largest in that family)",
+  "_tag": "keypoints_yolov8x",
+  "_measure_csv": "results_full/rehab_measure__keypoints_yolov8x.csv"
+ }
+]

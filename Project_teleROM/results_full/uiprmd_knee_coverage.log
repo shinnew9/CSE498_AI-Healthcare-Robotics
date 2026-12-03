@@ -1,0 +1,26 @@
+recordings: 100   knee-sides: 200   subjects: 10
+wrote results_full/uiprmd_knee_coverage.csv
+
+ mv movement                                n  med ext-end  med flex-end   med arc   max arc
+--------------------------------------------------------------------------------------------
+  1 deep squat                             20         3.0d        124.7d    120.4d    132.4d
+  2 hurdle step                            20         2.6d         57.5d     54.6d    132.5d
+  3 inline lunge                           20        10.5d         78.3d     67.5d    106.6d
+  4 side lunge                             20         3.5d         73.0d     66.2d    113.7d
+  5 sit to stand                           20         3.4d        105.7d    102.8d    123.6d
+  6 standing active straight leg raise     20         2.6d         23.6d     20.4d     53.1d
+  7 standing shoulder abduction            20         3.5d          5.6d      2.0d      3.5d
+  8 standing shoulder extension            20         3.1d          9.6d      5.8d     75.8d
+  9 standing shoulder int-ext rotation     20         4.0d          5.4d      1.3d      2.0d
+ 10 standing shoulder scaption             20         3.5d          5.9d      1.9d      3.7d
+
+### the six knee-loaded movements: n=120  median arc 86.7deg  max 132.5deg
+  arc >=  20deg:   99  ( 82.5%)
+  arc >=  60deg:   72  ( 60.0%)
+  arc >=  90deg:   57  ( 47.5%)
+  arc >= 110deg:   31  ( 25.8%)
+  arc >= 120deg:   13  ( 10.8%)
+
+### neutral-zero check on the standing shoulder exercises (knee should read 0deg)
+  n=60  median 3.5deg  p25 2.3  p75 5.5  max 10.0
+  per-subject median offset: 0.9deg (s05) .. 8.2deg (s07)   sd 2.1deg

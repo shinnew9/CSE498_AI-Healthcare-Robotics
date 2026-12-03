@@ -1,0 +1,18 @@
+# The versions this project was run with. Install into a virtualenv named rom/:
+#   python3 -m venv rom && rom/bin/pip install -r requirements.txt
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.0.6
+matplotlib==3.11.2
+pillow==12.3.0
+opencv-python==5.1.0.95
+mediapipe==0.10.14
+# only for the YOLOv8 and R-CNN comparison (src/23, src/26, src/27)
+torch==2.14.1
+torchvision==0.29.1
+ultralytics==8.4.222
+# only for drawing the app screens headless (src/34, src/34b, src/35)
+playwright==1.65.3
+python-pptx==1.0.2
+# src/20_vlm_judge.py also needs `transformers` and a vision-language model; it was run in a separate environment

@@ -1,0 +1,23 @@
+# The example clip is fourteen seconds of the author in their own room.
+#
+# CORRECTED 2026-12-02: an earlier note here said there is no face in it. That was
+# wrong. It came from eyeballing a 24-frame contact sheet -- 24 of 420 frames --
+# and the head comes down into shot at the bent end of a repetition, which is
+# exactly the moment such a sample skips. It is plainly there in the "most bent"
+# frame the result screen itself puts on screen.
+#
+# Do not quote src/32's percentage for this. The session log already establishes
+# that that detector both over-reports (sticky notes, hands, sleeves) and misses
+# real faces, and it misses this one. The eye is the evidence here, not the rate.
+#
+# So this exclusion is not a precaution, it is required. A public repo publishes
+# the file permanently to anyone with the URL. The page hides the "Use the example
+# clip" button when the file is absent, so nothing breaks without it.
+# See DEMO.md before removing this line.
+sample/
+
+# scratch from running verify_port.py
+__pycache__/
+
+# old copies of index.html kept while editing
+*.bak-*

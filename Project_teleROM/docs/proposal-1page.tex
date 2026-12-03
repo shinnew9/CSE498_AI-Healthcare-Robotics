@@ -1,0 +1,121 @@
+%==============================================================
+%  CSE 498 — Project Proposal  (target: 0.5–1 page, 4 new features)
+%  Compile with pdfLaTeX on Overleaf.  No image file needed.
+%  The longer version is proposal.tex (kept for the Lee Challenge).
+%
+%  ---- LENGTH KNOBS ------------------------------------------
+%  Sized for about one page, which the 0.5-1 page brief allows.
+%  IF IT SPILLS ONTO PAGE 2, in this order:
+%    1. linespread 0.96 -> 0.94
+%    2. margin 0.7in -> 0.65in
+%    3. delete the last paragraph ("Relation to the labs...") -- ~70 words
+%  IF THERE IS WHITE SPACE LEFT, linespread -> 1.0, then margin -> 0.8in.
+%==============================================================
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.7in]{geometry}
+\linespread{0.96}    % set to 1.0 if there is white space left over
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\dg}{\ensuremath{^\circ}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\smallskip\noindent\textbf{#1}\quad\ignorespaces}
+
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Knowing When the Measurement Is Wrong}\\[2pt]
+{\small Checking whether a joint angle measured from a patient's home video can be trusted}\\[3pt]
+{\footnotesize Your Name \quad$\cdot$\quad CSE 498, AI/Healthcare/Robotics (Prof.\ Chuah) \quad$\cdot$\quad individual \quad$\cdot$\quad 14 Oct 2026}
+\end{center}
+\vspace{-4pt}\hrule
+
+\lead{Problem.}
+Recovery from knee surgery runs for months, and every few weeks the surgeon needs one number: the
+\textbf{range of motion (ROM)}, how far the knee bends, in degrees. Today the patient travels to the
+clinic for it; this project asks whether a video recorded at home could replace that trip.
+
+\smallskip
+Recording is the easy part: the patient films the knee bending on a phone, software locates the joints in
+each frame and computes the angle, and the surgeon sees 105 degrees. Confirming the number is the hard
+part. A surgeon would catch an impossible reading, but 105 degrees is exactly what a recovering knee
+should produce, and the same knee filmed twenty degrees to one side produces a figure that looks just as
+reasonable. Even a visibly bad recording reaches the surgeon days later, after the patient has put the
+phone away. The number matters because it is a decision threshold: a 15\dg{} error can change whether
+the surgeon intervenes. Published work does not close this gap --- video measurement agrees closely with
+in-person measurement (scores of 0.82 to 0.99, where 1.0 is perfect), but in every one of those studies a
+trained clinician held the camera, and no one has measured the patient filming alone. The problem is
+therefore not measurement but \textbf{trust}, and it has to be settled while the patient is still
+recording.
+
+\lead{Four new features.}
+The system measures ROM from a home video and says how far that measurement can be trusted.
+\textbf{F1.} While the patient is still filming, the system rejects a view it cannot measure and says why
+(``your knee leaves the frame --- please film from your left, two steps back''). I build this twice --- from the detected joint
+geometry, and from a fine-tuned vision-language model --- and compare which knows its own limits better.
+\textbf{F2.} Once the recording is finished, the system reports ROM with an uncertainty range, and
+declines to answer when that range is too wide.
+\textbf{F3.} Across visits, the system reports a change only when the change exceeds its own uncertainty,
+because recovery is judged on the trend.
+\textbf{F4.} The system learns to correct for a tilted camera, and I test whether correcting beats
+declining.
+It is an instrument, not an advisor: it never prescribes an exercise and never interprets a finding.
+
+\lead{Preliminary work (13 Oct).}
+I work from IntelliRehabDS (Zenodo 4610859, CC-BY-4.0): 2{,}589 recordings of 30 people doing
+rehabilitation exercises. Every joint is given in three dimensions, so the true angle is known exactly,
+and I can place a virtual camera at any horizontal angle to see what an off-angle recording would have
+measured instead.
+
+\vspace{2pt}
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L R R@{}}
+\toprule
+\textbf{camera off best angle} & \textbf{mean error} & \textbf{within 5\dg} \\
+\midrule
+0\dg  & 3.4\dg  & \textbf{78\,\%} \\
+10\dg & 6.1\dg  & 60\,\% \\
+20\dg & 9.6\dg  & \textbf{37\,\%} \\
+30\dg & 13.6\dg & 21\,\% \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\footnotesize
+A camera 20\dg{} off the best angle halves the share of usable measurements, and even the ideal angle
+reaches only 78\,\% --- a floor set by sensor noise.
+\end{minipage}
+
+\vspace{3pt}
+An early attempt at F2 suggests the error is itself predictable from the two-dimensional joint positions
+alone --- the assumption the rest of the plan rests on.
+
+\lead{Evaluation and plan.}
+I define no new scoring rubric, because two references already fix what to measure: the \textbf{American
+Academy of Orthopaedic Surgeons (AAOS)}, which established measuring every joint from a neutral zero, and
+the \textbf{AO Foundation}'s Neutral-0 atlas, which sets the reference points and recording format for
+each joint. Five degrees is the accepted clinical tolerance, and IntelliRehabDS supplies clinician
+correctness labels. In weeks 2 to 4 I estimate the camera's offset, build the
+gate, and turn it into an uncertainty the system can decline on; in weeks 5 and 6 I add the correction,
+the between-visit check and the vision-language comparison; week 8 is the report. The first half needs no
+colour video and no large model, so the core result is secured early.
+
+\lead{Relation to the labs, and to robotics.}
+Lab 2 taught me to score a model by what it chose to answer as well as by what it got right; here a
+declined answer is no longer counted as wrong. Lab 3b's cross-session memory becomes F3. No robot is
+involved, but the discipline is: a robot never reports a position without also saying how uncertain it is,
+and discards readings that fail a consistency check --- clinical video measurement does neither.
+
+\end{document}

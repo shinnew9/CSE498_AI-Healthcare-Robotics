@@ -1,0 +1,44 @@
+recordings scanned: 2589   too short/unreadable: 7   knee-sides: 5164
+wrote results_full/knee_coverage.csv
+
+arc (p95-p5 of flexion): min 0.2  p25 2.2  median 4.1  p75 8.0  max 75.8
+
+### how much knee motion is in a recording (arc)
+        0-5deg   3049  ( 59.0%)
+       5-10deg   1076  ( 20.8%)
+      10-20deg    683  ( 13.2%)
+      20-30deg    200  (  3.9%)
+      30-60deg    149  (  2.9%)
+      60-90deg      7  (  0.1%)
+       >=90deg      0  (  0.0%)
+
+flexion endpoint (p95): median 50.8  max 140.7
+
+### how far the knee actually bends (flexion endpoint)
+       0-30deg   2268  ( 43.9%)
+      30-60deg    395  (  7.6%)
+      60-90deg   1544  ( 29.9%)
+     90-120deg    879  ( 17.0%)
+      >=120deg     78  (  1.5%)
+
+extension endpoint (p5): median 37.9  min 0.2
+
+### arc by position
+  stand        n= 2442  median arc   3.6deg  >=20deg   4.4%
+  chair        n= 1686  median arc   4.3deg  >=20deg   8.0%
+  wheelchair   n=  712  median arc   7.0deg  >=20deg  11.9%
+  sit          n=  220  median arc   2.5deg  >=20deg   9.5%
+  Stand-frame  n=  104  median arc   4.5deg  >=20deg   6.7%
+
+### arc by gesture
+  gesture 0  n=  514  median arc   1.6deg  >=20deg   0.4%  median flex-end  45.0deg
+  gesture 1  n=  556  median arc   1.4deg  >=20deg   0.9%  median flex-end  15.7deg
+  gesture 2  n=  746  median arc   4.2deg  >=20deg   6.0%  median flex-end  72.4deg
+  gesture 3  n=  636  median arc   3.9deg  >=20deg   3.8%  median flex-end  71.2deg
+  gesture 4  n=  552  median arc   3.7deg  >=20deg   1.1%  median flex-end  31.6deg
+  gesture 5  n=  514  median arc   3.7deg  >=20deg   0.2%  median flex-end  51.8deg
+  gesture 6  n=  520  median arc   7.2deg  >=20deg   5.0%  median flex-end  60.0deg
+  gesture 7  n=  548  median arc   9.2deg  >=20deg  19.0%  median flex-end  34.3deg
+  gesture 8  n=  578  median arc  11.6deg  >=20deg  24.7%  median flex-end  35.3deg
+
+the 02/03 filter (true 3D ROM >= 20deg) keeps 356 of 5164 knee-sides (6.9%)

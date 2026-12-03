@@ -1,0 +1,91 @@
+{
+ "arm_b": [
+  {
+   "accept": 100,
+   "within5": 18.26182618261826,
+   "within10": 32.123212321232124,
+   "within_rel": 22.55225522552255
+  },
+  {
+   "accept": 60,
+   "within5": 30.0,
+   "within10": 51.37614678899083,
+   "within_rel": 35.41284403669725
+  },
+  {
+   "accept": 40,
+   "within5": 37.13892709766162,
+   "within10": 61.898211829436036,
+   "within_rel": 37.27647867950481
+  },
+  {
+   "accept": 20,
+   "within5": 48.209366391184574,
+   "within10": 74.93112947658402,
+   "within_rel": 40.49586776859504
+  },
+  {
+   "accept": 10,
+   "within5": 54.14364640883977,
+   "within10": 82.32044198895028,
+   "within_rel": 40.331491712707184
+  },
+  {
+   "accept": 5,
+   "within5": 54.44444444444444,
+   "within10": 83.33333333333334,
+   "within_rel": 41.11111111111111
+  },
+  {
+   "accept": 3,
+   "within5": 46.2962962962963,
+   "within10": 81.48148148148148,
+   "within_rel": 33.33333333333333
+  },
+  {
+   "accept": 2,
+   "within5": 36.11111111111111,
+   "within10": 75.0,
+   "within_rel": 27.77777777777778
+  },
+  {
+   "accept": 1,
+   "within5": 33.33333333333333,
+   "within10": 72.22222222222221,
+   "within_rel": 22.22222222222222
+  }
+ ],
+ "pilot": [
+  {
+   "clip": "LeftHorizontal",
+   "decision": "refilm",
+   "reasons": [
+    "joint_off_frame",
+    "implausible_limb"
+   ]
+  },
+  {
+   "clip": "LeftVertical",
+   "decision": "refilm",
+   "reasons": [
+    "legs_merged"
+   ]
+  },
+  {
+   "clip": "RightHorizontal",
+   "decision": "refilm",
+   "reasons": [
+    "joint_off_frame",
+    "implausible_limb",
+    "low_confidence"
+   ]
+  },
+  {
+   "clip": "RightVertical",
+   "decision": "refilm",
+   "reasons": [
+    "legs_merged"
+   ]
+  }
+ ]
+}
