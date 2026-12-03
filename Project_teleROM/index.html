@@ -1,0 +1,2381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>teleROM</title>
+<meta name="description" content="Measures a knee's range of motion from a home video, and refuses to give a number when the recording cannot support one.">
+<!-- Installed-app metadata. With these and sw.js the page is a PWA: Chrome and
+     Edge offer Install, Safari offers Add to Home Screen, and it then opens in
+     its own window with no address bar, which is what an app screenshot is. -->
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="teleROM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts are a nicety, never a dependency. Loaded as print and switched to all
+     on load, so a dead or captive-portal network cannot hold up the first paint:
+     a browser blocks rendering on a stylesheet it is still waiting for, and at a
+     podium that looks like a blank page. Both stacks below fall back to system
+     fonts, so offline the page is the same page in a different typeface. -->
+<link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* One column, one job on screen at a time: choose, film, read, or call.
+   Palette is the deck's mono white plus semantic colour for go / fix / stop. */
+:root{
+  --bg:#ffffff; --panel:#f7f7f6; --line:#e3e3df; --fg:#111110; --mute:#6c6c66;
+  --ok:#0d6b40; --ok-bg:#e7f3ec; --ok-line:#bcdcca;
+  --warn:#8a5500; --warn-bg:#fdf2e0; --warn-line:#e8d2a8;
+  --bad:#8f1d1d; --bad-bg:#fbebea; --bad-line:#e6c3c0;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#0e0e0d; --panel:#1a1a18; --line:#2e2e2a; --fg:#f2f2ee; --mute:#9b9b93;
+  --ok:#6ed19b; --ok-bg:#12241a; --ok-line:#284a35;
+  --warn:#e8bb6a; --warn-bg:#241d10; --warn-line:#4a3a1c;
+  --bad:#e89a95; --bad-bg:#261514; --bad-line:#4c2a27;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e0e0d; --panel:#1a1a18; --line:#2e2e2a; --fg:#f2f2ee; --mute:#9b9b93;
+  --ok:#6ed19b; --ok-bg:#12241a; --ok-line:#284a35;
+  --warn:#e8bb6a; --warn-bg:#241d10; --warn-line:#4a3a1c;
+  --bad:#e89a95; --bad-bg:#261514; --bad-line:#4c2a27;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:var(--sans); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---- app shell ----------------------------------------------------
+   Laid out as an application, not a document: a bar pinned at the top, a tab
+   bar pinned at the bottom, and exactly one scrolling region between them.
+   On a phone, and inside an installed window, that is the whole screen. On a
+   wide screen it is held at phone width and centred, so a screenshot taken on
+   a laptop is a screenshot of the same app -- there is no separate "desktop
+   version" to explain. */
+html,body{height:100%}
+body{overscroll-behavior-y:none}
+.app{
+  height:100dvh; display:flex; flex-direction:column;
+  max-width:452px; margin:0 auto; background:var(--bg);
+  border-left:1px solid var(--line); border-right:1px solid var(--line);
+}
+@media (max-width:470px){ .app{border:0} }
+
+.appbar{
+  flex:0 0 auto; display:flex; align-items:center; gap:10px;
+  padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top,0px));
+  border-bottom:1px solid var(--line); background:var(--bg); z-index:20;
+}
+.appbar img.mark{width:24px; height:24px; border-radius:6px; flex:0 0 auto; display:block}
+.appbar .abt{font-size:15.5px; font-weight:600; letter-spacing:-0.01em; flex:1 1 auto;
+             min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+.content{
+  flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:18px 26px;
+}
+
+.tabs{
+  flex:0 0 auto; display:flex; border-top:1px solid var(--line); background:var(--bg);
+  padding-bottom:env(safe-area-inset-bottom,0px); z-index:20;
+}
+.tab{
+  flex:1 1 0; min-width:0; min-height:0; background:transparent; border:0; border-radius:0;
+  color:var(--mute); font-size:11px; font-weight:600; letter-spacing:.02em;
+  padding:9px 4px 8px; display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+.tab svg{width:22px; height:22px; stroke:currentColor; fill:none;
+         stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+.tab.on{color:var(--fg)}
+.tab:focus-visible{outline:2px solid var(--fg); outline-offset:-2px}
+h1{font-size:22px; line-height:1.2; margin:0; letter-spacing:-0.02em; text-wrap:balance}
+h2{font-size:15px; line-height:1.3; margin:0 0 10px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); font-weight:600}
+p{margin:0 0 12px}
+.sub{color:var(--mute); font-size:15px; margin:8px 0 0}
+a{color:inherit}
+
+header{display:flex; flex-direction:column; gap:4px; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:20px}
+.badge{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.crumb{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.crumb button{padding:7px 13px; min-height:0; font-size:13.5px}
+
+.stage{display:flex; flex-direction:column; gap:16px}
+[hidden]{display:none!important}
+
+/* ---- home ---- */
+.cards{display:flex; flex-direction:column; gap:12px}
+.card{display:flex; gap:14px; align-items:flex-start; width:100%; text-align:left;
+      border:1px solid var(--line); border-radius:12px; padding:17px 18px; background:var(--panel);
+      color:var(--fg); font:inherit; cursor:pointer; min-height:0}
+.card:hover{border-color:var(--fg)}
+.card:disabled{opacity:.45; cursor:not-allowed}
+.card:disabled:hover{border-color:var(--line)}
+.card .ic{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.08em;
+          flex:0 0 auto; width:30px; height:30px; border-radius:8px; display:flex;
+          align-items:center; justify-content:center; background:var(--fg); color:var(--bg)}
+.card.alt .ic{background:transparent; color:var(--mute); border:1px solid var(--line)}
+.card .cw{min-width:0}
+.card .ct{display:block; font-size:17px; font-weight:600; letter-spacing:-0.01em}
+.card .cd{display:block; font-size:14px; color:var(--mute); margin-top:3px}
+
+.strip{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px;
+       border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--line)}
+.strip li{background:var(--bg); padding:11px 14px; font-size:14px; display:flex; gap:10px}
+.strip li .k{font-family:var(--mono); font-size:12px; color:var(--mute); flex:0 0 80px; padding-top:2px}
+.strip li b{font-weight:600}
+
+/* ---- camera / video stage ---- */
+.frame{position:relative; width:100%; aspect-ratio:3/4; max-width:100%; background:var(--panel);
+       border:1px solid var(--line); border-radius:10px; overflow:hidden}
+.frame.wide{aspect-ratio:4/3}
+.frame video{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000}
+/* Deliberately NOT inset:0/100%: the canvas is positioned and sized from JS to
+   sit exactly on the video's displayed rectangle. See fitCanvas(). */
+.frame canvas{position:absolute; left:0; top:0; pointer-events:none}
+.frame .placeholder{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+       text-align:center; padding:24px; color:var(--mute); font-size:14px}
+
+/* ---- THE WARNING. On the picture, not under it.
+   The previous build put one quiet line in a grey box below the video, and
+   nobody looked at it. A warning that has to compete with the thing it is about
+   is not a warning. This sits across the top of the frame, in colour, and it is
+   the largest text on the screen while it is up. ---- */
+.alert{position:absolute; left:0; right:0; top:0; z-index:3; padding:13px 15px 14px;
+       backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+       border-bottom:3px solid transparent; transition:background .12s linear, border-color .12s linear}
+.alert .al{font-size:19px; font-weight:700; line-height:1.22; letter-spacing:-0.015em;
+           text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.alert .aw{font-size:13.5px; line-height:1.35; margin-top:3px; opacity:.93;
+           text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.alert.ok  {background:rgba(10,90,55,.80);  border-color:#2fbd79; color:#eafff4}
+.alert.fix {background:rgba(120,72,0,.84);  border-color:#e8a33d; color:#fff6e6}
+.alert.stop{background:rgba(120,22,22,.86); border-color:#e06a62; color:#ffeceb}
+.alert.idle{background:rgba(20,20,20,.70);  border-color:#555;    color:#f0f0ee}
+.alert.stop .al, .alert.fix .al{animation:pulse 1.15s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.62}}
+@media (prefers-reduced-motion:reduce){.alert .al{animation:none!important}}
+
+/* Per-joint readout. "Is my knee in shot" gets a visible answer per joint,
+   instead of one sentence that has to name them all. */
+.joints{position:absolute; left:0; right:0; bottom:0; z-index:3; display:flex; gap:6px;
+        padding:9px 10px; background:linear-gradient(transparent,rgba(0,0,0,.62) 38%)}
+.joints span{flex:1 1 0; min-width:0; text-align:center; font-family:var(--mono); font-size:10.5px;
+             letter-spacing:.05em; text-transform:uppercase; padding:5px 2px; border-radius:6px;
+             border:1px solid rgba(255,255,255,.22); color:#fff; background:rgba(0,0,0,.42);
+             white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.joints span.in  {border-color:rgba(47,189,121,.75); background:rgba(13,80,48,.68)}
+.joints span.out {border-color:rgba(224,106,98,.9);  background:rgba(140,28,28,.82); font-weight:600}
+.joints span.edge{border-color:rgba(232,163,61,.85); background:rgba(122,74,6,.76)}
+
+.recdot{position:absolute; z-index:4; top:50%; right:12px; transform:translateY(-50%);
+        display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px;
+        letter-spacing:.09em; color:#fff; background:rgba(0,0,0,.55); padding:5px 9px; border-radius:20px}
+.recdot i{width:8px; height:8px; border-radius:50%; background:#e0564c; animation:blink 1s step-end infinite}
+/* The live knee angle, on the picture. Same place in the eye as the progress
+   figure, because they answer the same kind of question while a take runs. */
+.angbadge{position:absolute; z-index:4; bottom:50px; right:12px; display:flex;
+  align-items:baseline; gap:6px; padding:6px 12px; border-radius:999px;
+  background:rgba(0,0,0,.62); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,.18); color:#fff; font-family:var(--mono);
+  font-size:22px; font-weight:600; line-height:1; letter-spacing:-0.02em;
+  font-variant-numeric:tabular-nums}
+.angbadge .lk{font-size:9.5px; font-weight:600; letter-spacing:.1em; color:rgba(255,255,255,.6)}
+.angbadge.none{font-size:11.5px; letter-spacing:.07em; color:#f0b7b3; padding:8px 12px;
+  background:rgba(92,22,20,.66); border-color:rgba(224,106,98,.5)}
+.angbadge.none .lk{display:none}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---- controls ---- */
+.controls{display:flex; flex-wrap:wrap; gap:10px}
+button{
+  font:inherit; font-weight:600; font-size:15px;
+  padding:12px 18px; border-radius:9px; border:1px solid var(--fg);
+  background:var(--fg); color:var(--bg); cursor:pointer; min-height:46px;
+}
+button.ghost{background:transparent; color:var(--fg); border-color:var(--line)}
+button.danger{background:var(--bad); border-color:var(--bad); color:#fff}
+button:disabled{opacity:.4; cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--fg); outline-offset:2px}
+
+.meter{height:4px; background:var(--line); border-radius:3px; overflow:hidden}
+.meter span{display:block; height:100%; background:var(--ok); width:0%; transition:width .12s linear}
+.holdwrap{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--mute)}
+.holdwrap .meter{flex:1 1 auto}
+
+/* ---- warning log ---- */
+.log{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px;
+     border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--line);
+     max-height:210px; overflow-y:auto}
+.log li{background:var(--bg); padding:9px 13px; font-size:13.5px; display:flex; gap:10px; align-items:baseline}
+.log li .ts{font-family:var(--mono); font-size:11.5px; color:var(--mute); flex:0 0 52px; font-variant-numeric:tabular-nums}
+.log li.stop{background:var(--bad-bg)} .log li.stop .tx b{color:var(--bad)}
+.log li.fix{background:var(--warn-bg)} .log li.fix .tx b{color:var(--warn)}
+.log li .tx b{font-weight:600}
+.log li .dur{color:var(--mute); font-weight:400}
+
+/* ---- result ---- */
+.hero{border:1px solid var(--line); border-radius:10px; padding:20px; background:var(--panel)}
+.figure{font-family:var(--mono); font-size:58px; line-height:1; font-weight:600; letter-spacing:-0.03em;
+        font-variant-numeric:tabular-nums}
+.figure small{font-size:24px; font-weight:500; margin-left:2px}
+.hero .label{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); font-weight:600; margin-bottom:8px}
+.hero .range{font-size:15px; color:var(--mute); margin-top:10px}
+.hero .range b{color:var(--fg); font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums}
+
+.checks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px;
+        border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--line)}
+.checks li{display:flex; gap:11px; padding:12px 14px; background:var(--bg); font-size:14.5px; align-items:flex-start}
+.checks .mk{font-family:var(--mono); font-weight:600; flex:0 0 auto; width:15px; text-align:center; line-height:1.45}
+.checks li.pass .mk{color:var(--ok)}
+.checks li.fail .mk{color:var(--bad)}
+.checks li.fail{background:var(--bad-bg)}
+.checks li.warn .mk{color:var(--warn)}
+.checks li.warn{background:var(--warn-bg)}
+.checks li.skip .mk{color:var(--mute)}
+.checks li.skip{color:var(--mute)}
+/* The history list. Deliberately the same shape as the warning log and the
+   checks: one device, one visual grammar for "a list of things that happened". */
+.hist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px;
+      border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--line)}
+.hist li{background:var(--bg); padding:12px 14px; display:flex; gap:12px; align-items:baseline}
+.hist li.bad{background:var(--bad-bg)}
+.hist .when{font-family:var(--mono); font-size:11.5px; color:var(--mute);
+            flex:0 0 74px; font-variant-numeric:tabular-nums}
+.hist .val{font-family:var(--mono); font-weight:600; font-size:17px; flex:0 0 56px;
+           font-variant-numeric:tabular-nums; letter-spacing:-0.02em}
+.hist li.bad .val{color:var(--bad); font-size:12.5px; letter-spacing:.02em; line-height:1.5}
+.hist .meta{color:var(--mute); font-size:13.5px; min-width:0}
+.hist .meta b{color:var(--fg); font-family:var(--mono); font-weight:600}
+/* A file name is as long as someone's folder habits. One line, clipped. */
+.srcline{font-family:var(--mono); font-size:12px; color:var(--mute); margin:0 0 10px;
+         overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.crumb .pill span{display:inline-block; vertical-align:bottom; max-width:190px;
+                  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.checks .det{display:block; color:var(--mute); font-size:13.5px; margin-top:2px}
+
+.note{border-left:3px solid var(--line); padding:2px 0 2px 14px; color:var(--mute); font-size:14px}
+.note b{color:var(--fg)}
+
+.shots{display:flex; gap:12px; flex-wrap:wrap}
+.shots figure{flex:1 1 150px; min-width:0; margin:0}
+.shots img{width:100%; display:block; border:1px solid var(--line); border-radius:9px; background:#000}
+.shots figcaption{font-size:13px; color:var(--mute); margin-top:6px; font-variant-numeric:tabular-nums}
+.shots figcaption b{color:var(--fg); font-family:var(--mono)}
+
+#chart{width:100%; height:150px; display:block; border:1px solid var(--line); border-radius:10px; background:var(--panel)}
+.chartcap{font-size:13px; color:var(--mute); margin-top:7px}
+
+/* ---- the call ---- */
+.vitals{display:flex; gap:10px; flex-wrap:wrap}
+.vital{flex:1 1 130px; border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--panel)}
+.vital .vk{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); font-weight:600}
+.vital .vv{font-family:var(--mono); font-size:26px; font-weight:600; line-height:1.1; margin-top:4px;
+           font-variant-numeric:tabular-nums}
+.vital .vv small{font-size:14px; font-weight:500}
+.vital.bad{background:var(--bad-bg); border-color:var(--bad-line)}
+.vital.bad .vv{color:var(--bad)}
+.vital.good{background:var(--ok-bg); border-color:var(--ok-line)}
+.vital.good .vv{color:var(--ok)}
+
+textarea{width:100%; min-height:84px; resize:vertical; font-family:var(--mono); font-size:11.5px;
+         line-height:1.4; padding:10px 12px; border-radius:9px; border:1px solid var(--line);
+         background:var(--bg); color:var(--fg); word-break:break-all}
+.step{border:1px solid var(--line); border-radius:11px; padding:15px 16px; background:var(--panel)}
+.step + .step{margin-top:12px}
+.step .sn{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+          color:var(--mute); font-weight:600; margin-bottom:7px}
+.pill{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px;
+      letter-spacing:.06em; text-transform:uppercase; padding:5px 11px; border-radius:20px;
+      border:1px solid var(--line); color:var(--mute)}
+.pill i{width:7px; height:7px; border-radius:50%; background:var(--mute); flex:0 0 auto}
+.pill.on{color:var(--ok); border-color:var(--ok-line); background:var(--ok-bg)}
+.pill.on i{background:var(--ok)}
+.pill.wait{color:var(--warn); border-color:var(--warn-line); background:var(--warn-bg)}
+.pill.wait i{background:var(--warn); animation:blink 1s step-end infinite}
+
+.err{background:var(--bad-bg); border:1px solid var(--bad-line); color:var(--bad);
+     padding:13px 15px; border-radius:9px; font-size:14.5px}
+code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding:1px 4px; border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="appbar">
+  <img class="mark" src="./icon-192.png" alt="">
+  <span class="abt" id="pageTitle">Knee range of motion</span>
+  <span class="pill" id="swPill" hidden><i></i><span id="swText">offline ready</span></span>
+</div>
+
+<div class="content" id="content">
+<div class="stage">
+
+<!-- ================= MEASURE: the landing screen =================
+     There is no separate home screen. It had two cards, "On your own" and
+     "With your clinician", which went to the same two places as the first two
+     tabs -- the same job offered twice, with the bottom half of the screen left
+     empty to prove it. The tab bar wins that argument: it is always on screen
+     and costs no taps. So this screen carries what the home screen was for --
+     the claim and the promise -- above the only question it has left to ask. -->
+<section id="practice">
+  <h1>Measure a knee at home</h1>
+  <p class="sub" style="margin-bottom:20px">It checks whether the recording can be measured at
+  all, and only then gives you an angle.</p>
+  <h2>Where is the video coming from?</h2>
+  <div class="cards">
+    <button class="card" id="goFilm">
+      <span class="ic">1</span>
+      <span class="cw">
+        <span class="ct">Film it now</span>
+        <span class="cd">Warns you the moment a joint leaves the picture, and keeps warning you
+        while you record. Recording stays locked until the framing is good.</span>
+      </span>
+    </button>
+    <button class="card" id="goFile">
+      <span class="ic">2</span>
+      <span class="cw">
+        <span class="ct">Use a video I filmed</span>
+        <span class="cd">Plays it through once and flags every moment the framing went wrong,
+        with a timestamp.</span>
+      </span>
+    </button>
+    <button class="card" id="goSample" hidden>
+      <span class="ic alt">&middot;</span>
+      <span class="cw">
+        <span class="ct">Use the example clip</span>
+        <span class="cd">The one take in the pilot that measured cleanly.</span>
+      </span>
+    </button>
+  </div>
+
+  <p class="note" style="margin-top:22px">Nothing is uploaded. The video, the pose and the angle
+  stay on this device, and in a call the two devices talk <b>straight to each other</b>, with no
+  server in between. Every take is kept under <b>History</b>, refused ones included, so a single
+  angle can be read against the ones before it.</p>
+</section>
+
+<!-- ================= HISTORY: F3 =================
+     PROPOSAL.md line 148. The result screen tells you to treat the angle as a
+     figure to watch over weeks -- which it was saying inside an app that
+     measured a knee and then threw the answer away. This is the screen that
+     sentence needs in order to be true. -->
+<section id="history" hidden>
+  <h1>What this knee has done</h1>
+  <p class="sub" style="margin-bottom:18px">Every take saved on this device, the refused ones
+  included. One angle is not worth acting on; a run of them is the thing to look at.</p>
+
+  <p class="note" id="histEmpty"><b>Nothing saved yet.</b> Measure something and it lands here
+  &mdash; with its angle, or with the reason it was refused. Nothing is sent anywhere: this list
+  lives in this browser on this device, and clearing the browser's site data erases it.</p>
+
+  <div id="histChangeBox" hidden>
+    <h2>Change since the previous take</h2>
+    <div class="hero" id="histHero" style="margin-top:-2px">
+      <div class="label" id="histLabel">Change</div>
+      <div class="figure" id="histFigure">&mdash;</div>
+      <div class="range" id="histWhy"></div>
+    </div>
+  </div>
+
+  <div id="histListBox" hidden style="margin-top:4px">
+    <h2>Every take on this device</h2>
+    <ul class="hist" id="histList"></ul>
+    <div class="controls" style="margin-top:14px">
+      <button id="histClear" class="ghost">Forget all of these</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPTURE ================= -->
+<section id="capture" hidden>
+  <div class="crumb">
+    <button class="ghost" id="backFromCapture">&larr; Back</button>
+    <span class="pill" id="capPill"><i></i><span id="capModeText">camera</span></span>
+  </div>
+
+  <div class="frame" id="capFrame">
+    <video id="video" playsinline muted></video>
+    <!-- The guide gets a canvas of its own, below the skeleton's. grab() composites
+         the video and the SKELETON overlay into the end frames on the result screen;
+         a guide baked into those would draw lines across the one picture whose job
+         is to show exactly where the hip dot landed. -->
+    <canvas id="guideCv"></canvas>
+    <canvas id="overlay"></canvas>
+    <div class="alert idle" id="alert">
+      <div class="al" id="alertLine">Not watching yet</div>
+      <div class="aw" id="alertWhy">Turn on the camera and sit side-on, with your whole upper
+      body in shot.</div>
+    </div>
+    <div class="joints" id="joints" hidden>
+      <span id="jHip">hip</span><span id="jKnee">knee</span><span id="jAnkle">ankle</span><span id="jToe">toe</span>
+    </div>
+    <div class="recdot" id="recDot" hidden><i></i><span id="recText">REC</span></div>
+    <div class="angbadge" id="angBadge" hidden><span class="lk">KNEE</span><span id="angVal">&mdash;</span></div>
+    <div class="placeholder" id="placeholder">Starting&hellip;</div>
+  </div>
+
+  <p class="note" id="guideNote" style="margin-top:12px">The corner marks are the zone the app
+  counts as safely inside the frame. Keep <b>hip, knee and ankle</b> inside them &mdash; those
+  three are what the angle is built from, and they are labelled on your body as the tracker finds
+  them: <b>green inside, amber on the edge, red outside</b>. Nothing here asks you to put your
+  face in shot.</p>
+
+  <div class="holdwrap" id="holdWrap" hidden style="margin-top:12px">
+    <span id="holdLabel">Hold the framing</span>
+    <div class="meter"><span id="holdBar"></span></div>
+  </div>
+
+  <div class="controls" style="margin-top:14px">
+    <button id="btnCam" hidden>Turn on camera</button>
+    <button id="btnRec" class="ghost" disabled hidden>Record</button>
+    <button id="btnGuide" class="ghost">Hide the guide</button>
+  </div>
+
+  <div class="err" id="error" hidden style="margin-top:14px"></div>
+
+  <div style="margin-top:20px" id="liveLogBox" hidden>
+    <h2>Warnings so far</h2>
+    <ul class="log" id="liveLog"></ul>
+  </div>
+
+  <input type="file" id="fileInput" accept="video/*" style="position:absolute;width:1px;height:1px;opacity:0">
+</section>
+
+<!-- ================= RESULT ================= -->
+<section id="result" hidden>
+  <p class="srcline" id="resSrc" hidden></p>
+  <div class="hero" id="heroBox">
+    <div class="label" id="heroLabel">Range of motion</div>
+    <div class="figure" id="heroFigure">&mdash;</div>
+    <div class="range" id="heroRange"></div>
+  </div>
+
+  <div style="margin-top:20px" id="logBox" hidden>
+    <h2>Warnings during the take</h2>
+    <p class="note" style="margin:-4px 0 12px" id="logNote"></p>
+    <ul class="log" id="warnLog"></ul>
+  </div>
+
+  <div style="margin-top:20px">
+    <h2>What was checked</h2>
+    <ul class="checks" id="checks"></ul>
+  </div>
+
+  <div style="margin-top:20px" id="framesBox" hidden>
+    <h2>The two end frames</h2>
+    <!-- These are the single most extreme frames of the whole take. The range quoted
+         above trims the outer 5% at each end, so one unlucky frame cannot set the
+         number -- which means these two pictures sit OUTSIDE the quoted range by
+         design, and read wider than it. Said here so the gap is not a surprise. -->
+    <p class="note" id="endsNote" style="margin:-4px 0 12px">The single most extreme
+    frames of the take. The range above trims the outermost 5% at each end, so one bad
+    frame cannot set the number &mdash; these two sit outside it and read wider.</p>
+    <div class="shots">
+      <figure><img id="shotLo" alt="The frame where the knee was straightest, with the tracked hip, knee and ankle drawn on it"><figcaption id="capLo"></figcaption></figure>
+      <figure><img id="shotHi" alt="The frame where the knee was most bent, with the tracked hip, knee and ankle drawn on it"><figcaption id="capHi"></figcaption></figure>
+    </div>
+    <p class="note" style="margin-top:12px"><b>If the hip dot is not on your hip, the number is wrong</b>
+    &mdash; whatever the checks above say. A hip marked halfway down the thigh still produces a
+    believable-looking angle, and the checks on this page cannot always detect that.
+    Looking at the picture can.</p>
+  </div>
+
+  <div style="margin-top:20px">
+    <h2>Knee angle through the take</h2>
+    <canvas id="chart"></canvas>
+    <p class="chartcap" id="chartCap"></p>
+  </div>
+
+  <p class="note" style="margin-top:20px" id="caveat"></p>
+
+  <div class="controls" style="margin-top:20px">
+    <button id="btnAgain" class="ghost">Start over</button>
+    <button id="btnHist" class="ghost">See it beside the others</button>
+  </div>
+</section>
+
+<!-- ================= THE CALL ================= -->
+<section id="doctor" hidden>
+  <div class="crumb">
+    <button class="ghost" id="backFromDoctor">&larr; Back</button>
+    <span class="pill" id="callPill"><i></i><span id="callState">not connected</span></span>
+  </div>
+
+  <!-- role -->
+  <div id="rolePick">
+    <p class="note" style="margin-bottom:16px">The call is <b>direct between the two devices</b>.
+    There is no server in the middle and no account &mdash; each side pastes one code from the
+    other and they connect. The pose is measured on the patient's own device; what crosses the
+    link is the video and six joint positions per frame.</p>
+    <div class="cards">
+      <button class="card" id="roleP">
+        <span class="ic">P</span>
+        <span class="cw"><span class="ct">I am the patient</span>
+        <span class="cd">Your camera, your knee. Your device measures the angle and sends it.</span></span>
+      </button>
+      <button class="card" id="roleD">
+        <span class="ic">D</span>
+        <span class="cw"><span class="ct">I am the clinician</span>
+        <span class="cd">You watch. You see the live angle, the range so far, and the same framing
+        warnings the patient sees.</span></span>
+      </button>
+    </div>
+
+    <h2 style="margin-top:26px">What crosses the link</h2>
+    <ul class="strip">
+      <li><span class="k">travels</span><span><b>The video, and the patient's own measurement.</b>
+        Six joint positions and one verdict, about twelve times a second, on a data channel
+        beside the picture.</span></li>
+      <li><span class="k">stays put</span><span><b>The recording, the pose model, the history.</b>
+        The clinician is shown the measurement the patient's device made &mdash; not a second
+        measurement taken from a compressed copy of the video.</span></li>
+      <li><span class="k">never exists</span><span><b>An account, a server, a stored copy.</b>
+        The two browsers connect to each other. There is nothing in the middle to hold a
+        recording, so there is nothing to ask to delete it.</span></li>
+    </ul>
+    <p class="note" style="margin-top:14px"><b>The refusal travels too.</b> When the patient's
+    framing goes wrong, the clinician's screen stops showing an angle and says why. A clinician
+    reading a number that the patient's own device would not stand behind is the failure this
+    is built to prevent.</p>
+  </div>
+
+  <!-- patient -->
+  <div id="sidePatient" hidden>
+    <div class="frame" id="docFrame">
+      <video id="docVideo" playsinline muted></video>
+      <canvas id="docOverlay"></canvas>
+      <div class="alert idle" id="docAlert">
+        <div class="al" id="docAlertLine">Camera off</div>
+        <div class="aw" id="docAlertWhy">Turn it on to start measuring.</div>
+      </div>
+      <div class="joints" id="docJoints" hidden>
+        <span id="dHip">hip</span><span id="dKnee">knee</span><span id="dAnkle">ankle</span><span id="dToe">toe</span>
+      </div>
+    </div>
+    <div class="vitals" style="margin-top:12px">
+      <div class="vital" id="vFlexBox"><div class="vk">Knee now</div><div class="vv" id="vFlex">&mdash;</div></div>
+      <div class="vital" id="vRomBox"><div class="vk">Range this call</div><div class="vv" id="vRom">&mdash;</div></div>
+    </div>
+    <div class="controls" style="margin-top:14px">
+      <button id="docCam">Turn on camera</button>
+      <button class="ghost danger" id="docHang" hidden>End call</button>
+    </div>
+    <div class="err" id="docErr" hidden style="margin-top:14px"></div>
+
+    <div style="margin-top:20px" id="pSignal">
+      <h2>Connect the clinician</h2>
+      <div class="step">
+        <div class="sn">Step 1 &mdash; send this</div>
+        <p style="font-size:14px;margin-bottom:9px">Make the invite code and send it to the
+        clinician any way you like.</p>
+        <div class="controls" style="margin-bottom:10px">
+          <button class="ghost" id="pMake">Make invite code</button>
+          <button class="ghost" id="pCopy" hidden>Copy</button>
+        </div>
+        <textarea id="pOffer" readonly hidden></textarea>
+      </div>
+      <div class="step">
+        <div class="sn">Step 2 &mdash; paste their reply</div>
+        <textarea id="pAnswer" placeholder="paste the clinician's reply code"></textarea>
+        <div class="controls" style="margin-top:10px">
+          <button id="pJoin">Connect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- clinician -->
+  <div id="sideDoc" hidden>
+    <div class="frame wide" id="remFrame">
+      <video id="remVideo" playsinline autoplay style="pointer-events:auto"></video>
+      <canvas id="remOverlay"></canvas>
+      <div class="alert idle" id="remAlert">
+        <div class="al" id="remAlertLine">Waiting for the patient</div>
+        <div class="aw" id="remAlertWhy">Nothing is being measured yet.</div>
+      </div>
+      <div class="joints" id="remJoints" hidden>
+        <span id="rHip">hip</span><span id="rKnee">knee</span><span id="rAnkle">ankle</span><span id="rToe">toe</span>
+      </div>
+      <div class="placeholder" id="remPlaceholder">No video yet.</div>
+    </div>
+    <div class="vitals" style="margin-top:12px">
+      <div class="vital" id="rFlexBox"><div class="vk">Knee now</div><div class="vv" id="rFlex">&mdash;</div></div>
+      <div class="vital" id="rRomBox"><div class="vk">Range this call</div><div class="vv" id="rRom">&mdash;</div></div>
+      <div class="vital" id="rTrustBox"><div class="vk">Measurable</div><div class="vv" id="rTrust">&mdash;</div></div>
+    </div>
+    <p class="note" style="margin-top:14px" id="rTrustWhy">Nothing yet.</p>
+    <div class="controls" style="margin-top:14px">
+      <button class="ghost danger" id="dHang" hidden>End call</button>
+    </div>
+    <div class="err" id="dErr" hidden style="margin-top:14px"></div>
+
+    <div style="margin-top:20px" id="dSignal">
+      <h2>Join the patient</h2>
+      <div class="step">
+        <div class="sn">Step 1 &mdash; paste their invite</div>
+        <textarea id="dOffer" placeholder="paste the patient's invite code"></textarea>
+        <div class="controls" style="margin-top:10px">
+          <button id="dAccept">Make reply code</button>
+        </div>
+      </div>
+      <div class="step" id="dReplyStep" hidden>
+        <div class="sn">Step 2 &mdash; send this back</div>
+        <div class="controls" style="margin-bottom:10px">
+          <button class="ghost" id="dCopy">Copy</button>
+        </div>
+        <textarea id="dAnswer" readonly></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:20px" id="dLogBox" hidden>
+      <h2>Framing warnings during the call</h2>
+      <ul class="log" id="dLog"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUIDE ================= -->
+<section id="guide" hidden>
+  <h2>What it warns you about</h2>
+  <ul class="strip">
+    <li><span class="k">out of shot</span><span><b>Hip, knee, ankle or toe over the edge.</b>
+      The angle needs hip, knee and ankle together; lose one and there is nothing to measure.</span></li>
+    <li><span class="k">on the edge</span><span><b>A joint within a hair of the frame.</b>
+      It drops out the moment you start moving.</span></li>
+    <li><span class="k">torso cut off</span><span><b>Upper body out of shot.</b>
+      The tracker then guesses where the hip is, and the angle is built on that guess.</span></li>
+    <li><span class="k">facing the lens</span><span><b>Leg pointing at the camera.</b>
+      Foreshortening makes the thigh look short, which bends the angle.</span></li>
+    <li><span class="k">legs merged</span><span><b>One leg hidden behind the other.</b>
+      One of the two skeletons is then invented.</span></li>
+  </ul>
+  <p class="note" style="margin-top:14px"><b>No angle is better than a wrong angle.</b>
+  When a check fails the app says so and gives no number. That refusal is the point of the
+  project &mdash; a number from a bad recording still looks like a number.</p>
+
+  <h2 style="margin-top:26px">What this is, and is not</h2>
+  <ul class="strip">
+    <li><span class="k">it is</span><span><b>An instrument that reports its own validity.</b>
+      It tells you whether the recording can carry a measurement before it gives you one.</span></li>
+    <li><span class="k">it is</span><span><b>Capture guidance.</b>
+      One instruction at a time, while you film, in words you can act on.</span></li>
+    <li><span class="k">it is not</span><span><b>A therapy coach.</b>
+      It never tells you how to exercise.</span></li>
+    <li><span class="k">it is not</span><span><b>A diagnosis.</b>
+      It never tells you whether a number is normal. That stays with your clinician.</span></li>
+  </ul>
+
+  <h2 style="margin-top:26px">How to film it</h2>
+  <ul class="strip">
+    <li><span class="k">sit</span><span>Side-on to the camera, worked leg nearer the lens.</span></li>
+    <li><span class="k">frame</span><span>Shoulder to foot in shot, with room to spare at the bottom.
+      <b>The camera screen draws this for you</b> &mdash; corner marks for the safe zone, and
+      hip, knee and ankle labelled on your body as the tracker finds them. The corners turn green
+      when the framing passes.</span></li>
+    <li><span class="k">move</span><span>Straighten and bend slowly, five times. Slowly matters more than far.</span></li>
+    <li><span class="k">then</span><span>Look at the two end frames. If the hip dot is not on your hip,
+      film it again &mdash; whatever the checks said.</span></li>
+  </ul>
+
+  <h2 style="margin-top:26px">The small print</h2>
+  <p class="note">The angle uses only the direction from knee to hip, so a hip marked in the wrong
+  place goes straight into the number. That is why the app does not report an angle unless the
+  thigh and lower leg are in proportion on screen.</p>
+  <p class="note" style="margin-top:12px"><b>Nothing here has been checked against a goniometer.</b>
+  It reports that repetitions agree with one another, never that the angle is the true angle.</p>
+  <p class="note" style="margin-top:12px">Thresholds are the ones in <code>src/28_framing_check.py</code>
+  and <code>src/29_pilot_t1_report.py</code>. Pose from MediaPipe BlazePose, video mode. The pose
+  runs on this device. Outside a call nothing leaves it at all.</p>
+</section>
+
+</div>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <button class="tab on" id="tabMeasure" aria-label="Measure">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5v8.2l7.4 5.1"/><circle cx="8.5" cy="11.7" r="2.4"/></svg>
+    <span>Measure</span>
+  </button>
+  <button class="tab" id="tabCall" aria-label="Call">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="6.4" width="13" height="11.2" rx="2.2"/><path d="M15.8 10.6l5.4-2.9v8.6l-5.4-2.9z"/></svg>
+    <span>Call</span>
+  </button>
+  <button class="tab" id="tabHistory" aria-label="History">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.4h16.8"/><path d="M6.6 16.6l4.1-4.6 3 2.2 4.6-6"/></svg>
+    <span>History</span>
+  </button>
+  <button class="tab" id="tabGuide" aria-label="Guide">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 11.1v5.3"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg>
+    <span>Guide</span>
+  </button>
+</nav>
+
+</div>
+
+<script type="module">
+/* The model and the pose library are loaded from ./vendor if they are there and
+   from the CDN if they are not. Vendored, the page needs no network at all --
+   which is the difference between a demo that works in a lecture room and one
+   that depends on the room's wifi. See DEMO.md. */
+const LOCAL = { lib:"./vendor/vision_bundle.mjs", wasm:"./vendor/wasm",
+                model:"./vendor/pose_landmarker_full.task" };
+const CDN = {
+  lib:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+  wasm:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
+  model:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
+        "pose_landmarker_full/float16/1/pose_landmarker_full.task" };
+const SAMPLE = "./sample/clip.mp4";
+
+async function has(url){
+  try { return (await fetch(url, { method:"HEAD" })).ok; } catch(e){ return false; }
+}
+
+/* ------------------------------------------------------------------ *
+ * Thresholds. Every one of these is carried over from the python that
+ * produced the findings, so the app and the report cannot drift apart.
+ * ------------------------------------------------------------------ */
+const MARGIN_PX    = 20;    // src/28: a joint this close to the edge counts as out
+const TIGHT_FRAC   = 0.03;  // src/28: within 3% of an edge is "about to leave"
+const MERGE_FRAC   = 0.30;  // src/29: ankles closer than this share of a thigh = one leg
+const PLAUSIBLE    = [0.55, 1.75];  // src/29: shank/thigh in the image, for a real leg
+const HOLD_MS      = 1000;  // the framing must stay good this long before Record unlocks
+const MIN_FRAMES   = 20;    // src/29 refuses to measure below this many usable frames
+const MIN_ARC      = 15;    // src/28: below this the knee did not do a repetition
+const TORSO_TILT   = 60;    // pilot_t1, 2026-12-02: hip-to-shoulder line further than this from upright = upper body not in shot
+const ARC_MARGIN   = 1.25;  // how much more knee arc one leg needs before it decides
+const WEEKLY_CHANGE = 5;    // the smallest week-to-week change worth detecting
+
+/* src/29's MOVER (1.2 thigh-lengths of ankle travel) is used to pick which leg
+   moved and NOT as a gate on whether the take is measurable. An ankle swinging
+   1.2 thigh-lengths implies an arc of about 74 degrees, so gating on it would
+   throw out every range of motion below that -- the whole range that matters
+   clinically. The arc is gated directly instead, at src/28's 15 degrees. */
+
+/* The pose model's own confidence is deliberately NOT used as a gate.
+   On self-filmed clips it scored the knee 0.05 and the ankle 0.12 while the
+   positions were correct, so gating on it throws away good measurements and
+   keeps bad ones. The checks below are geometric instead. */
+// BlazePose landmark indices. foot_index (31/32) is the toe: it is WARNED about
+// but never measured on, because the angle is hip-knee-ankle and nothing else.
+const LM = { shoulderL:11, shoulderR:12, hipL:23, hipR:24, kneeL:25, kneeR:26,
+             ankleL:27, ankleR:28, footL:31, footR:32 };
+
+/* ------------------------------------------------------------------ *
+ * Geometry
+ * ------------------------------------------------------------------ */
+const dist = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+
+/** Flexion in degrees: 0 = straight leg, larger = more bent. */
+function flexion(hip, knee, ankle){
+  const ax = hip.x-knee.x, ay = hip.y-knee.y;
+  const cx = ankle.x-knee.x, cy = ankle.y-knee.y;
+  const cos = (ax*cx+ay*cy) / (Math.hypot(ax,ay)*Math.hypot(cx,cy) + 1e-9);
+  return 180 - Math.acos(Math.max(-1, Math.min(1, cos))) * 180/Math.PI;
+}
+
+function median(a){
+  if(!a.length) return NaN;
+  const s = [...a].sort((x,y)=>x-y), m = s.length>>1;
+  return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+}
+function pct(a, p){
+  if(!a.length) return NaN;
+  const s = [...a].sort((x,y)=>x-y);
+  const i = (s.length-1) * p/100, lo = Math.floor(i), hi = Math.ceil(i);
+  return lo===hi ? s[lo] : s[lo] + (s[hi]-s[lo])*(i-lo);
+}
+function medfilt5(y){
+  const out = y.slice();
+  for(let i=2;i<y.length-2;i++) out[i] = median(y.slice(i-2,i+3));
+  return out;
+}
+function stdev(a){
+  if(a.length<2) return 0;
+  const m = a.reduce((s,v)=>s+v,0)/a.length;
+  return Math.sqrt(a.reduce((s,v)=>s+(v-m)*(v-m),0)/a.length);
+}
+
+/** Local maxima with at least `prom` prominence, thinned to `gap` samples apart. */
+function peaks(y, prom, gap){
+  const cand = [];
+  for(let i=1;i<y.length-1;i++) if(y[i]>=y[i-1] && y[i]>y[i+1]) cand.push(i);
+  const kept = [];
+  for(const i of cand){
+    let l = i, lmin = y[i];
+    while(l>0 && y[l-1] <= y[i]){ l--; if(y[l]<lmin) lmin = y[l]; }
+    let r = i, rmin = y[i];
+    while(r<y.length-1 && y[r+1] <= y[i]){ r++; if(y[r]<rmin) rmin = y[r]; }
+    if(y[i] - Math.max(lmin, rmin) >= prom) kept.push(i);
+  }
+  kept.sort((a,b)=>y[b]-y[a]);
+  const out = [];
+  for(const i of kept) if(out.every(j => Math.abs(i-j) >= gap)) out.push(i);
+  return out.sort((a,b)=>a-b);
+}
+
+/** Pull one side's joints out of a landmark list, in pixels. */
+function leg(lms, side, W, H){
+  const px = i => ({ x: lms[i].x*W, y: lms[i].y*H });
+  return side === "L"
+    ? { hip:px(LM.hipL), knee:px(LM.kneeL), ankle:px(LM.ankleL),
+        shoulder:px(LM.shoulderL), foot:px(LM.footL) }
+    : { hip:px(LM.hipR), knee:px(LM.kneeR), ankle:px(LM.ankleR),
+        shoulder:px(LM.shoulderR), foot:px(LM.footR) };
+}
+const inFrame  = (p,W,H) => p.x>MARGIN_PX && p.x<W-MARGIN_PX && p.y>MARGIN_PX && p.y<H-MARGIN_PX;
+const nearEdge = (p,W,H) => p.x < TIGHT_FRAC*W || p.x > (1-TIGHT_FRAC)*W
+                         || p.y < TIGHT_FRAC*H || p.y > (1-TIGHT_FRAC)*H;
+
+/* How far the line from hip to shoulder leans from upright, in degrees: 0 with
+   the shoulder straight above the hip, 90 with the two level. When the upper
+   body is cut off, the tracker still has to put a shoulder somewhere, and it
+   puts it beside the hip, inside the picture -- and the hip it draws is then a
+   guess as well. In the pilot recordings the three close-up takes had a median
+   of 73, 76 and 120 degrees, and every take filmed from further back was
+   between 10 and 19. One person, one room, one chair: the threshold sits in the
+   wide gap between them, and nobody lying down has been filmed. Session log,
+   2026-12-02. */
+const torsoTilt = g => Math.atan2(Math.abs(g.shoulder.x - g.hip.x), g.hip.y - g.shoulder.y) * 180 / Math.PI;
+
+/* ------------------------------------------------------------------ *
+ * The live check — one frame in, one instruction out.
+ * Order matters: the first problem found is the one shown, because a
+ * person can only act on one instruction at a time. `joints` carries the
+ * per-joint verdict separately, so the picture can mark all four at once
+ * while the sentence still names only the thing to do next.
+ * ------------------------------------------------------------------ */
+function checkFrame(lms, W, H){
+  if(!lms) return { state:"stop", line:"No one in shot.",
+    why:"Step into the frame, side-on to the camera.", joints:null };
+
+  const sides = ["L","R"].map(s => {
+    const g = leg(lms, s, W, H);
+    const thigh = dist(g.hip, g.knee), shank = dist(g.knee, g.ankle);
+    return { s, g, thigh, shank, ratio: shank/(thigh||1e-9),
+             whole: inFrame(g.hip,W,H) && inFrame(g.knee,W,H) && inFrame(g.ankle,W,H) };
+  });
+
+  // Judge the leg nearer to a believable shape; that is the one being filmed.
+  const pick = [...sides].sort((a,b) => Math.abs(a.ratio-1) - Math.abs(b.ratio-1))[0];
+  const g = pick.g;
+
+  // Per-joint verdict for the chips along the bottom of the picture. The toe is
+  // reported because people ask about it, and treated more gently because it is
+  // not part of the angle: losing it is a warning, never a reason to refuse.
+  const verdict = p => !inFrame(p,W,H) ? "out" : nearEdge(p,W,H) ? "edge" : "in";
+  const joints = { hip:verdict(g.hip), knee:verdict(g.knee),
+                   ankle:verdict(g.ankle), toe:verdict(g.foot) };
+
+  const out = [["hip",g.hip],["knee",g.knee],["ankle",g.ankle]]
+    .filter(([,p]) => !inFrame(p,W,H)).map(([n]) => n);
+
+  if(!sides.some(s => s.whole))
+    return { state:"stop", leg:pick, joints,
+      line:`Your ${out.join(" and ")} ${out.length>1?"are":"is"} out of shot.`,
+      why:"The angle needs hip, knee and ankle together. Step back, or tilt the camera up." };
+
+  // A close-up. The upper body is cut off, so the shoulder is drawn beside the
+  // hip and the hip itself is a guess. The leg can still come out in proportion,
+  // which is why this is asked before the proportion check and not inside it:
+  // until 2026-12-02 such a frame was shown as "Framing is good".
+  if(torsoTilt(g) > TORSO_TILT)
+    return { state:"fix", leg:pick, joints, line:"Step back — your upper body has to be in shot.",
+      why:"With the upper body cut off the tracker guesses where the hip is, and the angle is built on that guess." };
+
+  // The finding this whole project turns on: with the torso cut off, the tracker
+  // puts the hip halfway down the thigh, and the angle is built on that guess.
+  if(pick.ratio < PLAUSIBLE[0] || pick.ratio > PLAUSIBLE[1]){
+    const torsoOut = !inFrame(g.shoulder, W, H);
+    return torsoOut
+      ? { state:"fix", leg:pick, joints, line:"Step back — your upper body has to be in shot.",
+          why:"With the torso cut off the tracker guesses where the hip is, and the angle is built on that guess." }
+      : { state:"fix", leg:pick, joints, line:"Turn so the leg points across the camera, not at it.",
+          why:"Pointing at the lens makes the thigh look shorter than it is, which bends the angle." };
+  }
+
+  const ankleGap = dist(leg(lms,"L",W,H).ankle, leg(lms,"R",W,H).ankle);
+  if(ankleGap < MERGE_FRAC * pick.thigh)
+    return { state:"fix", leg:pick, joints, line:"Your two legs are on top of each other.",
+      why:"The tracker cannot tell them apart, so one of the two it draws is invented." };
+
+  const tightNames = [["hip",g.hip],["knee",g.knee],["ankle",g.ankle]]
+    .filter(([,p]) => nearEdge(p,W,H)).map(([n]) => n);
+  if(tightNames.length)
+    return { state:"fix", leg:pick, joints,
+      line:`Your ${tightNames.join(" and ")} ${tightNames.length>1?"are":"is"} right on the edge.`,
+      why:"A joint touching the edge drops out as soon as you start moving. Step in, or back." };
+
+  // The toe is checked last and warned about most gently, because the
+  // measurement never uses it. Said out loud anyway: it is the first to go.
+  if(joints.toe === "out")
+    return { state:"fix", leg:pick, joints, line:"Your toe is out of shot.",
+      why:"The angle does not use the toe, so this is still measurable — but the ankle is next to go." };
+
+  return { state:"ok", leg:pick, joints, line:"Framing is good.",
+    why:"Hold still, then start recording." };
+}
+
+/* ------------------------------------------------------------------ *
+ * Measurement — the port of src/29_pilot_t1_report.py
+ * ------------------------------------------------------------------ */
+function seatedWindow(rec, thigh){
+  /* Every clip opens and closes with walking to the chair, and those frames
+     swamp the measurement. During the exercise the knee barely moves — the
+     shank swings under it — so the longest run of near-stationary knee is
+     the part that was actually the exercise. */
+  const n = rec.length;
+  if(n < 60) return rec;
+  const kx = rec.map(f => f.L.knee.x), ky = rec.map(f => f.L.knee.y);
+  const cx = median(kx), cy = median(ky);
+  const near = rec.map((f,i) => Math.hypot(kx[i]-cx, ky[i]-cy) < 0.60*thigh);
+  let best = [0,0,0], i = 0;
+  while(i < n){
+    if(!near[i]){ i++; continue; }
+    let j = i, gap = 0;
+    while(j+1 < n && gap < 10){ j++; gap = near[j] ? 0 : gap+1; }
+    j -= gap;
+    if(j-i > best[0]) best = [j-i, i, j];
+    i = j+1;
+  }
+  return best[0] < 30 ? rec : rec.slice(best[1], best[2]+1);
+}
+
+function measure(all, W, H){
+  const r = { ok:false, frames:all.length };
+  if(all.length < MIN_FRAMES)
+    return Object.assign(r, { fail:"The recording was too short to measure.",
+      hint:"Film at least five slow repetitions." });
+
+  const thigh0 = median(all.flatMap(f => [dist(f.L.hip,f.L.knee), dist(f.R.hip,f.R.knee)]));
+  /* `let`, not `const`: the in-shot filter below narrows this a second time.
+     It was `const` until 2026-12-02, so every take that reached that line threw
+     "Assignment to constant variable" -- that is, every take with the leg in
+     shot. The result screen could never appear. Found by running the page in a
+     browser; no amount of reading the python mirror would have shown it, because
+     the mirror is python. See the session log. */
+  let rec = seatedWindow(all, thigh0);
+  r.frames = rec.length; r.trimmed = all.length - rec.length;
+  r.seconds = +(rec[rec.length-1].t - rec[0].t).toFixed(1);
+
+  const thigh = median(rec.flatMap(f => [dist(f.L.hip,f.L.knee), dist(f.R.hip,f.R.knee)]));
+
+  // 1. Which leg is being exercised? src/28's rule -- the one whose KNEE ANGLE
+  //    moves -- in preference to src/29's, which is the one whose ankle travels
+  //    furthest. Ankle travel is confounded by the body shifting on the chair
+  //    and by the planted foot sliding, and it picks the still leg outright on
+  //    real clips. But the knee angle is hinged on the hip, so it is only worth
+  //    trusting when the limb is leg-shaped and when it separates the two legs
+  //    by a clear margin; otherwise ankle travel, which uses no hip at all, is
+  //    the more robust answer. Same rule as src/29.
+  const arcs = {}, travel = {}, shapes = {};
+  for(const s of ["L","R"]){
+    const fv = rec.map(f => flexion(f[s].hip, f[s].knee, f[s].ankle));
+    arcs[s] = pct(fv,95) - pct(fv,5);
+    shapes[s] = median(rec.map(f => dist(f[s].knee, f[s].ankle) / (dist(f[s].hip, f[s].knee) || 1e-9)));
+    const xs = rec.map(f => f[s].ankle.x), ys = rec.map(f => f[s].ankle.y);
+    travel[s] = Math.hypot(pct(xs,95)-pct(xs,5), pct(ys,95)-pct(ys,5)) / thigh;
+  }
+  const win = arcs.L >= arcs.R ? "L" : "R", lose = win === "L" ? "R" : "L";
+  const clear = shapes[win] > PLAUSIBLE[0] && shapes[win] < PLAUSIBLE[1]
+             && arcs[win] >= ARC_MARGIN * Math.max(arcs[lose], 1e-9);
+  const side = clear ? win : (travel.L >= travel.R ? "L" : "R");
+  r.side = side;
+  r.legBy = clear ? "knee arc" : "ankle travel";
+  r.travel = +travel[side].toFixed(2);
+
+  // 2. Are the two legs told apart? Judged at their furthest, not on average:
+  //    in a seated extension both ankles genuinely meet under the chair at the
+  //    bent end of every repetition, so an average would condemn the exercise
+  //    for doing exactly what it is meant to do.
+  const gaps = rec.map(f => dist(f.L.ankle, f.R.ankle));
+  r.separation = +(pct(gaps,95)/thigh).toFixed(2);
+  r.legsApart = pct(gaps,95) >= MERGE_FRAC * thigh;
+
+  // 3. Frames with a joint over the edge are dropped, not held against the take.
+  //    They cluster at full stretch, so a take that loses many of them reports a
+  //    straight end that is less straight than the real one. Said, not hidden.
+  const whole = rec.filter(f => [f[side].hip, f[side].knee, f[side].ankle].every(p => inFrame(p,W,H)));
+  r.inShot = whole.length / rec.length;
+  r.cropped = r.inShot < 0.90;
+  if(whole.length < MIN_FRAMES){
+    /* WHICH joint left the picture? This used to say "the leg was out of shot"
+       and then tell you to step back so the FOOT stays in view -- advice that is
+       simply wrong when it was the hip that was outside the frame, which is what
+       happens to a clip framed on the leg alone. Being refused is fine. Being
+       refused and sent to fix the wrong end of the leg is not. */
+    const outs = { hip:0, knee:0, ankle:0 };
+    for(const f of rec){
+      if(!inFrame(f[side].hip,   W, H)) outs.hip++;
+      if(!inFrame(f[side].knee,  W, H)) outs.knee++;
+      if(!inFrame(f[side].ankle, W, H)) outs.ankle++;
+    }
+    const worst = ["hip","knee","ankle"].sort((a,b) => outs[b] - outs[a])[0];
+    r.jointOut = worst;
+    const FIX = {
+      hip:   "Film from further back, with your upper body in shot. The angle is measured from "
+           + "the hip down, so a recording framed on the leg alone cannot carry one — and "
+           + "with the torso cut off the tracker puts the hip somewhere on the thigh and the "
+           + "angle comes out believable and wrong.",
+      knee:  "Put the knee in the middle of the picture, with room on all four sides.",
+      ankle: "Step back so the foot stays in view even at full stretch."
+    };
+    return Object.assign(r, {
+      fail: `Your ${worst} was outside the picture for most of the recording.`,
+      hint: FIX[worst] });
+  }
+  rec = whole;
+
+  // 3b. Was the upper body in the picture? Judged over the take, by the median,
+  //     so a few frames of leaning forward to stand up do not condemn it.
+  r.tilt = Math.round(median(rec.map(f => torsoTilt(f[side]))));
+  r.torsoSeen = r.tilt <= TORSO_TILT;
+
+  // 4. Is the limb in the picture the shape of a leg? Taken from the same hip
+  //    the angle uses, so a clip is never condemned for noise the angle avoids.
+  const ratios = rec.map(f => dist(f[side].knee, f[side].ankle) / (dist(f[side].hip, f[side].knee) || 1e-9));
+  r.ratio = +median(ratios).toFixed(2);
+  r.plausible = r.ratio > PLAUSIBLE[0] && r.ratio < PLAUSIBLE[1];
+
+  // the angle itself
+  const t = rec.map(f => f.t - rec[0].t);
+  const fv = medfilt5(rec.map(f => flexion(f[side].hip, f[side].knee, f[side].ankle)));
+  r.trace = { t, fv };
+  r.p5 = pct(fv, 5); r.p95 = pct(fv, 95); r.arc = r.p95 - r.p5;
+
+  // src/29 used a minimum spacing of about half a second between repetitions.
+  // Frames arrive here at whatever rate the device managed, so work it out.
+  const fps = rec.length / Math.max(0.5, rec[rec.length-1].t - rec[0].t);
+  const prom = Math.max(8, 0.25 * r.arc);
+  const gap = Math.max(4, Math.round(fps * 0.5));
+  const bent = peaks(fv, prom, gap);
+  const straight = peaks(fv.map(v => -v), prom, gap);
+  r.reps = Math.min(bent.length, straight.length);
+  r.bentIdx = bent; r.straightIdx = straight;
+  if(bent.length >= 3) r.spreadBent = stdev(bent.map(i => fv[i]));
+  if(straight.length >= 3) r.spreadStraight = stdev(straight.map(i => fv[i]));
+
+  r.moved = r.arc >= MIN_ARC;
+  /* An implausible limb has TWO causes and they need opposite instructions.
+     With the torso out of frame the tracker guesses where the hip is, and the
+     fix is to step back. With the leg pointing at the lens the hip is found
+     correctly and the THIGH is foreshortened to almost nothing, so the shank
+     comes out several times longer than it -- and the fix is to turn side-on.
+     Telling someone to step back when the problem is that they are facing the
+     camera is the same mistake as telling them to keep the foot in view when it
+     was the hip that left: true diagnosis, impossible instruction. Decided from
+     the take, not guessed. */
+  if(!r.plausible)
+    r.torsoOut = rec.filter(f => !inFrame(f[side].shoulder, W, H)).length > rec.length / 2;
+
+  r.ok = r.torsoSeen && r.moved && r.legsApart && r.plausible && r.reps >= 2;
+  if(!r.ok){
+    r.fail = !r.torsoSeen ? "Your upper body was not in the picture."
+      : !r.plausible
+      ? "The thigh and lower leg are out of proportion on screen."
+      : !r.legsApart ? "Both traces landed on the same leg."
+      : !r.moved ? "The knee barely moved."
+      : "Fewer than two complete repetitions.";
+    r.hint = !r.torsoSeen
+      ? "Film again from further back, with your upper body in shot. With the upper body cut off, "
+        + "the tracker has to guess where the hip is, and the angle is built on that guess."
+      : !r.plausible
+      ? (r.torsoOut
+          ? "Film again from further back, with your upper body in shot. With the torso cut off "
+            + "the tracker has to guess where the hip is, and the angle is built on that guess."
+          : "Sit side-on, so the leg moves across the picture instead of pointing at the camera. "
+            + "A thigh that points at the camera looks much shorter than it is, which is why the "
+            + "lower leg came out several times longer than the thigh.")
+      : !r.legsApart ? "Sit side-on so the worked leg is nearer the camera."
+      : !r.moved ? "Straighten and bend the knee slowly, five times over."
+      : "Straighten and bend the knee slowly, five times over — a repetition is one bend and one "
+        + "straighten, and two of them are needed before they can be compared.";
+  }
+  return r;
+}
+
+/* ------------------------------------------------------------------ *
+ * Wiring
+ * ------------------------------------------------------------------ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+const video = $("video"), overlay = $("overlay"), ctx = overlay.getContext("2d");
+
+let landmarker = null, stream = null, loop = false, recording = false, readingFile = false;
+let frames = [], holdSince = 0, dims = { W:0, H:0 };
+
+/* ------------------------------------------------------------------ *
+ * ONE monotonic clock for the pose tracker.
+ *
+ * The landmarker runs in VIDEO mode, and in VIDEO mode it keeps a clock of its
+ * own: every timestamp handed to detectForVideo has to be later than the last
+ * one it saw -- for the whole LIFETIME OF THE LANDMARKER, not per clip, per
+ * camera session or per screen. One landmarker is built here and reused for
+ * everything, so there is exactly one clock and it only ever goes forward.
+ *
+ * Until 2026-12-02 there were two cursors, one for filming and one for the
+ * call, and both were set back to 0 at the start of every run. The first run
+ * worked. The second handed the tracker a time from the past, so every single
+ * detectForVideo threw, the throw was swallowed, and the page said "No one in
+ * shot" about a clip it had measured correctly a minute before. Going home and
+ * picking the same example clip again was enough to break it.
+ *
+ * So: the cursor is never reset. Starting a run only pushes the BASE forward
+ * past it, which keeps the true spacing between frames while staying ahead of
+ * the tracker's clock.
+ * ------------------------------------------------------------------ */
+let mpTs = 0, mpBase = 0, mpThrew = null;
+function mpRestart(){ mpBase = mpTs + 100; mpThrew = null; }
+function mpClock(mediaTime){
+  const ts = Math.max(mpTs + 1, mpBase + Math.round(mediaTime * 1000));
+  mpTs = ts;
+  return ts;
+}
+/* A frame the tracker DROPS is ordinary. A frame it THROWS on is not, and the
+   old build could not tell them apart because it caught and discarded both.
+   The first message is kept, so a take that produced nothing can say why. */
+function mpDetect(src, ts){
+  try { return landmarker.detectForVideo(src, ts); }
+  catch(e){ if(!mpThrew) mpThrew = (e && e.message) ? e.message : String(e); return null; }
+}
+
+/* ------------------------------------------------------------------ *
+ * The tracker is handed a CANVAS, never the <video> element itself.
+ *
+ * A .MOV off a phone carries a rotation flag rather than rotated pixels. The
+ * browser applies it when it DISPLAYS the video — videoWidth and videoHeight
+ * come back already swapped, so the letterboxing and the overlay are laid out
+ * correctly — but the decoded texture a GPU reader is handed can still be in the
+ * recorded orientation. The landmarks then come back in a frame that is turned a
+ * quarter circle from the one on screen, and multiplying them by this W and H
+ * scatters the skeleton across the room instead of laying it down the leg.
+ *
+ * Painting the frame into a canvas first forces the browser's own rotation to be
+ * applied, so the pixels the tracker sees are the pixels on the screen. One
+ * drawImage a frame, on a canvas that is reused; the cost is not measurable next
+ * to the pose itself.
+ *
+ * It was a portrait clip that showed this. The landscape takes of the same
+ * exercise tracked correctly all along, which is exactly the shape of an
+ * orientation fault.
+ * ------------------------------------------------------------------ */
+const mpCv = document.createElement("canvas");
+const mpCtx = mpCv.getContext("2d");
+function mpSource(src, W, H){
+  try{
+    if(mpCv.width !== W || mpCv.height !== H){ mpCv.width = W; mpCv.height = H; }
+    mpCtx.drawImage(src, 0, 0, W, H);
+    return mpCv;
+  }catch(e){
+    // A frame that cannot be copied is better tracked crooked than not at all.
+    return src;
+  }
+}
+
+/* ---- screens ---- */
+const SCREENS = ["practice","capture","result","history","doctor","guide"];
+/* Which tab owns which screen. Filming and its result belong to Measure, so the
+   tab does not jump about mid-take. */
+const TAB_OF = { practice:"tabMeasure", capture:"tabMeasure", result:"tabMeasure",
+                 history:"tabHistory", doctor:"tabCall", guide:"tabGuide" };
+const TAB_IDS = ["tabMeasure","tabCall","tabHistory","tabGuide"];
+/* The bar title. It used to be set only on picking a side of a call and never
+   put back, so once you had been a patient the result screen was still headed
+   "Patient -- live measurement" -- which is exactly the sort of label that ends
+   up in a screenshot and misdescribes what is on it. The screen names it now. */
+const TITLE_OF = { practice:"Knee range of motion", capture:"On your own",
+                   result:"Your measurement", history:"History",
+                   doctor:"With your clinician", guide:"Guide" };
+let barRole = null;
+function showScreen(name){
+  for(const s of SCREENS) $(s).hidden = (s !== name);
+  for(const t of TAB_IDS) $(t).classList.toggle("on", TAB_OF[name] === t);
+  $("pageTitle").textContent =
+    (name === "doctor" && barRole) ? barRole : (TITLE_OF[name] || "Knee range of motion");
+  $("content").scrollTop = 0;
+}
+$("tabMeasure").addEventListener("click", () => stopAndHome());
+$("tabCall").addEventListener("click", () => { stopFilming(); showScreen("doctor"); });
+$("tabHistory").addEventListener("click", () => { stopFilming(); renderHistory(); showScreen("history"); });
+$("tabGuide").addEventListener("click", () => { stopFilming(); showScreen("guide"); });
+
+/* ---- the alert band ---- */
+function paintAlert(el, lineEl, whyEl, state, line, why){
+  el.className = "alert " + (state === "ok" ? "ok" : state === "fix" ? "fix"
+                           : state === "stop" ? "stop" : "idle");
+  lineEl.textContent = line;
+  whyEl.textContent = why || "";
+}
+function say(state, line, why){
+  paintAlert($("alert"), $("alertLine"), $("alertWhy"), state, line, why);
+}
+const JOINT_NAMES = { hip:"hip", knee:"knee", ankle:"ankle", toe:"toe" };
+function paintJoints(box, ids, j){
+  if(!j){ box.hidden = true; return; }
+  box.hidden = false;
+  for(const k of ["hip","knee","ankle","toe"]){
+    const el = $(ids[k]);
+    if(!el) continue;
+    /* The toe is the one chip that must never read as a failure. The angle does
+       not use it, so losing it is a heads-up and not a reason to film again --
+       and a red chip sitting beside a green "framing is good" band is a
+       contradiction the picture should not be able to show. Amber, always. */
+    el.className = (k === "toe" && j[k] === "out") ? "edge" : j[k];
+    el.textContent = j[k] === "out" ? JOINT_NAMES[k] + " out" : JOINT_NAMES[k];
+  }
+}
+function fail(msg){ $("error").hidden = false; $("error").textContent = msg; }
+
+/* ------------------------------------------------------------------ *
+ * The warning log. The live band says one thing at a time and then it is
+ * gone; the log is what is left to look at afterwards. A repeat of the same
+ * warning extends one entry instead of filling the list with duplicates.
+ * ------------------------------------------------------------------ */
+let warnings = [], warnT0 = 0;
+function resetWarnings(){
+  warnings = []; warnT0 = 0;
+  $("liveLog").innerHTML = ""; $("liveLogBox").hidden = true;
+}
+function logWarn(list, check, t){
+  if(!check || check.state === "ok") return;
+  const key = check.state + "|" + check.line;
+  const last = list[list.length-1];
+  if(last && last.key === key) last.until = t;
+  else list.push({ key, state:check.state, line:check.line, from:t, until:t });
+}
+function renderLog(ul, list, limit){
+  const items = limit ? list.slice(-limit) : list;
+  ul.innerHTML = items.map(w => {
+    const d = w.until - w.from;
+    return `<li class="${w.state}"><span class="ts">${w.from.toFixed(1)}s</span>` +
+           `<span class="tx"><b>${esc(w.line)}</b>` +
+           (d >= 0.35 ? ` <span class="dur">— for ${d.toFixed(1)}s</span>` : "") +
+           `</span></li>`;
+  }).join("");
+}
+
+/* ---- model ---- */
+async function model(){
+  if(landmarker) return landmarker;
+  const offline = await has(LOCAL.model);
+  const src = offline ? LOCAL : CDN;
+  const note = offline
+    ? "From this machine. Nothing is downloaded and nothing is sent."
+    : "About 9 MB, once. After that it is cached.";
+  say("", "Loading the pose model…", note);
+  paintAlert($("docAlert"), $("docAlertLine"), $("docAlertWhy"), "", "Loading the pose model…", note);
+  const { FilesetResolver, PoseLandmarker } = await import(src.lib);
+  const files = await FilesetResolver.forVisionTasks(src.wasm);
+  landmarker = await PoseLandmarker.createFromOptions(files, {
+    baseOptions: { modelAssetPath: src.model, delegate: "GPU" },
+    runningMode: "VIDEO", numPoses: 1,
+    minPoseDetectionConfidence: 0.2, minPosePresenceConfidence: 0.2, minTrackingConfidence: 0.2
+  });
+  return landmarker;
+}
+
+function nextFrame(el, fn){
+  if(el.requestVideoFrameCallback) el.requestVideoFrameCallback((now, meta) => fn(meta.mediaTime));
+  else requestAnimationFrame(() => fn(el.currentTime));
+}
+
+/* The video sits object-fit:contain inside a fixed box, so unless a clip happens
+   to match that box it is letterboxed, with bars on two sides. The canvas carries
+   landmark coordinates in the VIDEO's own pixels, so it has to be laid over the
+   video's displayed rectangle -- not over the whole box. Stretched over the box
+   instead, the skeleton is scaled across the bars and lands off the body, which
+   is wrong in exactly the way this app tells people to watch out for. */
+function fitCanvas(cv, W, H){
+  if(!W || !H) return;
+  const box = cv.parentElement.getBoundingClientRect();
+  if(!box.width || !box.height) return;
+  const k = Math.min(box.width / W, box.height / H);
+  const w = W * k, h = H * k;
+  cv.style.left = ((box.width - w) / 2) + "px";
+  cv.style.top = ((box.height - h) / 2) + "px";
+  cv.style.width = w + "px";
+  cv.style.height = h + "px";
+}
+addEventListener("resize", () => {
+  fitCanvas(overlay, dims.W, dims.H);
+  fitCanvas($("guideCv"), dims.W, dims.H);
+  fitCanvas($("docOverlay"), docDims.W, docDims.H);
+  fitCanvas($("remOverlay"), remDims.W, remDims.H);
+  if(shown) chart(shown);
+});
+
+/** Draw both legs on `cv`. `legs` is {L,R} of pixel joints; `state` picks colour. */
+function drawLegs(cv, c2d, W, H, legs, mainSide, state, jv){
+  if(!W || !H) return;
+  if(cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+  fitCanvas(cv, W, H);
+  c2d.clearRect(0,0,W,H);
+  if(!legs) return;
+  const colour = state === "ok" ? "#2fbd79" : state === "fix" ? "#e8a33d" : "#e06a62";
+  const scale = Math.max(2, W/320);
+  for(const s of ["L","R"]){
+    const g = legs[s];
+    if(!g) continue;
+    const main = mainSide === s;
+    c2d.lineCap = "round"; c2d.lineJoin = "round";
+    c2d.strokeStyle = main ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.25)";
+    c2d.lineWidth = scale * (main ? 3.4 : 2.2);
+    c2d.beginPath();
+    c2d.moveTo(g.hip.x,g.hip.y); c2d.lineTo(g.knee.x,g.knee.y); c2d.lineTo(g.ankle.x,g.ankle.y);
+    c2d.stroke();
+    c2d.strokeStyle = main ? colour : "rgba(140,140,140,.75)";
+    c2d.lineWidth = scale * (main ? 1.9 : 1.2);
+    c2d.stroke();
+    /* The three joints the angle is built from, named on the body and coloured
+       one at a time. The chips under the picture already carry the same verdict,
+       but they cannot tell you WHICH dot on the screen is the hip -- and a hip
+       marked halfway down the thigh is the failure this whole project is about.
+       You have to be able to see which dot is which to catch it. */
+    /* Each label is nudged to its own height -- hip above its dot, knee level
+       with it, ankle below. When the leg points towards the lens the hip and the
+       knee land within a few pixels of each other, and three labels at the same
+       height become one illegible stack exactly when the picture is hardest to
+       read. A fixed offset keeps them apart without any collision logic. */
+    const LABEL_DY = { HIP: -9, KNEE: 0, ANKLE: 9 };
+    if(main) for(const [label, p] of [["HIP",g.hip],["KNEE",g.knee],["ANKLE",g.ankle]]){
+      const v = jv ? jv[label.toLowerCase()] : "in";
+      const ly = p.y + LABEL_DY[label] * scale;
+      const c = v === "out" ? "#e06a62" : v === "edge" ? "#e8a33d" : "#2fbd79";
+      c2d.fillStyle = c; c2d.beginPath(); c2d.arc(p.x,p.y, scale*3.1, 0, 7); c2d.fill();
+      c2d.fillStyle = "rgba(255,255,255,.92)"; c2d.beginPath(); c2d.arc(p.x,p.y, scale*1.25, 0, 7); c2d.fill();
+
+      c2d.save();
+      c2d.font = "600 " + Math.round(scale*8.6) + "px ui-monospace, Menlo, monospace";
+      c2d.textBaseline = "middle";
+      const txt = v === "out" ? label + " OUT" : label;
+      const tw = c2d.measureText(txt).width;
+      // Flip the label to the other side when it would run off the picture.
+      const right = p.x + scale*7 + tw + scale*7 < W;
+      const bx = right ? p.x + scale*7 : p.x - scale*7 - tw - scale*7;
+      // A hairline from the dot to its label, so a nudged label still clearly
+      // belongs to the joint it names.
+      c2d.strokeStyle = "rgba(255,255,255,.45)"; c2d.lineWidth = scale*0.7;
+      c2d.beginPath(); c2d.moveTo(p.x, p.y); c2d.lineTo(bx + (right ? 0 : tw + scale*7), ly);
+      c2d.stroke();
+      c2d.fillStyle = v === "in" ? "rgba(0,0,0,.62)"
+                    : v === "edge" ? "rgba(122,74,6,.9)" : "rgba(140,28,28,.92)";
+      c2d.fillRect(bx, ly - scale*6.5, tw + scale*7, scale*13);
+      c2d.fillStyle = "rgba(255,255,255,.96)";
+      c2d.fillText(txt, bx + scale*3.5, ly + scale*0.4);
+      c2d.restore();
+    }
+  }
+}
+/* ------------------------------------------------------------------ *
+ * THE FRAMING GUIDE
+ *
+ * Every clip in the out-of-frame pilot set failed the same way: the camera was
+ * pointed at the leg, and the hip -- which the angle is measured from -- sat
+ * above the top of the picture. A warning after the take cannot fix that, and a
+ * sentence mid-take barely can either: by the time you have read "step back",
+ * you have already moved.
+ *
+ * So the target is drawn on the picture. The corner marks are the zone the app
+ * itself counts as safely inside the frame -- its own threshold, not a
+ * decorative inset -- and the two lines name the two ends of the body, because
+ * "shoulder to foot" is the instruction people get wrong. The corners turn green
+ * the moment the framing passes, so the picture agrees with the band above it.
+ *
+ * Short words on the canvas, the explanation in HTML underneath. Text rendered
+ * into a canvas cannot be read by a screen reader, cannot be selected, and does
+ * not reflow, so only SHOULDER and FOOT live here.
+ * ------------------------------------------------------------------ */
+let guideOn = true;
+function paintGuide(c2d, W, H, state){
+  if(!guideOn || !W || !H) return;
+  const m = Math.max(MARGIN_PX, TIGHT_FRAC * Math.min(W, H));
+  const u = Math.max(2, W / 320);
+  const col = state === "ok" ? "rgba(47,189,121,.95)" : "rgba(255,255,255,.60)";
+
+  /* Four corners, not a rectangle. A full border reads as part of the app's
+     chrome and stops being seen; corners read as "frame your shot here". */
+  const arm = Math.min(W, H) * 0.085;
+  c2d.save();
+  c2d.strokeStyle = col; c2d.lineWidth = u * 1.5; c2d.lineCap = "round";
+  for(const [cx, cy, dx, dy] of [[m,m,1,1], [W-m,m,-1,1], [m,H-m,1,-1], [W-m,H-m,-1,-1]]){
+    c2d.beginPath();
+    c2d.moveTo(cx + dx*arm, cy); c2d.lineTo(cx, cy); c2d.lineTo(cx, cy + dy*arm);
+    c2d.stroke();
+  }
+
+  /* There were two lines here, SHOULDER and FOOT, at fixed heights. They are
+     gone. A line at a fixed fraction of the picture assumes a sitting height,
+     and sitting heights differ by more than the margin it was claiming; worse,
+     "shoulder above this line" reads as an instruction to crop your own head,
+     which this has never needed. The three joints the angle is actually built
+     from are marked on the body itself instead -- see drawLegs. */
+  c2d.restore();
+}
+
+const guideCv = $("guideCv"), gctx = guideCv.getContext("2d");
+function drawGuide(W, H, state){
+  if(!W || !H) return;
+  if(guideCv.width !== W || guideCv.height !== H){ guideCv.width = W; guideCv.height = H; }
+  fitCanvas(guideCv, W, H);
+  gctx.clearRect(0, 0, W, H);
+  paintGuide(gctx, W, H, state);
+}
+$("btnGuide").addEventListener("click", () => {
+  guideOn = !guideOn;
+  $("btnGuide").textContent = guideOn ? "Hide the guide" : "Show the guide";
+  $("guideNote").hidden = !guideOn;
+  if(!guideOn) gctx.clearRect(0, 0, guideCv.width, guideCv.height);
+});
+
+function draw(res, check){
+  const { W, H } = dims;
+  const legs = res ? { L: leg(res,"L",W,H), R: leg(res,"R",W,H) } : null;
+  drawGuide(W, H, check.state);
+  drawLegs(overlay, ctx, W, H, legs, check.leg && check.leg.s, check.state, check.joints);
+}
+
+/* Keep the frame at each end of the swing, skeleton and all. Drawing the
+   keypoints on a frame is the only check in this project that ever caught a
+   wrong hip, so the app hands it to the person instead of keeping it. */
+let snap = { lo:{v:Infinity,url:null}, hi:{v:-Infinity,url:null} }, snapOff = false;
+function resetSnaps(){ snap = { lo:{v:Infinity,url:null}, hi:{v:-Infinity,url:null} }; snapOff = false; }
+function grab(){
+  try{
+    const c = document.createElement("canvas");
+    c.width = dims.W; c.height = dims.H;
+    const g = c.getContext("2d");
+    g.drawImage(video, 0, 0, c.width, c.height);
+    g.drawImage(overlay, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.75);
+  }catch(e){ return null; }
+}
+/* The two end frames must come from frames the gate would ACCEPT. Until
+   2026-12-02 this fired on any frame with a leg in it, refused ones included, so
+   a take whose legs overlapped produced "Most bent -- 173deg" printed underneath
+   a measurement whose range was 5deg to 66deg. The caption says the end frames
+   sit just outside the trimmed range; it does not say they may come from a
+   moment the app threw away. Same rule as the live angle badge: no number, and
+   now no picture either, from a frame the checks refuse. */
+function maybeSnap(check){
+  if(snapOff || !check || !check.leg || check.state === "stop") return;
+  const g = check.leg.g, f = flexion(g.hip, g.knee, g.ankle);
+  if(f < snap.lo.v - 0.8){ const u = grab(); if(u) snap.lo = {v:f,url:u}; else { snapOff = true; return; } }
+  if(f > snap.hi.v + 0.8){ const u = grab(); if(u) snap.hi = {v:f,url:u}; else snapOff = true; }
+}
+
+/* One frame of live checking, shared by the camera and by a clip playing
+   through. The important change from the previous build: this runs while
+   RECORDING too. Before, the warning band was only updated when !recording, so
+   during a take -- and during the whole of a file being read -- it said nothing
+   at all. A joint leaves the frame exactly when you are moving, which is exactly
+   when the old build went quiet. */
+function liveFrame(src, mediaTime, intoFrames, clockT, tail, doLog){
+  const W = src.videoWidth, H = src.videoHeight;
+  if(!W || !H) return null;
+  dims = { W, H };
+  const res = mpDetect(mpSource(src, W, H), mpClock(mediaTime));
+  const lms = res && res.landmarks && res.landmarks[0] ? res.landmarks[0] : null;
+  const check = checkFrame(lms, W, H);
+  draw(lms, check);
+  paintJoints($("joints"), { hip:"jHip", knee:"jKnee", ankle:"jAnkle", toe:"jToe" }, check.joints);
+
+  /* On a clip that already exists, "step back, or tilt the camera up" is advice
+     you cannot take. Same mistake as the refusal that used to blame the foot:
+     being told the truth and then handed an impossible instruction. */
+  let why = check.state === "ok" && tail ? tail : check.why;
+  if(readingFile && check.state === "stop")
+    why = "The angle needs hip, knee and ankle together. Nothing can be fixed from here — "
+        + "this take has to be filmed again.";
+  say(check.state, check.line, why);
+
+  /* The live knee angle. NOT shown on a frame the checks would refuse: a number
+     taken from a bad frame is the one thing this project exists not to report,
+     and that has to hold for a live readout as much as for a result. */
+  const fx = (check.leg && check.state !== "stop")
+    ? flexion(check.leg.g.hip, check.leg.g.knee, check.leg.g.ankle) : null;
+  $("angBadge").hidden = false;
+  $("angBadge").className = "angbadge" + (fx === null ? " none" : "");
+  $("angVal").innerHTML = fx === null ? "no angle" : Math.round(fx) + "&deg;";
+  if(doLog){
+    logWarn(warnings, check, clockT);
+    if(warnings.length){ $("liveLogBox").hidden = false; renderLog($("liveLog"), warnings, 6); }
+  }
+  if(intoFrames && lms){
+    frames.push({ t: mediaTime, L: leg(lms,"L",W,H), R: leg(lms,"R",W,H) });
+    maybeSnap(check);
+  }
+  return check;
+}
+
+function tick(mediaTime){
+  if(!loop) return;
+  if(video.videoWidth && video.videoHeight){
+    if(recording){
+      if(!warnT0) warnT0 = mediaTime;
+      const rel = Math.max(0, mediaTime - warnT0);
+      liveFrame(video, mediaTime, true, rel, "Keep going — straighten and bend slowly.", true);
+      $("recText").textContent = "REC  " + rel.toFixed(1) + "s";
+    } else {
+      const check = liveFrame(video, mediaTime, false, 0, null, false);
+      // Record unlocks only after the framing has held good — the app refuses to
+      // let you start a take it already knows it cannot measure.
+      if(check && check.state === "ok"){
+        if(!holdSince) holdSince = performance.now();
+        const held = performance.now() - holdSince;
+        $("holdWrap").hidden = false;
+        $("holdLabel").textContent = held >= HOLD_MS ? "Ready to record" : "Hold the framing";
+        $("holdBar").style.width = Math.min(100, 100*held/HOLD_MS) + "%";
+        if(held >= HOLD_MS) $("btnRec").disabled = false;
+      } else {
+        holdSince = 0; $("holdWrap").hidden = true; $("holdBar").style.width = "0%";
+        $("btnRec").disabled = true;
+      }
+    }
+  }
+  nextFrame(video, tick);
+}
+
+/* ---- home ---- */
+function openCapture(mode, isCamera){
+  showScreen("capture");
+  $("error").hidden = true;
+  resetWarnings();
+  $("capModeText").textContent = mode;
+  takeSource = mode;
+  $("btnCam").hidden = !isCamera;
+  $("btnRec").hidden = !isCamera;
+  $("placeholder").hidden = false;
+  $("joints").hidden = true;
+  $("angBadge").hidden = true;
+  $("recDot").hidden = true;
+  $("holdWrap").hidden = true;
+  /* Kept on for a file too. You cannot move a recording that already exists, but
+     seeing the hip sitting outside the corner marks is the clearest single image
+     of why the take was refused. */
+  $("btnGuide").textContent = guideOn ? "Hide the guide" : "Show the guide";
+  $("guideNote").hidden = !guideOn;
+  $("btnCam").textContent = "Turn on camera"; $("btnCam").disabled = false;
+  $("btnRec").textContent = "Record"; $("btnRec").className = "ghost"; $("btnRec").disabled = true;
+}
+
+$("goFilm").addEventListener("click", () => {
+  openCapture("camera", true);
+  $("placeholder").textContent = "Turn on the camera to start.";
+  say("", "Not watching yet", "Sit side-on to the camera with your whole upper body in shot.");
+});
+$("goFile").addEventListener("click", () => $("fileInput").click());
+$("goSample").addEventListener("click", () => runOnVideo(SAMPLE, "example clip"));
+$("backFromCapture").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
+/* Back out of a call to the call's own front door, not to the measuring tab.
+   The Call tab is where the user is; dropping them somewhere else because they
+   ended a call is the navigation equivalent of hanging up on them. */
+$("backFromDoctor").addEventListener("click", () => {
+  hangUp(); barRole = null;
+  $("rolePick").hidden = false; $("sidePatient").hidden = true; $("sideDoc").hidden = true;
+  showScreen("doctor");
+});
+$("btnAgain").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
+$("btnHist").addEventListener("click", () => { renderHistory(); showScreen("history"); });
+
+function stopFilming(){
+  loop = false; recording = false;
+  if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+  try{ video.pause(); }catch(e){}
+}
+function stopAndHome(){ stopFilming(); showScreen("practice"); }
+
+/* ---- camera ---- */
+$("btnCam").addEventListener("click", async () => {
+  $("error").hidden = true;
+  try{
+    await model();
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "environment", width:{ideal:1280}, height:{ideal:720} }, audio:false });
+    video.srcObject = stream; video.loop = false;
+    await video.play();
+    $("placeholder").hidden = true;
+    $("btnCam").textContent = "Camera on"; $("btnCam").disabled = true;
+    loop = true; readingFile = false; mpRestart(); nextFrame(video, tick);
+  }catch(e){
+    fail(e && e.name === "NotAllowedError"
+      ? "The browser refused the camera. It only works over https (or on localhost); use a video you have already filmed instead."
+      : "Could not start: " + (e && e.message ? e.message : e));
+    say("", "Not watching yet", "Pick a video you have already filmed instead.");
+  }
+});
+
+/* ---- record ---- */
+$("btnRec").addEventListener("click", () => {
+  if(!recording){
+    frames = []; recording = true; resetSnaps(); resetWarnings();
+    $("btnRec").textContent = "Stop and measure";
+    $("btnRec").className = "";
+    $("holdWrap").hidden = true;
+    $("recDot").hidden = false;
+    say("ok", "Recording.", "Straighten and bend the knee slowly, five times.");
+  } else {
+    recording = false; loop = false;
+    $("recDot").hidden = true;
+    if(stream) stream.getTracks().forEach(t => t.stop());
+    finish();
+  }
+});
+
+/* ---- a clip that already exists: picked by the viewer, or bundled ---- */
+async function runOnVideo(src, label){
+  openCapture(label || "video file", false);
+  try{ await model(); }catch(e){ return fail("Could not load the pose model: " + e.message); }
+  if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+  video.srcObject = null;
+  video.src = src;
+  video.loop = false;
+  $("placeholder").hidden = true;
+  frames = []; readingFile = true; mpRestart(); resetSnaps(); resetWarnings();
+
+  await new Promise(r => { video.onloadedmetadata = r; });
+  const total = video.duration || 0;
+  say("", "Reading the video…", "It plays through once; this takes about as long as the clip.");
+
+  await video.play();
+  loop = true; recording = true;
+  $("recDot").hidden = false;
+  const run = mediaTime => {
+    if(!loop) return;
+    // Same warnings as the live camera, on a clip that was already filmed --
+    // which is the only way to see what went wrong in a take you cannot redo.
+    liveFrame(video, mediaTime, true, mediaTime,
+      total ? `${Math.round(100*mediaTime/total)}% through, ${frames.length} frames with a pose.` : null,
+      true);
+    $("recText").textContent = total ? Math.round(100*mediaTime/total) + "%" : "reading";
+    nextFrame(video, run);
+  };
+  video.onended = () => { loop = false; recording = false; $("recDot").hidden = true; finish(); };
+  nextFrame(video, run);
+}
+
+$("fileInput").addEventListener("change", ev => {
+  const f = ev.target.files && ev.target.files[0];
+  // The file's own name, so a screen about a recording says WHICH recording.
+  if(f) runOnVideo(URL.createObjectURL(f), f.name || "video file");
+});
+// The example clip is optional and is not part of the page. If nobody put one
+// at ./sample/clip.mp4, the card simply never appears.
+has(SAMPLE).then(ok => { if(ok) $("goSample").hidden = false; });
+
+/* ---- result ---- */
+let shown = null;
+/* ------------------------------------------------------------------ *
+ * HISTORY -- the machinery behind F3 (docs/PROPOSAL.md line 148).
+ *
+ * The result screen ends with "treat it as a figure to watch over weeks, not one
+ * to act on today". It was saying that inside an app that measured a knee and
+ * then threw the answer away: there was no store of any kind. This is it.
+ *
+ * REFUSED takes are kept as well as measured ones. A history that quietly drops
+ * everything the app would not measure flatters the app, and for a clinician the
+ * pattern in the refusals -- always the ankle, always at full stretch -- is the
+ * useful half.
+ *
+ * It is localStorage, so it is this browser on this device and nowhere else: not
+ * the clinician's screen, not a server, not another browser on the same laptop.
+ * Every read and write is wrapped, because a private window, cleared site data
+ * or a blocked store each throw rather than return nothing -- and when that
+ * happens the screen says the browser will not keep a history, instead of
+ * showing an empty list that reads like a fresh start.
+ * ------------------------------------------------------------------ */
+const HIST_KEY = "telerom.history.v1";
+const HIST_MAX = 60;
+let histBroken = false, takeSource = "video";
+
+function histRead(){
+  try{
+    const raw = localStorage.getItem(HIST_KEY);
+    const a = raw ? JSON.parse(raw) : [];
+    return Array.isArray(a) ? a : [];
+  }catch(e){ histBroken = true; return []; }
+}
+function histWrite(a){
+  try{ localStorage.setItem(HIST_KEY, JSON.stringify(a.slice(-HIST_MAX))); }
+  catch(e){ histBroken = true; }
+}
+/* How far the repetitions inside ONE take disagreed with each other. This is the
+   only uncertainty this app has actually measured -- it is not an error bar
+   against a goniometer, and nothing below pretends it is. */
+function spreadOf(r){
+  const sp = [r.spreadBent, r.spreadStraight].filter(v => v !== undefined);
+  return sp.length ? +Math.max(...sp).toFixed(1) : null;
+}
+function histAdd(r){
+  const a = histRead();
+  a.push({
+    at: Date.now(),
+    src: takeSource,
+    ok: !!r.ok,
+    arc: r.ok ? +r.arc.toFixed(1) : null,
+    p5:  r.ok ? +r.p5.toFixed(1)  : null,
+    p95: r.ok ? +r.p95.toFixed(1) : null,
+    reps: r.reps === undefined ? null : r.reps,
+    side: r.side || null,
+    spread: spreadOf(r),
+    fail: r.ok ? null : (r.fail || "Not measurable."),
+    warnSec: +warnings.reduce((t,w) => t + (w.until - w.from), 0).toFixed(1)
+  });
+  histWrite(a);
+}
+
+function fmtWhen(ts){
+  const d = new Date(ts), now = new Date();
+  const hh = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  const days = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 86400000);
+  if(days === 0) return "today " + hh;
+  if(days === 1) return "yesterday " + hh;
+  return d.toLocaleDateString(undefined, { month:"short", day:"numeric" }) + " " + hh;
+}
+
+function renderHistory(){
+  const a = histRead();
+
+  if(histBroken){
+    $("histEmpty").hidden = false;
+    $("histEmpty").innerHTML = "<b>This browser will not keep a history.</b> A private window, " +
+      "or site data that is blocked or cleared, leaves nowhere to save to. Each measurement " +
+      "still works; none of them is remembered.";
+  } else {
+    $("histEmpty").hidden = a.length > 0;
+  }
+  $("histListBox").hidden = a.length === 0;
+
+  $("histList").innerHTML = a.slice().reverse().map(h => h.ok
+    ? `<li><span class="when">${esc(fmtWhen(h.at))}</span>` +
+      `<span class="val">${Math.round(h.arc)}&deg;</span>` +
+      `<span class="meta">${Math.round(h.p5)}&deg; to ${Math.round(h.p95)}&deg;` +
+      `${h.reps ? `, over ${h.reps} repetitions` : ""}` +
+      `${h.spread ? `. They disagreed by up to <b>${h.spread}&deg;</b>` : ""}` +
+      `${h.warnSec ? `. Framing warnings for <b>${h.warnSec}s</b>` : ""}.` +
+      `${h.src ? `<br>${esc(h.src)}` : ""}</span></li>`
+    : `<li class="bad"><span class="when">${esc(fmtWhen(h.at))}</span>` +
+      `<span class="val">no<br>angle</span>` +
+      `<span class="meta">${esc(h.fail)}` +
+      `${h.warnSec ? ` Framing warnings for <b>${h.warnSec}s</b>.` : ""}` +
+      `${h.src ? `<br>${esc(h.src)}` : ""}</span></li>`
+  ).join("");
+
+  /* ---- F3: is the change bigger than the measurement's own spread? ----
+     Only measured takes can be compared, and only the two most recent of them.
+     Everything this says is hedged in the same direction: the comparison is
+     against the disagreement BETWEEN REPETITIONS, which is the app's own noise
+     and not a validated accuracy. A change that clears it is "not simply the
+     spread" -- never "a real improvement". */
+  const rows = a.filter(h => h.ok && h.arc !== null);
+  if(rows.length < 2){ $("histChangeBox").hidden = true; return; }
+  $("histChangeBox").hidden = false;
+
+  const b = rows[rows.length-1], p = rows[rows.length-2];
+  const delta = b.arc - p.arc;
+  const noise = Math.max(p.spread || 0, b.spread || 0);
+  const days = Math.round((new Date(new Date(b.at).toDateString())
+                         - new Date(new Date(p.at).toDateString())) / 86400000);
+
+  $("histLabel").textContent = days === 0 ? "Change, within the same day"
+                             : days === 1 ? "Change since yesterday"
+                             : "Change over " + days + " days";
+  $("histFigure").innerHTML =
+    (delta >= 0 ? "+" : "&minus;") + Math.abs(delta).toFixed(1) + "<small>&deg;</small>";
+
+  const between = `<b>${Math.round(p.arc)}&deg;</b> on ${esc(fmtWhen(p.at))} to ` +
+                  `<b>${Math.round(b.arc)}&deg;</b> ${esc(fmtWhen(b.at))}.`;
+  let verdict;
+  if(!noise){
+    verdict = "Neither take had enough repetitions to show how much they disagreed with one " +
+      "another, so there is nothing here to judge this change against.";
+  } else if(Math.abs(delta) > noise){
+    verdict = `Inside those two takes the repetitions disagreed by up to <b>${noise}&deg;</b>, ` +
+      `and this change is larger than that, so it is <b>not simply the spread</b>. ` +
+      `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;.`;
+  } else {
+    verdict = `Inside those two takes the repetitions already disagreed by up to ` +
+      `<b>${noise}&deg;</b>, so a change of ${Math.abs(delta).toFixed(1)}&deg; ` +
+      `<b>is no larger than the measurement's own spread</b>. Film more repetitions, ` +
+      `or wait &mdash; a week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;.`;
+  }
+  $("histWhy").innerHTML = between + "<br><br>" + verdict +
+    "<br><br>Neither number was checked against a goniometer, so this says the two takes " +
+    "differ by more than the takes wobble &mdash; not that the knee has truly gained that much.";
+}
+
+$("histClear").addEventListener("click", () => {
+  if(!confirm("Delete every measurement saved on this device? This cannot be undone.")) return;
+  try{ localStorage.removeItem(HIST_KEY); }catch(e){}
+  renderHistory();
+});
+
+function finish(){
+  /* measure() is the only thing between a take and an answer, so a throw inside
+     it used to mean a page that simply sat there with no result and no error.
+     It is caught and reported now. */
+  /* No pose at all AND the tracker threw is a fault in the app, not a badly
+     framed take. Reporting it as "nobody in shot" is the one lie this page must
+     not tell, so it is separated out before measure() ever sees the take. */
+  if(frames.length === 0 && mpThrew){
+    showScreen("capture");
+    fail("The pose tracker failed on every frame, so nothing was measured: " + mpThrew);
+    return;
+  }
+  let r;
+  try { r = measure(frames, dims.W, dims.H); }
+  catch(e){
+    showScreen("capture");
+    fail("The measurement failed: " + (e && e.message ? e.message : e));
+    return;
+  }
+  show(r);
+}
+
+function show(r){
+  shown = r;
+  showScreen("result");
+  histAdd(r);   // refusals included -- see the note above histRead
+  $("resSrc").hidden = false;
+  /* The pixel size goes next to the name on purpose. A take that tracked badly
+     and a take that tracked well often differ by nothing else, and portrait
+     versus landscape is the first thing to check when a skeleton lands off the
+     body. It costs a line and it has already earned it once. */
+  $("resSrc").textContent = "from " + takeSource + (dims.W ? ` \u00b7 ${dims.W}\u00d7${dims.H}` : "");
+
+  if(r.ok){
+    $("heroLabel").textContent = "Range of motion";
+    $("heroFigure").innerHTML = Math.round(r.arc) + "<small>&deg;</small>";
+    const sp = [r.spreadBent, r.spreadStraight].filter(v => v !== undefined);
+    const worst = sp.length ? Math.max(...sp) : null;
+    $("heroRange").innerHTML =
+      `from <b>${Math.round(r.p5)}&deg;</b> at the straightest to <b>${Math.round(r.p95)}&deg;</b> ` +
+      `at the most bent, over <b>${r.reps}</b> repetitions` +
+      (worst === null ? "" :
+        `<br><br>The repetitions disagree with one another by up to <b>${worst.toFixed(1)}&deg;</b>. ` +
+        (worst > WEEKLY_CHANGE
+          ? `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;, so readings this spread out cannot show a week's progress yet.`
+          : `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;, so a change that size would show above this spread.`));
+    $("heroBox").style.borderColor = "var(--ok-line)";
+    $("heroBox").style.background  = "var(--ok-bg)";
+  } else {
+    $("heroLabel").textContent = "No angle";
+    $("heroFigure").innerHTML = "&mdash;";
+    $("heroRange").innerHTML = `<b>${esc(r.fail)}</b><br>${esc(r.hint)}`;
+    $("heroBox").style.borderColor = "var(--bad-line)";
+    $("heroBox").style.background  = "var(--bad-bg)";
+  }
+
+  // The warning log kept from the take itself.
+  $("logBox").hidden = false;
+  if(warnings.length){
+    const total = warnings.reduce((s,w) => s + (w.until - w.from), 0);
+    $("logNote").innerHTML = `The framing was wrong for about <b>${total.toFixed(1)} seconds</b> of this take. ` +
+      `Frames with a joint over the edge are dropped from the measurement rather than held against it, ` +
+      `so this list is what you would have to fix to film it again.`;
+    renderLog($("warnLog"), warnings);
+  } else {
+    $("logNote").innerHTML = `<b>No framing warning fired during this take.</b> ` +
+      `That is not the same as a correct measurement &mdash; the checks below are geometric, ` +
+      `and a hip marked in the wrong place can still pass all of them.`;
+    $("warnLog").innerHTML = "";
+  }
+
+  /* THREE states, not two. A check the measurement never reached is not a
+     failure and is certainly not a pass. Until 2026-12-02 the untested ones were
+     rendered straight from `undefined`, so a take with nobody in the picture came
+     back with a green tick on "The leg stayed in shot -- NaN% of frames", a
+     confident sentence about two ankles that were never found, and a count of
+     repetitions "on the right leg" when no leg had been chosen. Refusing to
+     assert what was not measured is the whole argument of this app; it has to
+     hold for the app's own checks first. */
+  const row = (state, text, detail) =>
+    `<li class="${state}"><span class="mk">${
+       state === 'pass' ? '&check;' : state === 'warn' ? '!'
+     : state === 'skip' ? '&ndash;' : '&times;'}</span>` +
+    `<span>${text}${detail?`<span class="det">${detail}</span>`:''}</span></li>`;
+  const UNTESTED = "Not checked. The recording never got far enough for this one to mean anything.";
+  const chk = (v, title, passDetail, failDetail) =>
+    (v === undefined || v === null)
+      ? row("skip", title, UNTESTED)
+      : row(v ? "pass" : "fail", title, v ? passDetail : failDetail);
+
+  $("checks").innerHTML = [
+    chk(r.torsoSeen, "The upper body was in the picture",
+      "The shoulder was found above the hip, as it is on a person sitting upright, so the hip was located from the body.",
+      "The shoulder was drawn beside the hip instead of above it. That happens when the upper body is cut off, and the hip is then a guess."),
+    chk(r.plausible, "The leg is in proportion",
+      "Thigh and lower leg came out close to the same length on screen, which is what a leg filmed from the side looks like.",
+      "The lower leg came out " + r.ratio + " times as long as the thigh, which does not happen when a leg is filmed from the side."),
+    chk(r.legsApart, "The two legs stayed separate",
+      "At full stretch the two ankles were clearly apart, so each trace belongs to one leg.",
+      "The two ankles sat on top of each other the whole time, so one of the traces is invented."),
+    chk(r.moved, "The knee moved enough to measure",
+      `It swung ${Math.round(r.arc)}&deg;, which is enough to read repetitions from.`,
+      `It swung ${Math.round(r.arc)}&deg;. Below ${MIN_ARC}&deg; there is no repetition to measure.`),
+    chk(r.reps === undefined ? undefined : r.reps >= 2, "There was more than one repetition",
+      `${r.reps} complete bend-and-straighten cycles on the ${r.side === "L" ? "left" : "right"} leg, so the readings can be compared with one another.`,
+      `${r.reps} complete bend-and-straighten cycles, where two is the fewest that can be compared.`),
+    r.inShot === undefined
+      ? row("skip", "Hip, knee and ankle stayed in frame", UNTESTED)
+      : row(r.cropped ? "warn" : "pass", "Hip, knee and ankle stayed in frame",
+          r.cropped
+            ? "The leg left the picture for part of the take. Those frames are the fully stretched "
+              + "moments, so the straight end above is less straight than the real one."
+            : "All three were inside the picture for the whole take. Nothing was dropped for "
+              + "leaving the frame.")
+  ].join("");
+
+  if(snap.lo.url && snap.hi.url){
+    $("framesBox").hidden = false;
+    $("shotLo").src = snap.lo.url;
+    $("shotHi").src = snap.hi.url;
+    if(r.ok){
+      $("endsNote").innerHTML = "The single most extreme frames of the take. The range above " +
+        "trims the outermost 5% at each end, so one bad frame cannot set the number &mdash; " +
+        "these two sit outside it and read wider.";
+      $("capLo").innerHTML = `Straightest &mdash; <b>${Math.round(snap.lo.v)}&deg;</b>`;
+      $("capHi").innerHTML = `Most bent &mdash; <b>${Math.round(snap.hi.v)}&deg;</b>`;
+    } else {
+      /* NO DEGREES on a page headed NO ANGLE. These two frames were chosen by the
+         same tracker the take was just refused over, so their angles are exactly
+         the figures this screen is refusing to report -- printing them under the
+         refusal is the contradiction the app exists to avoid. The pictures stay,
+         because seeing where the hip dot actually landed is the fastest way to
+         understand the refusal; the numbers go. */
+      $("endsNote").innerHTML = "No angle was reported, so these carry no figure. They are the " +
+        "two frames the tracker itself picked out, and they are here for one reason: " +
+        "<b>look at where the hip dot is.</b> If it is on the thigh rather than the hip, you " +
+        "can see in a second what no check on this page could have told you.";
+      $("capLo").innerHTML = "Where the tracker thought the leg was <b>straightest</b>";
+      $("capHi").innerHTML = "&hellip; and where it thought the knee was <b>most bent</b>";
+    }
+  }
+
+  $("caveat").innerHTML = r.ok
+    ? "<b>What this does not say.</b> Nothing here was checked against a goniometer. " +
+      "It says the repetitions agree with one another, not that the angle is the true angle. " +
+      "Treat it as a figure to watch over weeks, not one to act on today."
+    : "<b>Why there is no number.</b> The angle is built from hip, knee and ankle together. " +
+      "When one of them is in the wrong place the angle is still produced, and still looks reasonable, " +
+      "which is the failure this app exists to catch.";
+
+  chart(r);
+}
+
+function chart(r){
+  const c = $("chart"), g = c.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  if(!w || !h) return;
+  c.width = w*dpr; c.height = h*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+  g.clearRect(0,0,w,h);
+  const css = getComputedStyle(document.documentElement);
+  const line = css.getPropertyValue("--line").trim();
+  const fg   = css.getPropertyValue("--fg").trim();
+  const mute = css.getPropertyValue("--mute").trim();
+
+  if(!r.trace || r.trace.fv.length < 3){
+    g.fillStyle = mute; g.font = "13px Inter, system-ui, sans-serif"; g.textAlign = "center";
+    g.fillText("No angle to draw.", w/2, h/2);
+    $("chartCap").textContent = "";
+    return;
+  }
+  const { t, fv } = r.trace;
+  const pad = { l:40, r:12, t:14, b:20 };
+  const lo = Math.min(...fv), hi = Math.max(...fv);
+  const span = Math.max(10, hi-lo);
+  const X = i => pad.l + (w-pad.l-pad.r) * (t[i]-t[0]) / Math.max(1e-6, t[t.length-1]-t[0]);
+  const Y = v => pad.t + (h-pad.t-pad.b) * (1 - (v-lo+span*0.08) / (span*1.16));
+
+  g.strokeStyle = line; g.lineWidth = 1;
+  for(const v of [lo, (lo+hi)/2, hi]){
+    g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w-pad.r, Y(v)); g.stroke();
+    g.fillStyle = mute; g.font = "11px 'IBM Plex Mono', monospace"; g.textAlign = "right";
+    g.fillText(Math.round(v) + "°", pad.l-7, Y(v)+3.5);
+  }
+  g.strokeStyle = fg; g.lineWidth = 1.8; g.lineJoin = "round";
+  g.beginPath(); fv.forEach((v,i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.stroke();
+
+  for(const [idx, col] of [[r.bentIdx, "#e8a33d"], [r.straightIdx, "#2fbd79"]])
+    for(const i of (idx||[])){
+      g.fillStyle = col; g.beginPath(); g.arc(X(i), Y(fv[i]), 3.4, 0, 7); g.fill();
+    }
+  g.fillStyle = mute; g.font = "11px Inter, system-ui, sans-serif"; g.textAlign = "left";
+  g.fillText("0s", pad.l, h-6);
+  g.textAlign = "right";
+  g.fillText((t[t.length-1]-t[0]).toFixed(0) + "s", w-pad.r, h-6);
+
+  $("chartCap").textContent = r.ok
+    ? `Each dip is the knee straightening, each rise is it bending back. ${r.frames} frames over ${r.seconds} seconds`
+      + (r.trimmed ? `, after dropping ${r.trimmed} frames of walking to and from the chair.` : ".")
+    : "The trace is drawn anyway, so you can see what the tracker thought it was watching.";
+}
+
+/* ================================================================== *
+ * THE CALL
+ *
+ * A direct peer-to-peer link between two browsers. There is no server:
+ * each side pastes one session description from the other, and they
+ * connect. That is deliberate rather than lazy -- the project's whole
+ * claim is that nothing has to be uploaded, and a signalling server would
+ * be the one place the video went through.
+ *
+ * The pose is computed on the PATIENT's device, from their own camera,
+ * with the same checkFrame() the rest of the page uses. What crosses the
+ * link is the video stream and, on a data channel, six joint positions
+ * plus the current verdict. So the clinician is shown the measurement the
+ * patient's own device made -- not a second measurement taken from a
+ * compressed copy of the video, which would be a different number.
+ * ================================================================== */
+const RTC_CONF = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+let pc = null, chan = null, role = null, docStream = null, docLoop = false;
+let docDims = { W:0, H:0 }, remDims = { W:0, H:0 };
+let callFlex = [], callT0 = 0, dWarns = [], lastSend = 0;
+
+function callState(text, cls){
+  $("callState").textContent = text;
+  $("callPill").className = "pill" + (cls ? " " + cls : "");
+}
+function showCallErr(msg){
+  const el = role === "doctor" ? $("dErr") : $("docErr");
+  el.hidden = false; el.textContent = msg;
+}
+
+/* ICE needs a moment to gather candidates; wait for it, but never for ever.
+   On one laptop talking to itself, or to the next machine on the same wifi,
+   the host candidates are there at once and the STUN server is never reached --
+   which is why this works in a lecture room with the cable pulled out. */
+function iceReady(p){
+  return new Promise(res => {
+    if(p.iceGatheringState === "complete") return res();
+    const done = () => {
+      clearTimeout(timer);
+      p.removeEventListener("icegatheringstatechange", onchg);
+      res();
+    };
+    const onchg = () => { if(p.iceGatheringState === "complete") done(); };
+    p.addEventListener("icegatheringstatechange", onchg);
+    const timer = setTimeout(done, 2500);
+  });
+}
+const pack = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const unpack = s => JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+
+function newPeer(){
+  const p = new RTCPeerConnection(RTC_CONF);
+  p.onconnectionstatechange = () => {
+    const s = p.connectionState;
+    if(s === "connected"){ callState("connected", "on"); onConnected(); }
+    else if(s === "connecting") callState("connecting", "wait");
+    else if(s === "failed"){
+      callState("could not connect", "");
+      showCallErr("The two devices could not reach each other. On one machine, or on the same " +
+                  "wifi, this connects with no network at all; across the internet it needs a " +
+                  "relay, which this page deliberately does not have.");
+    }
+    else if(s === "disconnected" || s === "closed") callState("call ended", "");
+  };
+  p.ontrack = ev => {
+    const v = $("remVideo");
+    if(v.srcObject !== ev.streams[0]){
+      v.srcObject = ev.streams[0];
+      $("remPlaceholder").hidden = true;
+      v.play().catch(() => {
+        $("remPlaceholder").hidden = false;
+        $("remPlaceholder").textContent = "The browser blocked playback. Click the picture to start it.";
+        v.addEventListener("click", () => v.play(), { once:true });
+      });
+    }
+  };
+  return p;
+}
+function onConnected(){
+  if(role === "patient"){ $("pSignal").hidden = true; $("docHang").hidden = false; }
+  else { $("dSignal").hidden = true; $("dHang").hidden = false; $("dLogBox").hidden = false; }
+}
+function wireChannel(c){
+  chan = c;
+  c.onopen = () => callState("connected", "on");
+  c.onclose = () => callState("call ended", "");
+  c.onmessage = ev => {
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if(m && m.k === "f") onPatientFrame(m);
+  };
+}
+
+/* ---------- role ---------- */
+$("roleP").addEventListener("click", () => {
+  role = "patient"; $("rolePick").hidden = true; $("sidePatient").hidden = false;
+  barRole = "Patient — live measurement";
+  $("pageTitle").textContent = barRole;
+});
+$("roleD").addEventListener("click", () => {
+  role = "doctor"; $("rolePick").hidden = true; $("sideDoc").hidden = false;
+  barRole = "Clinician — watching";
+  $("pageTitle").textContent = barRole;
+});
+
+/* ---------- patient ---------- */
+$("docCam").addEventListener("click", async () => {
+  $("docErr").hidden = true;
+  try{
+    await model();
+    docStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode:"environment", width:{ideal:1280}, height:{ideal:720} }, audio:true });
+    const dv = $("docVideo");
+    dv.srcObject = docStream; await dv.play();
+    $("docCam").textContent = "Camera on"; $("docCam").disabled = true;
+    docLoop = true; mpRestart(); callT0 = performance.now(); callFlex = [];
+    nextFrame(dv, docTick);
+  }catch(e){
+    $("docErr").hidden = false;
+    $("docErr").textContent = e && e.name === "NotAllowedError"
+      ? "The browser refused the camera. A call needs https, or localhost."
+      : "Could not start the camera: " + (e && e.message ? e.message : e);
+  }
+});
+
+function docTick(mediaTime){
+  if(!docLoop) return;
+  const dv = $("docVideo");
+  const W = dv.videoWidth, H = dv.videoHeight;
+  if(W && H){
+    docDims = { W, H };
+    const res = mpDetect(mpSource(dv, W, H), mpClock(mediaTime));
+    const lms = res && res.landmarks && res.landmarks[0] ? res.landmarks[0] : null;
+    const check = checkFrame(lms, W, H);
+    const legs = lms ? { L: leg(lms,"L",W,H), R: leg(lms,"R",W,H) } : null;
+    const cv = $("docOverlay");
+    const c2d = cv.getContext("2d");
+    drawLegs(cv, c2d, W, H, legs, check.leg && check.leg.s, check.state, check.joints);
+    // Same guide, same reason. drawLegs has already sized and cleared this one,
+    // and nothing composites it into a saved frame, so it can share the canvas.
+    paintGuide(c2d, W, H, check.state);
+    paintAlert($("docAlert"), $("docAlertLine"), $("docAlertWhy"), check.state, check.line, check.why);
+    paintJoints($("docJoints"), { hip:"dHip", knee:"dKnee", ankle:"dAnkle", toe:"dToe" }, check.joints);
+
+    // The live angle, and the range covered since the call started. The angle is
+    // only taken when the framing is at least measurable -- a number from a
+    // "stop" frame is the thing this project exists not to report.
+    let fx = null;
+    if(check.leg && check.state !== "stop"){
+      fx = flexion(check.leg.g.hip, check.leg.g.knee, check.leg.g.ankle);
+      callFlex.push(fx);
+      if(callFlex.length > 1200) callFlex.shift();
+    }
+    paintVitals($("vFlexBox"), $("vFlex"), $("vRomBox"), $("vRom"), fx, check);
+
+    /* Sent at about twelve a second. A pose per video frame is more than the
+       other end can use and more than the channel should carry. */
+    const now = performance.now();
+    if(chan && chan.readyState === "open" && now - lastSend > 80){
+      lastSend = now;
+      const pt = p => [Math.round(p.x), Math.round(p.y)];
+      try{
+        chan.send(JSON.stringify({
+          k:"f", w:W, h:H, st:check.state, ln:check.line, wy:check.why,
+          jt:check.joints, side:check.leg ? check.leg.s : null,
+          fx: fx === null ? null : +fx.toFixed(1),
+          t: +((now - callT0)/1000).toFixed(2),
+          lm: legs ? { L:[pt(legs.L.hip),pt(legs.L.knee),pt(legs.L.ankle)],
+                       R:[pt(legs.R.hip),pt(legs.R.knee),pt(legs.R.ankle)] } : null
+        }));
+      }catch(e){ /* a full channel drops this frame; the next one carries */ }
+    }
+  }
+  nextFrame(dv, docTick);
+}
+
+function paintVitals(fbox, fel, rbox, rel, fx, check){
+  if(fx === null || fx === undefined){
+    fel.innerHTML = "&mdash;";
+    fbox.className = "vital" + (check && check.state === "stop" ? " bad" : "");
+  } else {
+    fel.innerHTML = Math.round(fx) + "<small>&deg;</small>";
+    fbox.className = "vital" + (check && check.state === "ok" ? " good"
+                              : check && check.state === "fix" ? " bad" : "");
+  }
+  if(callFlex.length > 30){
+    rel.innerHTML = Math.round(pct(callFlex,95) - pct(callFlex,5)) + "<small>&deg;</small>";
+  } else rel.innerHTML = "&mdash;";
+  rbox.className = "vital";
+}
+
+$("pMake").addEventListener("click", async () => {
+  $("docErr").hidden = true;
+  try{
+    if(!docStream){ showCallErr("Turn on the camera first — there is nothing to send yet."); return; }
+    pc = newPeer();
+    for(const t of docStream.getTracks()) pc.addTrack(t, docStream);
+    wireChannel(pc.createDataChannel("rom"));
+    await pc.setLocalDescription(await pc.createOffer());
+    callState("waiting for the clinician", "wait");
+    $("pMake").disabled = true;
+    $("pMake").textContent = "Gathering…";
+    await iceReady(pc);
+    $("pMake").textContent = "Invite code ready";
+    $("pOffer").hidden = false;
+    $("pOffer").value = pack(pc.localDescription);
+    $("pCopy").hidden = false;
+  }catch(e){
+    $("pMake").disabled = false; $("pMake").textContent = "Make invite code";
+    showCallErr("Could not make the invite code: " + (e && e.message ? e.message : e));
+  }
+});
+$("pJoin").addEventListener("click", async () => {
+  try{
+    if(!pc){ showCallErr("Make the invite code first."); return; }
+    const v = $("pAnswer").value.trim();
+    if(!v){ showCallErr("Paste the clinician's reply code first."); return; }
+    await pc.setRemoteDescription(unpack(v));
+    callState("connecting", "wait");
+  }catch(e){ showCallErr("That reply code did not read as a reply: " + (e && e.message ? e.message : e)); }
+});
+
+/* ---------- clinician ---------- */
+$("dAccept").addEventListener("click", async () => {
+  $("dErr").hidden = true;
+  try{
+    const v = $("dOffer").value.trim();
+    if(!v){ showCallErr("Paste the patient's invite code first."); return; }
+    pc = newPeer();
+    pc.ondatachannel = ev => wireChannel(ev.channel);
+    await pc.setRemoteDescription(unpack(v));
+    await pc.setLocalDescription(await pc.createAnswer());
+    callState("connecting", "wait");
+    $("dAccept").disabled = true;
+    $("dAccept").textContent = "Gathering…";
+    await iceReady(pc);
+    $("dAccept").textContent = "Reply code ready";
+    $("dReplyStep").hidden = false;
+    $("dAnswer").value = pack(pc.localDescription);
+  }catch(e){
+    $("dAccept").disabled = false; $("dAccept").textContent = "Make reply code";
+    showCallErr("That invite code did not read as an invite: " + (e && e.message ? e.message : e));
+  }
+});
+
+$("pCopy").addEventListener("click", () => copyFrom($("pOffer"), $("pCopy")));
+$("dCopy").addEventListener("click", () => copyFrom($("dAnswer"), $("dCopy")));
+function copyFrom(area, btn){
+  area.select();
+  const done = () => {
+    const was = btn.dataset.was || btn.textContent;
+    btn.dataset.was = was; btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = was; }, 1200);
+  };
+  if(navigator.clipboard) navigator.clipboard.writeText(area.value).then(done, done);
+  else done();
+}
+
+/** A frame of the patient's own measurement, arriving over the data channel.
+    Everything here is drawn, never re-measured: the numbers are theirs. */
+function onPatientFrame(m){
+  remDims = { W:m.w, H:m.h };
+  const cv = $("remOverlay");
+  const xy = a => ({ x:a[0], y:a[1] });
+  const legs = m.lm ? {
+    L: { hip:xy(m.lm.L[0]), knee:xy(m.lm.L[1]), ankle:xy(m.lm.L[2]) },
+    R: { hip:xy(m.lm.R[0]), knee:xy(m.lm.R[1]), ankle:xy(m.lm.R[2]) }
+  } : null;
+  drawLegs(cv, cv.getContext("2d"), m.w, m.h, legs, m.side, m.st, m.jt);
+  paintAlert($("remAlert"), $("remAlertLine"), $("remAlertWhy"), m.st, m.ln, m.wy);
+  paintJoints($("remJoints"), { hip:"rHip", knee:"rKnee", ankle:"rAnkle", toe:"rToe" }, m.jt);
+
+  if(m.fx !== null && m.fx !== undefined){
+    callFlex.push(m.fx);
+    if(callFlex.length > 1200) callFlex.shift();
+    $("rFlex").innerHTML = Math.round(m.fx) + "<small>&deg;</small>";
+  } else $("rFlex").innerHTML = "&mdash;";
+  $("rFlexBox").className = "vital" + (m.st === "ok" ? " good" : m.st === "stop" ? " bad" : "");
+
+  if(callFlex.length > 30)
+    $("rRom").innerHTML = Math.round(pct(callFlex,95) - pct(callFlex,5)) + "<small>&deg;</small>";
+
+  /* The clinician's version of the refusal: the same verdict, worded for someone
+     being handed a number rather than someone holding the camera. */
+  const ok = m.st === "ok";
+  $("rTrust").textContent = ok ? "yes" : "no";
+  $("rTrustBox").className = "vital" + (ok ? " good" : " bad");
+  $("rTrustWhy").innerHTML = ok
+    ? "<b>The framing is good, so the angle is worth reading.</b> It still says only that the " +
+      "repetitions agree with one another, never that the angle is the true angle &mdash; nothing " +
+      "here has been checked against a goniometer."
+    : `<b>Do not read the angle.</b> ${esc(m.ln)} ${esc(m.wy)}`;
+
+  if(!ok){
+    logWarn(dWarns, { state:m.st, line:m.ln }, m.t);
+    renderLog($("dLog"), dWarns, 8);
+  }
+}
+
+function hangUp(){
+  docLoop = false;
+  if(chan){ try{ chan.close(); }catch(e){} chan = null; }
+  if(pc){ try{ pc.close(); }catch(e){} pc = null; }
+  if(docStream){ docStream.getTracks().forEach(t => t.stop()); docStream = null; }
+  callFlex = []; dWarns = [];
+  callState("not connected", "");
+}
+$("docHang").addEventListener("click", () => { hangUp(); location.reload(); });
+$("dHang").addEventListener("click", () => { hangUp(); location.reload(); });
+
+/* ---- installed-app plumbing ----------------------------------------
+   The worker is what makes this openable with no network: it keeps the shell,
+   and it keeps the 9 MB pose model after the first measurement. Registration is
+   deliberately late and failure is silent -- a page that will not run without a
+   service worker is a worse page, and file:// and plain http have none. */
+if("serviceWorker" in navigator && window.isSecureContext){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then(reg => {
+        const ready = () => { $("swPill").hidden = false; $("swPill").className = "pill on"; };
+        if(navigator.serviceWorker.controller) ready();
+        reg.addEventListener("updatefound", () => {
+          const w = reg.installing;
+          if(w) w.addEventListener("statechange", () => { if(w.state === "activated") ready(); });
+        });
+      })
+      .catch(() => { /* no worker: the app still works, it just needs the network */ });
+  });
+}
+
+/* Home-screen shortcuts from the manifest land here. */
+{
+  const go = new URLSearchParams(location.search).get("go");
+  if(go === "call") showScreen("doctor");
+  else if(go === "history"){ renderHistory(); showScreen("history"); }
+  else if(go === "film") $("goFilm").click();
+}
+
+/* A call needs a secure context for the camera, exactly as filming does. Said on
+   the two role cards, before the click, rather than as an error afterwards. */
+if(!window.isSecureContext){
+  for(const b of ["roleP","roleD"]){
+    $(b).disabled = true;
+    $(b).querySelector(".cd").textContent =
+      "Needs https, or localhost. This page is on neither, so the camera cannot start.";
+  }
+}
+</script>
+</body>
+</html>
