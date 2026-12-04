@@ -1,0 +1,98 @@
+[
+ {
+  "clip": "FrameIn_LeftHorizontal.mp4",
+  "size": "1448x720",
+  "frames": 863,
+  "frames_face_detector": 0,
+  "frames_pose_head": 678,
+  "frames_left_uncovered": 185,
+  "check_hits_below_shoulders": 3,
+  "frames_covered_after_check": 0,
+  "check_faces_above_shoulders": [],
+  "mb": 1.5
+ },
+ {
+  "clip": "FrameIn_LeftVertical.mp4",
+  "size": "720x1198",
+  "frames": 769,
+  "frames_face_detector": 14,
+  "frames_pose_head": 56,
+  "frames_left_uncovered": 700,
+  "check_hits_below_shoulders": 10,
+  "frames_covered_after_check": 0,
+  "check_faces_above_shoulders": [],
+  "mb": 2.0
+ },
+ {
+  "clip": "FrameIn_RightHorizontal.mp4",
+  "size": "1462x720",
+  "frames": 791,
+  "frames_face_detector": 7,
+  "frames_pose_head": 680,
+  "frames_left_uncovered": 110,
+  "check_hits_below_shoulders": 0,
+  "frames_covered_after_check": 0,
+  "check_faces_above_shoulders": [],
+  "mb": 1.4
+ },
+ {
+  "clip": "FrameIn_RightVertical.mp4",
+  "size": "720x1174",
+  "frames": 854,
+  "frames_face_detector": 16,
+  "frames_pose_head": 4,
+  "frames_left_uncovered": 832,
+  "check_hits_below_shoulders": 1,
+  "frames_covered_after_check": 2,
+  "check_faces_above_shoulders": [],
+  "mb": 2.1
+ },
+ {
+  "clip": "FrameOut_LeftHorizontal.mp4",
+  "size": "1614x720",
+  "frames": 597,
+  "frames_face_detector": 15,
+  "frames_pose_head": 94,
+  "frames_left_uncovered": 454,
+  "check_hits_below_shoulders": 135,
+  "frames_covered_after_check": 34,
+  "check_faces_above_shoulders": [],
+  "mb": 0.9
+ },
+ {
+  "clip": "FrameOut_LeftVertical.mp4",
+  "size": "720x1202",
+  "frames": 732,
+  "frames_face_detector": 25,
+  "frames_pose_head": 630,
+  "frames_left_uncovered": 97,
+  "check_hits_below_shoulders": 22,
+  "frames_covered_after_check": 0,
+  "check_faces_above_shoulders": [],
+  "mb": 1.9
+ },
+ {
+  "clip": "FrameOut_RightHorizontal.mp4",
+  "size": "1618x720",
+  "frames": 392,
+  "frames_face_detector": 15,
+  "frames_pose_head": 236,
+  "frames_left_uncovered": 141,
+  "check_hits_below_shoulders": 158,
+  "frames_covered_after_check": 0,
+  "check_faces_above_shoulders": [],
+  "mb": 0.8
+ },
+ {
+  "clip": "FrameOut_RightVertical.mp4",
+  "size": "720x1182",
+  "frames": 547,
+  "frames_face_detector": 24,
+  "frames_pose_head": 379,
+  "frames_left_uncovered": 165,
+  "check_hits_below_shoulders": 77,
+  "frames_covered_after_check": 1,
+  "check_faces_above_shoulders": [],
+  "mb": 1.5
+ }
+]

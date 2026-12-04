@@ -18,5 +18,6 @@ Lab work for CSE 498
   for the branch link, the reviewable diff, and what is mine versus what was already there.
 - **Project (teleROM)** is self-contained in `Project_teleROM/`: the analysis code, notes,
   results and the app (`Project_teleROM/app/`, one web page with the pose model inside it, so
-  the video never leaves the device). The pilot videos, which show my face, and the three
-  public datasets are not included; its README lists where to get the datasets.
+  the video never leaves the device), and the eight short pilot videos with my face covered.
+  The original videos and the three public datasets are not included; its README lists where
+  to get the datasets.

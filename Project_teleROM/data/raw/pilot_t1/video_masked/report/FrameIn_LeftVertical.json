@@ -1,0 +1,12 @@
+{
+ "clip": "FrameIn_LeftVertical.mp4",
+ "size": "720x1198",
+ "frames": 769,
+ "frames_face_detector": 14,
+ "frames_pose_head": 56,
+ "frames_left_uncovered": 700,
+ "check_hits_below_shoulders": 10,
+ "frames_covered_after_check": 0,
+ "check_faces_above_shoulders": [],
+ "mb": 2.0
+}

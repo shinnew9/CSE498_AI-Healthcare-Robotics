@@ -46,7 +46,8 @@ other, never that its angle is the true angle.
 | [`src/`](src/) | the analysis, numbered in the order it was done (see below) |
 | [`docs/`](docs/) | the proposal, the report draft, status notes and figures |
 | [`results/`](results/), [`results_full/`](results_full/) | outputs: a small test run, then the full run |
-| [`data/raw/pilot_t0/`](data/raw/pilot_t0/), [`data/raw/pilot_t1/`](data/raw/pilot_t1/) | the two self-filmed pilots: session logs, hand-marked angles and tracked joint positions (no video) |
+| [`data/raw/pilot_t0/`](data/raw/pilot_t0/), [`data/raw/pilot_t1/`](data/raw/pilot_t1/) | the two self-filmed pilots: session logs, hand-marked angles and tracked joint positions |
+| [`data/raw/pilot_t1/video_masked/`](data/raw/pilot_t1/video_masked/) | the eight short pilot videos, face covered, sound and phone metadata removed |
 | [`data/derived/`](data/derived/) | joint positions the app itself saw on the pilot recordings |
 
 The scripts in `src/`, roughly:
@@ -59,13 +60,13 @@ The scripts in `src/`, roughly:
 | 19, 33 | figures |
 | 20 | asking a vision-language model to judge recordings |
 | 34–36 | screenshots of the app, and the upper-body check |
-| 37, 38 | making the public copy of this folder in the class repository |
+| 37–39 | making the public copy of this folder in the class repository, and covering the face in the pilot videos |
 
 ## What is not in here
 
 | | why | where to get it |
 |---|---|---|
-| the pilot videos | they show the author's face | not shared |
+| the original pilot videos | they show the author's face | only the masked copies above are shared |
 | IntelliRehabDS | public dataset, CC-BY-4.0 | Zenodo record 4610859 |
 | UI-PRMD | public dataset | from its authors at the University of Idaho |
 | REHAB24-6 | public dataset, CC-BY-NC-4.0 | Zenodo record 13305826 |

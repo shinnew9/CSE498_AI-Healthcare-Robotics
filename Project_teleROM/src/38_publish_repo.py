@@ -2,7 +2,7 @@
 shinnew9/CSE498_AI-Healthcare-Robotics.
 
 The working folder is never pushed as it is. It holds a virtualenv, the raw videos (the
-author, face included), three public datasets under their own licences, model weights,
+author, face included; only src/39's masked copies go out), three public datasets under their own licences, model weights,
 backups and the talk script, and the notes are full of the server's folder paths.
 
 What goes in is listed below, not what stays out, so a new file is private until someone
@@ -42,6 +42,8 @@ INCLUDE = [
     ("data/raw/pilot_t1/README.md", "file"), ("data/raw/pilot_t1/session_log.md", "file"),
     ("data/raw/pilot_t1/keypoints_mediapipe", "notes"), ("data/raw/pilot_t1/keypoints_rcnn", "notes"),
     ("data/raw/pilot_t1/keypoints_yolo_hires", "notes"), ("data/raw/pilot_t1/keypoints_yolov8x", "notes"),
+    # the eight clips with the face covered by src/39, which checks its own output
+    ("data/raw/pilot_t1/video_masked", "tree"),
 ]
 # inside the trees above
 SKIP_NAMES = {"__pycache__", "face_frames", ".DS_Store"}

@@ -81,10 +81,24 @@ def copy_app(dest):
         p.write_text(s)
 
 
+MASKED = "data/raw/pilot_t1/video_masked"   # the only videos allowed out, see src/39
+
+
+def masked_ok(dest):
+    """Clip names src/39 masked and checked with no face left, read from its report."""
+    import json
+    rep = Path(dest) / MASKED / "masking_report.json"
+    if not rep.exists():
+        return set()
+    return {r["clip"] for r in json.loads(rep.read_text())
+            if not r.get("check_faces_above_shoulders")}
+
+
 def leaks(dest):
     """Everything in dest that should not be public. An empty list means safe to commit."""
     dest = Path(dest)
     bad = []
+    ok_clips = masked_ok(dest)
     for p in dest.rglob("*"):
         if ".git" in p.parts:
             continue
@@ -92,7 +106,10 @@ def leaks(dest):
         if p.is_dir() and p.name in ("sample", "__pycache__", "rom", "face_frames"):
             bad.append(f"{rel}/ was copied")
         if p.is_file():
-            if ".bak-" in p.name or p.name == "SCRIPT.md" or p.suffix in (".mp4", ".mov", ".webm", ".avi", ".pt"):
+            video = p.suffix.lower() in (".mp4", ".mov", ".webm", ".avi")
+            masked = (video and rel.parent.as_posix() == MASKED and p.suffix == ".mp4"
+                      and p.name in ok_clips)
+            if ".bak-" in p.name or p.name == "SCRIPT.md" or p.suffix == ".pt" or (video and not masked):
                 bad.append(f"{rel} was copied")
             data = p.read_bytes()
             bad += [f"{rel} still says {w!r}" for w in FORBIDDEN if w.encode() in data]

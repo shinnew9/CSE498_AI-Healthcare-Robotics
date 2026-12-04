@@ -661,9 +661,9 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
     <li><span class="k">on the edge</span><span><b>A joint within a hair of the frame.</b>
       It drops out the moment you start moving.</span></li>
     <li><span class="k">torso cut off</span><span><b>Upper body out of shot.</b>
-      The tracker then guesses where the hip is, and the angle is built on that guess.</span></li>
+      The app then has to guess where your hip is, and the angle would rest on that guess.</span></li>
     <li><span class="k">facing the lens</span><span><b>Leg pointing at the camera.</b>
-      Foreshortening makes the thigh look short, which bends the angle.</span></li>
+      Your thigh looks shorter than it is, so the angle comes out wrong.</span></li>
     <li><span class="k">legs merged</span><span><b>One leg hidden behind the other.</b>
       One of the two skeletons is then invented.</span></li>
   </ul>
@@ -862,9 +862,10 @@ const torsoTilt = g => Math.atan2(Math.abs(g.shoulder.x - g.hip.x), g.hip.y - g.
  * per-joint verdict separately, so the picture can mark all four at once
  * while the sentence still names only the thing to do next.
  * ------------------------------------------------------------------ */
+const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length-1];
 function checkFrame(lms, W, H){
-  if(!lms) return { state:"stop", line:"No one in shot.",
-    why:"Step into the frame, side-on to the camera.", joints:null };
+  if(!lms) return { state:"stop", line:"I can't see anyone.",
+    why:"Step into the picture, side-on to the camera.", joints:null };
 
   const sides = ["L","R"].map(s => {
     const g = leg(lms, s, W, H);
@@ -889,47 +890,47 @@ function checkFrame(lms, W, H){
 
   if(!sides.some(s => s.whole))
     return { state:"stop", leg:pick, joints,
-      line:`Your ${out.join(" and ")} ${out.length>1?"are":"is"} out of shot.`,
-      why:"The angle needs hip, knee and ankle together. Step back, or tilt the camera up." };
+      line:`Your ${andList(out)} ${out.length>1?"are":"is"} out of the picture.`,
+      why:"To measure the knee, your hip, knee and ankle should all be inside the frame. Step back, or tilt the phone up." };
 
   // A close-up. The upper body is cut off, so the shoulder is drawn beside the
   // hip and the hip itself is a guess. The leg can still come out in proportion,
   // which is why this is asked before the proportion check and not inside it:
   // until 2026-12-02 such a frame was shown as "Framing is good".
   if(torsoTilt(g) > TORSO_TILT)
-    return { state:"fix", leg:pick, joints, line:"Step back — your upper body has to be in shot.",
-      why:"With the upper body cut off the tracker guesses where the hip is, and the angle is built on that guess." };
+    return { state:"fix", leg:pick, joints, line:"Please step back so your upper body is in the picture.",
+      why:"When your upper body is cut off, the app has to guess where your hip is, and the angle would rest on that guess." };
 
   // The finding this whole project turns on: with the torso cut off, the tracker
   // puts the hip halfway down the thigh, and the angle is built on that guess.
   if(pick.ratio < PLAUSIBLE[0] || pick.ratio > PLAUSIBLE[1]){
     const torsoOut = !inFrame(g.shoulder, W, H);
     return torsoOut
-      ? { state:"fix", leg:pick, joints, line:"Step back — your upper body has to be in shot.",
-          why:"With the torso cut off the tracker guesses where the hip is, and the angle is built on that guess." }
-      : { state:"fix", leg:pick, joints, line:"Turn so the leg points across the camera, not at it.",
-          why:"Pointing at the lens makes the thigh look shorter than it is, which bends the angle." };
+      ? { state:"fix", leg:pick, joints, line:"Please step back so your upper body is in the picture.",
+          why:"When your upper body is cut off, the app has to guess where your hip is, and the angle would rest on that guess." }
+      : { state:"fix", leg:pick, joints, line:"Please turn sideways to the camera.",
+          why:"When your leg points at the camera, your thigh looks shorter than it is, and the angle comes out wrong." };
   }
 
   const ankleGap = dist(leg(lms,"L",W,H).ankle, leg(lms,"R",W,H).ankle);
   if(ankleGap < MERGE_FRAC * pick.thigh)
-    return { state:"fix", leg:pick, joints, line:"Your two legs are on top of each other.",
-      why:"The tracker cannot tell them apart, so one of the two it draws is invented." };
+    return { state:"fix", leg:pick, joints, line:"Your legs are overlapping.",
+      why:"The app can't tell whether your two legs are apart, so it may guide you the wrong way. Turn, or move your legs apart, so the leg you are exercising is closer to the camera." };
 
   const tightNames = [["hip",g.hip],["knee",g.knee],["ankle",g.ankle]]
     .filter(([,p]) => nearEdge(p,W,H)).map(([n]) => n);
   if(tightNames.length)
     return { state:"fix", leg:pick, joints,
-      line:`Your ${tightNames.join(" and ")} ${tightNames.length>1?"are":"is"} right on the edge.`,
-      why:"A joint touching the edge drops out as soon as you start moving. Step in, or back." };
+      line:`Your ${andList(tightNames)} ${tightNames.length>1?"are":"is"} at the edge of the picture.`,
+      why:"It will slip out of the picture as soon as you move. Move a little toward the middle." };
 
   // The toe is checked last and warned about most gently, because the
   // measurement never uses it. Said out loud anyway: it is the first to go.
   if(joints.toe === "out")
-    return { state:"fix", leg:pick, joints, line:"Your toe is out of shot.",
-      why:"The angle does not use the toe, so this is still measurable — but the ankle is next to go." };
+    return { state:"fix", leg:pick, joints, line:"Your toes are out of the picture.",
+      why:"That is fine for now, because the angle does not use your toes. But your ankle is next, and the angle does need that." };
 
-  return { state:"ok", leg:pick, joints, line:"Framing is good.",
+  return { state:"ok", leg:pick, joints, line:"You are in a good position.",
     why:"Hold still, then start recording." };
 }
 
@@ -1030,12 +1031,11 @@ function measure(all, W, H){
     const worst = ["hip","knee","ankle"].sort((a,b) => outs[b] - outs[a])[0];
     r.jointOut = worst;
     const FIX = {
-      hip:   "Film from further back, with your upper body in shot. The angle is measured from "
-           + "the hip down, so a recording framed on the leg alone cannot carry one — and "
-           + "with the torso cut off the tracker puts the hip somewhere on the thigh and the "
-           + "angle comes out believable and wrong.",
-      knee:  "Put the knee in the middle of the picture, with room on all four sides.",
-      ankle: "Step back so the foot stays in view even at full stretch."
+      hip:   "Please film again from further back, so your upper body is in the picture. "
+           + "The angle is measured from the hip down. With the upper body cut off, the app "
+           + "guesses the hip somewhere on the thigh, and the angle looks believable but is wrong.",
+      knee:  "Please put your knee in the middle of the picture, with room on all sides.",
+      ankle: "Please step back so your foot stays in the picture even when your leg is straight."
     };
     return Object.assign(r, {
       fail: `Your ${worst} was outside the picture for most of the recording.`,
@@ -1087,26 +1087,23 @@ function measure(all, W, H){
 
   r.ok = r.torsoSeen && r.moved && r.legsApart && r.plausible && r.reps >= 2;
   if(!r.ok){
-    r.fail = !r.torsoSeen ? "Your upper body was not in the picture."
+    r.fail = !r.torsoSeen ? "Your upper body was cut off."
       : !r.plausible
-      ? "The thigh and lower leg are out of proportion on screen."
-      : !r.legsApart ? "Both traces landed on the same leg."
-      : !r.moved ? "The knee barely moved."
-      : "Fewer than two complete repetitions.";
-    r.hint = !r.torsoSeen
-      ? "Film again from further back, with your upper body in shot. With the upper body cut off, "
-        + "the tracker has to guess where the hip is, and the angle is built on that guess."
+      ? (r.torsoOut ? "Your upper body was cut off." : "Your leg was pointing at the camera.")
+      : !r.legsApart ? "Your legs overlapped, so the app could not tell which one was moving."
+      : !r.moved ? "Your knee barely moved."
+      : "There were fewer than two full repetitions.";
+    const stepBack = "Please film again from further back, so your upper body is in the picture. "
+      + "When it is cut off, the app has to guess where your hip is, and the angle would rest on that guess.";
+    r.hint = !r.torsoSeen ? stepBack
       : !r.plausible
-      ? (r.torsoOut
-          ? "Film again from further back, with your upper body in shot. With the torso cut off "
-            + "the tracker has to guess where the hip is, and the angle is built on that guess."
-          : "Sit side-on, so the leg moves across the picture instead of pointing at the camera. "
-            + "A thigh that points at the camera looks much shorter than it is, which is why the "
-            + "lower leg came out several times longer than the thigh.")
-      : !r.legsApart ? "Sit side-on so the worked leg is nearer the camera."
-      : !r.moved ? "Straighten and bend the knee slowly, five times over."
-      : "Straighten and bend the knee slowly, five times over — a repetition is one bend and one "
-        + "straighten, and two of them are needed before they can be compared.";
+      ? (r.torsoOut ? stepBack
+          : "Please film again sitting sideways to the camera. When your leg points at the camera, "
+            + "your thigh looks much shorter than it is, so the angle comes out wrong.")
+      : !r.legsApart ? "Turn so the leg you are exercising is nearer the camera."
+      : !r.moved ? "Slowly straighten and bend your knee, five times."
+      : "Slowly straighten and bend your knee five times. One repetition is one bend and one "
+        + "straighten, and the app needs at least two to compare them.";
   }
   return r;
 }
@@ -1503,8 +1500,8 @@ function liveFrame(src, mediaTime, intoFrames, clockT, tail, doLog){
      being told the truth and then handed an impossible instruction. */
   let why = check.state === "ok" && tail ? tail : check.why;
   if(readingFile && check.state === "stop")
-    why = "The angle needs hip, knee and ankle together. Nothing can be fixed from here — "
-        + "this take has to be filmed again.";
+    why = "To measure the knee, your hip, knee and ankle should all be inside the frame. "
+        + "This video cannot be fixed, so it needs to be filmed again.";
   say(check.state, check.line, why);
 
   /* The live knee angle. NOT shown on a frame the checks would refuse: a number
@@ -1930,9 +1927,9 @@ function show(r){
     chk(r.plausible, "The leg is in proportion",
       "Thigh and lower leg came out close to the same length on screen, which is what a leg filmed from the side looks like.",
       "The lower leg came out " + r.ratio + " times as long as the thigh, which does not happen when a leg is filmed from the side."),
-    chk(r.legsApart, "The two legs stayed separate",
+    chk(r.legsApart, "Your two legs stayed apart",
       "At full stretch the two ankles were clearly apart, so each trace belongs to one leg.",
-      "The two ankles sat on top of each other the whole time, so one of the traces is invented."),
+      "Your ankles overlapped the whole time, so the app could not tell your two legs apart."),
     chk(r.moved, "The knee moved enough to measure",
       `It swung ${Math.round(r.arc)}&deg;, which is enough to read repetitions from.`,
       `It swung ${Math.round(r.arc)}&deg;. Below ${MIN_ARC}&deg; there is no repetition to measure.`),

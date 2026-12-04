@@ -1,0 +1,12 @@
+{
+ "clip": "FrameOut_LeftHorizontal.mp4",
+ "size": "1614x720",
+ "frames": 597,
+ "frames_face_detector": 15,
+ "frames_pose_head": 94,
+ "frames_left_uncovered": 454,
+ "check_hits_below_shoulders": 135,
+ "frames_covered_after_check": 34,
+ "check_faces_above_shoulders": [],
+ "mb": 0.9
+}
