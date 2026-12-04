@@ -19,6 +19,8 @@ data/raw/pilot_t0/video/
 data/raw/pilot_t0/video_crop/
 data/raw/pilot_t0/video_deid/
 data/raw/pilot_t1/video/
+# ...except the eight clips with the face covered by src/39
+!data/raw/pilot_t1/video_masked/*.mp4
 app/sample/
 
 # face crops from the face scan (src/32)
