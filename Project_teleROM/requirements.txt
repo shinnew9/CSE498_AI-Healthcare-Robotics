@@ -12,6 +12,8 @@ mediapipe==0.10.14
 torch==2.14.1
 torchvision==0.29.1
 ultralytics==8.4.222
+# the middle server between patient and clinician (server/server.py)
+aiohttp==3.14.5
 # only for drawing the app screens headless (src/34, src/34b, src/35)
 playwright==1.65.3
 python-pptx==1.0.2

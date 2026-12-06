@@ -1,4 +1,6 @@
 """18 - F3: can a between-visit change be told from measurement noise?
+(F3 here is the proposal's numbering. In the app and the deck since 2026-12-05 this is F4, History;
+ F3 is now the clinician call.)
 
 No dataset available here contains the same person on two occasions -- all 30 IntelliRehabDS
 subjects have exactly one session, and UI-PRMD likewise -- so F3 cannot be measured as designed.

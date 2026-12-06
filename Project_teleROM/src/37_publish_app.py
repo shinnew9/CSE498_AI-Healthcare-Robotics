@@ -60,7 +60,7 @@ EDITS = {
     "SCREENSHOTS.md": [
         (re.compile(rf"The files are on \*\*{H}\*\*, a lab server\."), "The files are on a lab server."),
         (re.compile(rf"connected to {H}:"), "connected to the server:"),
-        (re.compile(r"cd /\S*/teleROM/app &&"), "cd <project-folder>/app &&"),
+        (re.compile(r"cd /\S*/teleROM &&"), "cd <project-folder> &&"),
     ],
 }
 

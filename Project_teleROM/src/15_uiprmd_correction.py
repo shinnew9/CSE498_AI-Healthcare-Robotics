@@ -1,4 +1,6 @@
 """15 - F4 on UI-PRMD: does correcting the measurement beat discarding it?
+(F4 here is the proposal's numbering for a correction that was tried and dropped. In the app and the
+ deck since 2026-12-05, F4 is History and F3 the clinician call.)
 
 F2 declines when it expects to be wrong. F4 instead tries to repair the number. The proposal
 asks for the comparison in one quantity: *fewer refilms for the same error level*.

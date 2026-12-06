@@ -22,8 +22,11 @@ So the server has to be started **from a terminal inside VS Code**, with VS Code
 connected to the server:
 
 ```bash
-cd <project-folder>/app && python3 -m http.server 8000
+cd <project-folder> && rom/bin/python server/server.py
 ```
+
+(That is the middle server; it serves the app on 8000 too. `python3 -m http.server 8000` from
+`app/` still works, without records or call codes.)
 
 Watch for the **Ports** tab at the bottom of VS Code to show `8000 → 8000`. That
 line is the thing that makes the next step work. If it does not appear, open the
@@ -99,12 +102,12 @@ In this order they tell the story the deck tells.
 
 | | screen | how to get there | what it shows |
 |---|---|---|---|
-| 1 | **Measure** | opens there | the claim, the privacy line, and the three ways video gets in |
-| 2 | **A warning firing** | *Film it now* → camera on → step so your ankle leaves the frame | the red band and `ankle out`. **This is F1.** Get this one. |
-| 3 | **No angle** | *Use a video I filmed* → a frontal clip | the refusal, with the reason, and no number |
-| 4 | **A measurement** | *Use the example clip* | 47°, the six checks, the two end frames |
-| 5 | **History** | run the example clip **twice**, then the History tab | the change between two takes, and whether it clears their own spread. **This is F3.** |
-| 6 | **The call** | Call tab → *I am the clinician* | the live angle and `measurable: no` on the clinician's side |
+| 1 | **Home** | opens there | the two ways in (measure my knee, clinician call) and the History card |
+| 2 | **A warning firing** | *Measure my knee* → *Film it now* → camera on → step so your ankle leaves the frame | the red band and `ankle out`. **This is F1.** Get this one. |
+| 3 | **No angle** | *Measure my knee* → *Use a video I filmed* → a frontal clip | the refusal, with the reason, and no number |
+| 4 | **A measurement** | *Measure my knee* → *Use the example clip* | 47°, the six checks, the two end frames |
+| 5 | **History** | run the example clip **twice**, then the History tab | the change between two takes, and whether it clears their own spread. **This is F4.** |
+| 6 | **The call** | Home → *Clinician call* → *I am the clinician* | the live angle and `measurable: no` on the clinician's side. **This is F3.** |
 
 For 5, the example clip gives the same angle every time, so the change comes out
 near zero and the screen says the change is **no larger than the measurement's own

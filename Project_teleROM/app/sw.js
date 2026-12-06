@@ -19,7 +19,7 @@
  * Bump CACHE whenever the shell changes. The old cache is deleted on activate,
  * so a stale version cannot survive a deploy.
  */
-const CACHE = "telerom-v15";
+const CACHE = "telerom-v16";
 
 /* The shell: enough to open the app offline. The model and the sample clips are
    deliberately NOT here -- precaching 9 MB on first visit would make the first
@@ -62,6 +62,8 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(req.url);
   if(url.origin !== self.location.origin) return;   // CDN fallbacks go straight out
+  // The middle server's answers (records, health) change all the time; never cache them.
+  if(url.pathname.includes("/api/") || url.pathname.endsWith("/ws")) return;
 
   // Range requests are how a browser seeks inside a video. A cached whole-file
   // response does not satisfy one, so these are left to the network entirely.

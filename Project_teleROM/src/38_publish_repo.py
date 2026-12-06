@@ -44,6 +44,8 @@ INCLUDE = [
     ("data/raw/pilot_t1/keypoints_yolo_hires", "notes"), ("data/raw/pilot_t1/keypoints_yolov8x", "notes"),
     # the eight clips with the face covered by src/39, which checks its own output
     ("data/raw/pilot_t1/video_masked", "tree"),
+    # the middle server's code only; its records (server/data/) never go out
+    ("server/server.py", "file"),
 ]
 # inside the trees above
 SKIP_NAMES = {"__pycache__", "face_frames", ".DS_Store"}

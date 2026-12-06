@@ -141,6 +141,32 @@ header{display:flex; flex-direction:column; gap:4px; padding-bottom:16px; border
 .strip li .k{font-family:var(--mono); font-size:12px; color:var(--mute); flex:0 0 80px; padding-top:2px}
 .strip li b{font-weight:600}
 
+/* ---- home: the two ways in, the record they share, the engine under both ---- */
+.fgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.fcard{display:flex; flex-direction:column; gap:8px; width:100%; text-align:left; min-height:0;
+       border:1px solid var(--line); border-radius:14px; padding:16px 15px 15px; background:var(--panel);
+       color:var(--fg); font:inherit; cursor:pointer}
+.fcard:hover{border-color:var(--fg)}
+.fcard:disabled{opacity:.45; cursor:not-allowed}
+.fcard .tag{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em;
+            text-transform:uppercase; color:var(--mute)}
+.fcard .ft{font-size:18px; font-weight:600; letter-spacing:-0.015em; line-height:1.2}
+.fcard ul{list-style:none; margin:2px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
+.fcard li{font-size:13.5px; color:var(--mute); padding-left:14px; position:relative; line-height:1.35}
+.fcard li::before{content:""; position:absolute; left:2px; top:.55em; width:5px; height:5px;
+                  border-radius:50%; background:var(--mute)}
+.fcard .go{margin-top:auto; padding-top:6px; font-size:13.5px; font-weight:600}
+.fcard.dark{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.fcard.dark .tag, .fcard.dark li{color:color-mix(in srgb, var(--bg) 72%, transparent)}
+.fcard.dark li::before{background:color-mix(in srgb, var(--bg) 72%, transparent)}
+.fcard.wide{margin-top:12px; flex-direction:row; align-items:center; gap:14px}
+.fcard.wide .fw{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px}
+.fcard.wide .fd{font-size:13.5px; color:var(--mute); line-height:1.4}
+.fcard.wide .last{flex:0 0 auto; text-align:right; font-family:var(--mono)}
+.fcard.wide .last b{display:block; font-size:22px; font-weight:600; line-height:1.1}
+.fcard.wide .last small{display:block; font-size:11px; color:var(--mute); letter-spacing:.02em}
+@media (max-width:360px){ .fgrid{grid-template-columns:1fr} }
+
 /* ---- camera / video stage ---- */
 .frame{position:relative; width:100%; aspect-ratio:3/4; max-width:100%; background:var(--panel);
        border:1px solid var(--line); border-radius:10px; overflow:hidden}
@@ -263,6 +289,20 @@ button:focus-visible{outline:2px solid var(--fg); outline-offset:2px}
 .hist li.bad .val{color:var(--bad); font-size:12.5px; letter-spacing:.02em; line-height:1.5}
 .hist .meta{color:var(--mute); font-size:13.5px; min-width:0}
 .hist .meta b{color:var(--fg); font-family:var(--mono); font-weight:600}
+.hist .src{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600;
+           letter-spacing:.06em; text-transform:uppercase; color:var(--fg);
+           border:1px solid var(--line); border-radius:5px; padding:0 6px; margin:5px 4px 0 0}
+.codein{font:600 18px var(--mono); letter-spacing:.18em; padding:9px 12px; width:9.2em;
+         border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--fg);
+         text-transform:uppercase}
+.roomcode{margin-top:14px; font:600 34px var(--mono); letter-spacing:.16em; text-align:center;
+          border:1px dashed var(--line); border-radius:12px; padding:12px 0}
+.replay{position:relative; border:1px solid var(--line); border-radius:10px; background:var(--panel); overflow:hidden}
+.replay canvas{display:block; width:100%}
+.hist li.pick{cursor:pointer}
+.hist li.pick:hover{background:var(--panel)}
+.mono{font-family:var(--mono)}
+.hist .src.call{background:var(--fg); color:var(--bg); border-color:var(--fg)}
 /* A file name is as long as someone's folder habits. One line, clipped. */
 .srcline{font-family:var(--mono); font-size:12px; color:var(--mute); margin:0 0 10px;
          overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -328,14 +368,56 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 <div class="content" id="content">
 <div class="stage">
 
-<!-- ================= MEASURE: the landing screen =================
-     There is no separate home screen. It had two cards, "On your own" and
-     "With your clinician", which went to the same two places as the first two
-     tabs -- the same job offered twice, with the bottom half of the screen left
-     empty to prove it. The tab bar wins that argument: it is always on screen
-     and costs no taps. So this screen carries what the home screen was for --
-     the claim and the promise -- above the only question it has left to ask. -->
-<section id="practice">
+<!-- ================= HOME: the first screen =================
+     The app's structure (2026-12-05): two ways to be measured -- on your own,
+     or with a clinician on a call -- and one history both of them feed. Home
+     offers exactly those three things. The tab bar no longer offers "Measure"
+     and "Call"; they are the two cards here. Feature numbers (F1-F4) belong to
+     the slides, not to the patient's screen, so none appear here. -->
+<section id="home">
+  <h1>teleROM</h1>
+  <p class="sub" style="margin-bottom:20px">Measure how far your knee bends at home. You get an
+  angle only when the video is good enough to trust it.</p>
+
+  <div class="fgrid">
+    <button class="fcard" id="homeSelf">
+      <span class="tag">On your own</span>
+      <span class="ft">Measure my knee</span>
+      <ul><li>Record a video</li><li>See your range of motion</li></ul>
+      <span class="go">Start &rarr;</span>
+    </button>
+    <button class="fcard dark" id="homeCall">
+      <span class="tag">With your clinician</span>
+      <span class="ft">Clinician call</span>
+      <ul><li>Live video call</li><li>Angle shown to both, live</li></ul>
+      <span class="go">Join a call &rarr;</span>
+    </button>
+  </div>
+
+  <button class="fcard wide" id="homeHist">
+    <span class="fw">
+      <span class="tag">History</span>
+      <span class="ft">How your knee is changing</span>
+      <span class="fd" id="homeHistLine">Every measurement is saved here, on this phone.</span>
+    </span>
+    <span class="last" id="homeLast" hidden><b id="homeLastVal">&mdash;</b><small id="homeLastWhen"></small></span>
+  </button>
+
+  <p class="note" style="margin-top:20px" data-noserver>Nothing is uploaded. The video stays on
+  this phone, and in a call the two phones talk <b>straight to each other</b>.</p>
+  <p class="note" style="margin-top:20px" data-server hidden>The video stays on this phone. Only
+  <b>joint positions and angles</b> go to the clinic's server, so your clinician can see your
+  records.</p>
+</section>
+
+<!-- ================= SELF-MEASURE: where the video comes from =================
+     Reached from the "Self-measure" card on Home. It used to be the landing
+     screen, when Measure and Call were tabs; since 2026-12-05 the two ways in
+     are the two cards on Home and the tab bar is Home / History / Guide. -->
+<section id="practice" hidden>
+  <div class="crumb">
+    <button class="ghost" id="backFromPractice">&larr; Home</button>
+  </div>
   <h1>Measure a knee at home</h1>
   <p class="sub" style="margin-bottom:20px">It checks whether the recording can be measured at
   all, and only then gives you an angle.</p>
@@ -366,13 +448,15 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
     </button>
   </div>
 
-  <p class="note" style="margin-top:22px">Nothing is uploaded. The video, the pose and the angle
-  stay on this device, and in a call the two devices talk <b>straight to each other</b>, with no
-  server in between. Every take is kept under <b>History</b>, refused ones included, so a single
-  angle can be read against the ones before it.</p>
+  <p class="note" style="margin-top:22px" data-noserver>Nothing is uploaded. The video, the pose
+  and the angle stay on this device. Every take is kept under <b>History</b>, refused ones
+  included, so a single angle can be read against the ones before it.</p>
+  <p class="note" style="margin-top:22px" data-server hidden>The video never leaves this phone.
+  Each take's <b>joint positions and angle</b> go to the clinic's server for your clinician, and
+  every take is kept under <b>History</b>, refused ones included.</p>
 </section>
 
-<!-- ================= HISTORY: F3 =================
+<!-- ================= HISTORY: F4 =================
      PROPOSAL.md line 148. The result screen tells you to treat the angle as a
      figure to watch over weeks -- which it was saying inside an app that
      measured a knee and then threw the answer away. This is the screen that
@@ -383,8 +467,13 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
   included. One angle is not worth acting on; a run of them is the thing to look at.</p>
 
   <p class="note" id="histEmpty"><b>Nothing saved yet.</b> Measure something and it lands here
-  &mdash; with its angle, or with the reason it was refused. Nothing is sent anywhere: this list
-  lives in this browser on this device, and clearing the browser's site data erases it.</p>
+  &mdash; with its angle, or with the reason it was refused. This list lives in this browser on
+  this device, and clearing the browser's site data erases it.</p>
+
+  <p class="note" id="histServer" hidden style="margin-bottom:18px">Your clinician sees these
+  too: each one also goes to the clinic's server, as <b>joint positions and angles only, never
+  video</b>. Your patient code is <b id="histCode" class="mono">&mdash;</b> &mdash; give it to
+  your clinician.</p>
 
   <div id="histChangeBox" hidden>
     <h2>Change since the previous take</h2>
@@ -521,7 +610,10 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 
   <!-- role -->
   <div id="rolePick">
-    <p class="note" style="margin-bottom:16px">The call is <b>direct between the two devices</b>.
+    <p class="note" style="margin-bottom:16px" data-server hidden>The clinic's server <b>connects
+    the two phones and carries the patient's joint positions and angles</b>, and keeps them as the
+    patient's records. The video goes straight from phone to phone and is never stored.</p>
+    <p class="note" style="margin-bottom:16px" data-noserver>The call is <b>direct between the two devices</b>.
     There is no server in the middle and no account &mdash; each side pastes one code from the
     other and they connect. The pose is measured on the patient's own device; what crosses the
     link is the video and six joint positions per frame.</p>
@@ -537,10 +629,25 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
         <span class="cd">You watch. You see the live angle, the range so far, and the same framing
         warnings the patient sees.</span></span>
       </button>
+      <button class="card" id="roleR" hidden>
+        <span class="ic">R</span>
+        <span class="cw"><span class="ct">See a patient's records</span>
+        <span class="cd">Every take and call the patient saved: the angle, the verdict, and the
+        leg's movement replayed from its joint positions.</span></span>
+      </button>
     </div>
 
-    <h2 style="margin-top:26px">What crosses the link</h2>
-    <ul class="strip">
+    <h2 style="margin-top:26px" data-server hidden>What goes where</h2>
+    <ul class="strip" data-server hidden>
+      <li><span class="k">server</span><span><b>Joint positions, angle and verdict.</b> About twelve
+        times a second during a call, and once per take; kept as the patient's records.</span></li>
+      <li><span class="k">phone to phone</span><span><b>The live video.</b> The server only
+        introduces the two phones; the picture never passes through it and is never stored.</span></li>
+      <li><span class="k">stays put</span><span><b>The recording and the pose model.</b> The angle is
+        measured on the patient's phone, not re-measured from a compressed copy.</span></li>
+    </ul>
+    <h2 style="margin-top:26px" data-noserver>What crosses the link</h2>
+    <ul class="strip" data-noserver>
       <li><span class="k">travels</span><span><b>The video, and the patient's own measurement.</b>
         Six joint positions and one verdict, about twelve times a second, on a data channel
         beside the picture.</span></li>
@@ -581,6 +688,17 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
     <div class="err" id="docErr" hidden style="margin-top:14px"></div>
 
     <div style="margin-top:20px" id="pSignal">
+      <div id="pRoomBox" hidden>
+        <h2>Connect the clinician</h2>
+        <div class="step">
+          <p style="font-size:14px;margin-bottom:9px">Turn on the camera, start the call, and tell
+          your clinician the call code.</p>
+          <div class="controls"><button id="pRoom">Start the call</button></div>
+          <div class="roomcode" id="pRoomCode" hidden></div>
+          <p class="note" id="pRoomState" hidden style="margin-top:10px"></p>
+        </div>
+      </div>
+      <div id="pManual">
       <h2>Connect the clinician</h2>
       <div class="step">
         <div class="sn">Step 1 &mdash; send this</div>
@@ -598,6 +716,7 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
         <div class="controls" style="margin-top:10px">
           <button id="pJoin">Connect</button>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -628,6 +747,18 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
     <div class="err" id="dErr" hidden style="margin-top:14px"></div>
 
     <div style="margin-top:20px" id="dSignal">
+      <div id="dRoomBox" hidden>
+        <h2>Join the patient</h2>
+        <div class="step">
+          <p style="font-size:14px;margin-bottom:9px">Type the call code the patient gives you.</p>
+          <div class="controls">
+            <input class="codein" id="dRoomIn" inputmode="numeric" maxlength="7" placeholder="000000" aria-label="Call code">
+            <button id="dRoomJoin">Join</button>
+          </div>
+          <p class="note" id="dRoomState" hidden style="margin-top:10px"></p>
+        </div>
+      </div>
+      <div id="dManual">
       <h2>Join the patient</h2>
       <div class="step">
         <div class="sn">Step 1 &mdash; paste their invite</div>
@@ -643,11 +774,36 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
         </div>
         <textarea id="dAnswer" readonly></textarea>
       </div>
+      </div>
     </div>
 
     <div style="margin-top:20px" id="dLogBox" hidden>
       <h2>Framing warnings during the call</h2>
       <ul class="log" id="dLog"></ul>
+    </div>
+  </div>
+
+  <!-- clinician: a patient's records, from the server -->
+  <div id="sideRec" hidden>
+    <p class="note" style="margin-bottom:14px">Joint positions and angles only. No video ever
+    reached the server, so none can be shown.</p>
+    <div class="controls">
+      <input class="codein" id="recCode" maxlength="6" placeholder="CODE" autocapitalize="characters" aria-label="Patient code">
+      <button id="recLoad">Show records</button>
+    </div>
+    <div class="err" id="recErr" hidden style="margin-top:14px"></div>
+    <div id="recView" hidden style="margin-top:18px">
+      <h2 id="recTitle">Replay</h2>
+      <div class="replay"><canvas id="recCanvas"></canvas></div>
+      <div class="vitals" style="margin-top:12px">
+        <div class="vital" id="recFlexBox"><div class="vk">Knee at this moment</div><div class="vv" id="recFlex">&mdash;</div></div>
+        <div class="vital"><div class="vk">Range</div><div class="vv" id="recRom">&mdash;</div></div>
+      </div>
+      <div class="controls" style="margin-top:12px"><button class="ghost" id="recPlay">Play again</button></div>
+    </div>
+    <div id="recListBox" hidden style="margin-top:18px">
+      <h2 id="recListTitle">Records</h2>
+      <ul class="hist" id="recList"></ul>
     </div>
   </div>
 </section>
@@ -703,28 +859,25 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
   It reports that repetitions agree with one another, never that the angle is the true angle.</p>
   <p class="note" style="margin-top:12px">Thresholds are the ones in <code>src/28_framing_check.py</code>
   and <code>src/29_pilot_t1_report.py</code>. Pose from MediaPipe BlazePose, video mode. The pose
-  runs on this device. Outside a call nothing leaves it at all.</p>
+  runs on this device. The video never leaves it; with the clinic's server, only joint positions
+  and angles do.</p>
 </section>
 
 </div>
 </div>
 
 <nav class="tabs" aria-label="Sections">
-  <button class="tab on" id="tabMeasure" aria-label="Measure">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5v8.2l7.4 5.1"/><circle cx="8.5" cy="11.7" r="2.4"/></svg>
-    <span>Measure</span>
-  </button>
-  <button class="tab" id="tabCall" aria-label="Call">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="6.4" width="13" height="11.2" rx="2.2"/><path d="M15.8 10.6l5.4-2.9v8.6l-5.4-2.9z"/></svg>
-    <span>Call</span>
-  </button>
-  <button class="tab" id="tabHistory" aria-label="History">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.4h16.8"/><path d="M6.6 16.6l4.1-4.6 3 2.2 4.6-6"/></svg>
-    <span>History</span>
+  <button class="tab on" id="tabHome" aria-label="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 10.6L12 4l8.2 6.6"/><path d="M6 9v10.4h12V9"/><path d="M10 19.4v-5.2h4v5.2"/></svg>
+    <span>Home</span>
   </button>
   <button class="tab" id="tabGuide" aria-label="Guide">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M12 11.1v5.3"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg>
     <span>Guide</span>
+  </button>
+  <button class="tab" id="tabHistory" aria-label="History">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 3.8v16.4h16.8"/><path d="M6.6 16.6l4.1-4.6 3 2.2 4.6-6"/></svg>
+    <span>History</span>
   </button>
 </nav>
 
@@ -1189,17 +1342,17 @@ function mpSource(src, W, H){
 }
 
 /* ---- screens ---- */
-const SCREENS = ["practice","capture","result","history","doctor","guide"];
-/* Which tab owns which screen. Filming and its result belong to Measure, so the
-   tab does not jump about mid-take. */
-const TAB_OF = { practice:"tabMeasure", capture:"tabMeasure", result:"tabMeasure",
-                 history:"tabHistory", doctor:"tabCall", guide:"tabGuide" };
-const TAB_IDS = ["tabMeasure","tabCall","tabHistory","tabGuide"];
+const SCREENS = ["home","practice","capture","result","history","doctor","guide"];
+/* Which tab owns which screen. Both ways of being measured start from Home, so
+   filming, its result and the call all keep the Home tab lit. */
+const TAB_OF = { home:"tabHome", practice:"tabHome", capture:"tabHome", result:"tabHome",
+                 history:"tabHistory", doctor:"tabHome", guide:"tabGuide" };
+const TAB_IDS = ["tabHome","tabGuide","tabHistory"];
 /* The bar title. It used to be set only on picking a side of a call and never
    put back, so once you had been a patient the result screen was still headed
    "Patient -- live measurement" -- which is exactly the sort of label that ends
    up in a screenshot and misdescribes what is on it. The screen names it now. */
-const TITLE_OF = { practice:"Knee range of motion", capture:"On your own",
+const TITLE_OF = { home:"Knee range of motion", practice:"On your own", capture:"On your own",
                    result:"Your measurement", history:"History",
                    doctor:"With your clinician", guide:"Guide" };
 let barRole = null;
@@ -1209,9 +1362,12 @@ function showScreen(name){
   $("pageTitle").textContent =
     (name === "doctor" && barRole) ? barRole : (TITLE_OF[name] || "Knee range of motion");
   $("content").scrollTop = 0;
+  if(name === "home") renderHome();
 }
-$("tabMeasure").addEventListener("click", () => stopAndHome());
-$("tabCall").addEventListener("click", () => { stopFilming(); showScreen("doctor"); });
+$("tabHome").addEventListener("click", () => stopAndHome());
+$("homeSelf").addEventListener("click", () => showScreen("practice"));
+$("homeCall").addEventListener("click", () => showScreen("doctor"));
+$("homeHist").addEventListener("click", () => { renderHistory(); showScreen("history"); });
 $("tabHistory").addEventListener("click", () => { stopFilming(); renderHistory(); showScreen("history"); });
 $("tabGuide").addEventListener("click", () => { stopFilming(); showScreen("guide"); });
 
@@ -1582,12 +1738,15 @@ $("goFilm").addEventListener("click", () => {
 $("goFile").addEventListener("click", () => $("fileInput").click());
 $("goSample").addEventListener("click", () => runOnVideo(SAMPLE, "example clip"));
 $("backFromCapture").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
-/* Back out of a call to the call's own front door, not to the measuring tab.
-   The Call tab is where the user is; dropping them somewhere else because they
-   ended a call is the navigation equivalent of hanging up on them. */
+$("backFromPractice").addEventListener("click", () => showScreen("home"));
+/* Back from the role choice goes Home. Back from inside a call goes to the
+   call's own front door (the role choice), not further: dropping someone two
+   screens away because they ended a call is hanging up on them twice. */
 $("backFromDoctor").addEventListener("click", () => {
+  if(!$("rolePick").hidden){ showScreen("home"); return; }
   hangUp(); barRole = null;
   $("rolePick").hidden = false; $("sidePatient").hidden = true; $("sideDoc").hidden = true;
+  $("sideRec").hidden = true; $("callPill").hidden = false; stopReplay();
   showScreen("doctor");
 });
 $("btnAgain").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
@@ -1598,7 +1757,7 @@ function stopFilming(){
   if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   try{ video.pause(); }catch(e){}
 }
-function stopAndHome(){ stopFilming(); showScreen("practice"); }
+function stopAndHome(){ stopFilming(); showScreen("home"); }
 
 /* ---- camera ---- */
 $("btnCam").addEventListener("click", async () => {
@@ -1681,7 +1840,7 @@ has(SAMPLE).then(ok => { if(ok) $("goSample").hidden = false; });
 /* ---- result ---- */
 let shown = null;
 /* ------------------------------------------------------------------ *
- * HISTORY -- the machinery behind F3 (docs/PROPOSAL.md line 148).
+ * HISTORY -- the machinery behind F4 (was F3 in docs/PROPOSAL.md line 148).
  *
  * The result screen ends with "treat it as a figure to watch over weeks, not one
  * to act on today". It was saying that inside an app that measured a knee and
@@ -1737,6 +1896,7 @@ function histAdd(r){
     warnSec: +warnings.reduce((t,w) => t + (w.until - w.from), 0).toFixed(1)
   });
   histWrite(a);
+  uploadTake(a[a.length - 1], r.side || null);
 }
 
 function fmtWhen(ts){
@@ -1746,6 +1906,36 @@ function fmtWhen(ts){
   if(days === 0) return "today " + hh;
   if(days === 1) return "yesterday " + hh;
   return d.toLocaleDateString(undefined, { month:"short", day:"numeric" }) + " " + hh;
+}
+
+/* Which of the two ways in produced this entry. A call is measured exactly as
+   a take is -- same pose model, same framing check -- but with a clinician
+   watching, so the list says so rather than mixing the two silently. */
+function srcLabel(h){
+  if(h.src === "call"){
+    const min = h.durSec ? Math.max(1, Math.round(h.durSec / 60)) : null;
+    return `<span class="src call">With clinician</span> live call${min ? `, ${min} min` : ""}`;
+  }
+  const how = h.src === "camera" ? "filmed live" : h.src === "example clip" ? "example clip" : "from a video";
+  return `<span class="src">On your own</span> ${how}`;
+}
+
+function renderHome(){
+  const a = histRead();
+  const last = a[a.length - 1];
+  if(!last){
+    $("homeLast").hidden = true;
+    $("homeHistLine").textContent = histBroken
+      ? "This browser will not keep a history (private window or blocked site data)."
+      : "Nothing saved yet. Both kinds of measurement are saved here, on this phone.";
+    return;
+  }
+  $("homeLast").hidden = false;
+  $("homeLastVal").innerHTML = last.ok ? Math.round(last.arc) + "&deg;" : "no angle";
+  $("homeLastWhen").textContent = fmtWhen(last.at);
+  const n = a.length;
+  $("homeHistLine").textContent = n + (n === 1 ? " measurement" : " measurements") +
+    " saved. Latest: " + (last.src === "call" ? "with clinician." : "on your own.");
 }
 
 function renderHistory(){
@@ -1768,15 +1958,15 @@ function renderHistory(){
       `${h.reps ? `, over ${h.reps} repetitions` : ""}` +
       `${h.spread ? `. They disagreed by up to <b>${h.spread}&deg;</b>` : ""}` +
       `${h.warnSec ? `. Framing warnings for <b>${h.warnSec}s</b>` : ""}.` +
-      `${h.src ? `<br>${esc(h.src)}` : ""}</span></li>`
+      `<br>${srcLabel(h)}</span></li>`
     : `<li class="bad"><span class="when">${esc(fmtWhen(h.at))}</span>` +
       `<span class="val">no<br>angle</span>` +
       `<span class="meta">${esc(h.fail)}` +
       `${h.warnSec ? ` Framing warnings for <b>${h.warnSec}s</b>.` : ""}` +
-      `${h.src ? `<br>${esc(h.src)}` : ""}</span></li>`
+      `<br>${srcLabel(h)}</span></li>`
   ).join("");
 
-  /* ---- F3: is the change bigger than the measurement's own spread? ----
+  /* ---- F4: is the change bigger than the measurement's own spread? ----
      Only measured takes can be compared, and only the two most recent of them.
      Everything this says is hedged in the same direction: the comparison is
      against the disagreement BETWEEN REPETITIONS, which is the app's own noise
@@ -2052,6 +2242,10 @@ const RTC_CONF = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 let pc = null, chan = null, role = null, docStream = null, docLoop = false;
 let docDims = { W:0, H:0 }, remDims = { W:0, H:0 };
 let callFlex = [], callT0 = 0, dWarns = [], lastSend = 0;
+/* Patient side only: was a clinician actually connected, since when, and for
+   how long was the framing not good. These are what saveCall() writes to
+   History when the call ends. */
+let callOn = false, callStartAt = 0, callWarnMs = 0, callTickT = 0;
 
 function callState(text, cls){
   $("callState").textContent = text;
@@ -2111,13 +2305,18 @@ function newPeer(){
   return p;
 }
 function onConnected(){
-  if(role === "patient"){ $("pSignal").hidden = true; $("docHang").hidden = false; }
+  if(role === "patient"){
+    $("pSignal").hidden = true; $("docHang").hidden = false;
+    // The range starts over at connection, so it covers the same moments the
+    // clinician's screen does -- theirs only begins when frames arrive.
+    if(!callOn){ callOn = true; callStartAt = Date.now(); callFlex = []; callWarnMs = 0; callTickT = 0; }
+  }
   else { $("dSignal").hidden = true; $("dHang").hidden = false; $("dLogBox").hidden = false; }
 }
 function wireChannel(c){
   chan = c;
   c.onopen = () => callState("connected", "on");
-  c.onclose = () => callState("call ended", "");
+  c.onclose = () => { callState("call ended", ""); saveCall(); };
   c.onmessage = ev => {
     let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
     if(m && m.k === "f") onPatientFrame(m);
@@ -2185,15 +2384,21 @@ function docTick(mediaTime){
       if(callFlex.length > 1200) callFlex.shift();
     }
     paintVitals($("vFlexBox"), $("vFlex"), $("vRomBox"), $("vRom"), fx, check);
+    if(callOn){
+      const t = performance.now();
+      if(callTickT && check.state !== "ok") callWarnMs += t - callTickT;
+      callTickT = t;
+    }
 
     /* Sent at about twelve a second. A pose per video frame is more than the
        other end can use and more than the channel should carry. */
     const now = performance.now();
-    if(chan && chan.readyState === "open" && now - lastSend > 80){
+    const viaRoom = callOn && roomWs && roomWs.readyState === 1;
+    if((viaRoom || (chan && chan.readyState === "open")) && now - lastSend > 80){
       lastSend = now;
       const pt = p => [Math.round(p.x), Math.round(p.y)];
       try{
-        chan.send(JSON.stringify({
+        (viaRoom ? roomWs : chan).send(JSON.stringify({
           k:"f", w:W, h:H, st:check.state, ln:check.line, wy:check.why,
           jt:check.joints, side:check.leg ? check.leg.s : null,
           fx: fx === null ? null : +fx.toFixed(1),
@@ -2330,7 +2535,38 @@ function onPatientFrame(m){
   }
 }
 
+/* The call is the second way in, and it lands in the same History as a take.
+   Saved on the patient's phone, because that is where the measurement was made
+   and where the rest of the history lives. Same rule as a take: too few
+   measurable moments and it is saved as refused, with no angle. */
+function saveCall(){
+  if(role !== "patient" || !callOn) return;
+  callOn = false;
+  const ok = callFlex.length > 30;
+  const p5 = ok ? pct(callFlex, 5) : null, p95 = ok ? pct(callFlex, 95) : null;
+  const a = histRead();
+  a.push({
+    at: callStartAt || Date.now(),
+    src: "call",
+    ok,
+    arc: ok ? +(p95 - p5).toFixed(1) : null,
+    p5:  ok ? +p5.toFixed(1)  : null,
+    p95: ok ? +p95.toFixed(1) : null,
+    reps: null, side: null, spread: null,
+    fail: ok ? null : "The leg was measurable for too few moments during the call.",
+    warnSec: +(callWarnMs / 1000).toFixed(1),
+    durSec: Math.round((Date.now() - (callStartAt || Date.now())) / 1000)
+  });
+  histWrite(a);
+  // The server writes its own copy of the call from the frames it relayed.
+  if(roomWs && roomWs.readyState === 1){ try{ roomWs.send(JSON.stringify({ k:"end" })); }catch(e){} }
+}
+addEventListener("pagehide", saveCall);
+
 function hangUp(){
+  saveCall();
+  for(const w of [roomWs, docWs]) if(w){ try{ w.close(); }catch(e){} }
+  roomWs = null; docWs = null;
   docLoop = false;
   if(chan){ try{ chan.close(); }catch(e){} chan = null; }
   if(pc){ try{ pc.close(); }catch(e){} pc = null; }
@@ -2338,6 +2574,227 @@ function hangUp(){
   callFlex = []; dWarns = [];
   callState("not connected", "");
 }
+
+/* ---------- the middle server ----------
+   Patient and clinician are both clients; the clinic's server sits between them
+   (teleROM/server/server.py). What goes to it is joint positions, angles and
+   verdicts -- never video. In a call it introduces the two phones (the picture
+   then goes phone to phone), carries the patient's frames to the clinician,
+   and keeps them as one "call" record. Each self-measured take is sent to it
+   too. With no server (the static GitHub Pages copy) all of this switches off
+   and the app is what it was: local history, and codes pasted by hand. */
+let serverOK = false, roomWs = null, docWs = null;
+const PATIENT_KEY = "telerom.patient.v1";
+function patientCode(){
+  try{
+    let c = localStorage.getItem(PATIENT_KEY);
+    if(!c || !/^[A-Z0-9]{6}$/.test(c)){
+      const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      c = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => A[b % A.length]).join("");
+      localStorage.setItem(PATIENT_KEY, c);
+    }
+    return c;
+  }catch(e){ return null; }
+}
+const apiUrl = path => new URL(path, location.href).href;
+const wsUrl = q => apiUrl("ws?" + q).replace(/^http/, "ws");
+
+function applyServerUI(){
+  for(const el of document.querySelectorAll("[data-server]")) el.hidden = !serverOK;
+  for(const el of document.querySelectorAll("[data-noserver]")) el.hidden = serverOK;
+  $("pRoomBox").hidden = !serverOK; $("pManual").hidden = serverOK;
+  $("dRoomBox").hidden = !serverOK; $("dManual").hidden = serverOK;
+  $("roleR").hidden = !serverOK;
+  const code = serverOK ? patientCode() : null;
+  $("histServer").hidden = !code;
+  if(code) $("histCode").textContent = code;
+}
+async function checkServer(){
+  try{
+    const r = await fetch(apiUrl("api/health"), { cache:"no-store" });
+    serverOK = r.ok && (await r.json()).ok === true;
+  }catch(e){ serverOK = false; }
+  applyServerUI();
+}
+
+/* One take, as joint positions: the hip, knee and ankle of both legs, about
+   twelve times a second, plus the knee angle on the measured side. */
+function uploadTake(entry, side){
+  const code = serverOK ? patientCode() : null;
+  if(!code || !entry) return;
+  const pt = q => [Math.round(q.x), Math.round(q.y)];
+  const track = []; let last = -1;
+  for(const f of frames){
+    if(f.t - last < 0.08) continue;
+    last = f.t;
+    const g = side ? f[side] : null;
+    track.push({ t: +f.t.toFixed(2), w: dims.W, h: dims.H, side,
+      fx: g ? +flexion(g.hip, g.knee, g.ankle).toFixed(1) : null,
+      lm: { L:[pt(f.L.hip), pt(f.L.knee), pt(f.L.ankle)], R:[pt(f.R.hip), pt(f.R.knee), pt(f.R.ankle)] } });
+  }
+  fetch(apiUrl("api/records"), { method:"POST", headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ patient: code, record: { ...entry, frames: track } }) })
+    .catch(() => { /* offline: the take is still in this phone's History */ });
+}
+
+function waitValue(id, ms = 30000){
+  return new Promise((res, rej) => {
+    const t0 = performance.now();
+    (function poll(){
+      const v = $(id).value.trim();
+      if(v) return res(v);
+      if(performance.now() - t0 > ms) return rej(new Error("timed out"));
+      setTimeout(poll, 200);
+    })();
+  });
+}
+function roomSay(id, text){ $(id).hidden = !text; $(id).textContent = text || ""; }
+
+/* Patient: open a room, show its code, and when the clinician joins, do the same
+   invite / reply exchange the manual codes do -- only the server carries them. */
+$("pRoom").addEventListener("click", () => {
+  if(!docStream){ showCallErr("Turn on the camera first — there is nothing to send yet."); return; }
+  if(roomWs) return;
+  $("pRoom").disabled = true;
+  const ws = roomWs = new WebSocket(wsUrl("role=patient&patient=" + encodeURIComponent(patientCode() || "")));
+  ws.onmessage = async ev => {
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if(m.k === "room"){
+      $("pRoomCode").hidden = false;
+      $("pRoomCode").textContent = m.code.slice(0,3) + " " + m.code.slice(3);
+      roomSay("pRoomState", "Waiting for your clinician to type this code.");
+    } else if(m.k === "peer"){
+      roomSay("pRoomState", "Your clinician joined. Connecting the video…");
+      try{
+        if(!pc) $("pMake").click();
+        ws.send(JSON.stringify({ k:"offer", code: await waitValue("pOffer") }));
+      }catch(e){ showCallErr("Could not set up the call: " + e.message); }
+    } else if(m.k === "answer"){
+      $("pAnswer").value = m.code; $("pJoin").click();
+    } else if(m.k === "saved"){
+      roomSay("pRoomState", "This call was saved to your records.");
+    } else if(m.k === "left"){
+      callState("call ended", ""); saveCall();
+    }
+  };
+  ws.onerror = () => showCallErr("Could not reach the clinic's server.");
+  ws.onclose = () => { if(roomWs === ws) roomWs = null; $("pRoom").disabled = false; };
+});
+
+/* Clinician: join by the patient's call code. */
+$("dRoomJoin").addEventListener("click", () => {
+  const code = $("dRoomIn").value.replace(/\D/g, "");
+  if(code.length !== 6){ showCallErr("The call code is six digits."); return; }
+  if(docWs) return;
+  $("docErr").hidden = true; $("dErr").hidden = true;
+  const ws = docWs = new WebSocket(wsUrl("role=doctor&room=" + code));
+  ws.onmessage = async ev => {
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if(m.k === "error"){ showCallErr(m.why); }
+    else if(m.k === "joined"){ roomSay("dRoomState", "Joined. Waiting for the patient's video…"); }
+    else if(m.k === "offer"){
+      try{
+        $("dOffer").value = m.code; $("dAccept").click();
+        ws.send(JSON.stringify({ k:"answer", code: await waitValue("dAnswer") }));
+      }catch(e){ showCallErr("Could not set up the call: " + e.message); }
+    }
+    else if(m.k === "f"){ onPatientFrame(m); }
+    else if(m.k === "left"){ callState("call ended", ""); roomSay("dRoomState", "The patient ended the call."); }
+  };
+  ws.onerror = () => showCallErr("Could not reach the clinic's server.");
+  ws.onclose = () => { if(docWs === ws) docWs = null; };
+});
+
+/* ---------- clinician: a patient's records ---------- */
+let recRows = [], recCodeNow = "", replayRaf = 0;
+$("roleR").addEventListener("click", () => {
+  $("rolePick").hidden = true; $("sideRec").hidden = false; $("callPill").hidden = true;
+  barRole = "Clinician — records";
+  $("pageTitle").textContent = barRole;
+});
+$("recLoad").addEventListener("click", async () => {
+  const code = $("recCode").value.trim().toUpperCase();
+  $("recErr").hidden = true;
+  if(!/^[A-Z0-9]{6}$/.test(code)){ $("recErr").hidden = false; $("recErr").textContent = "A patient code is six letters and numbers."; return; }
+  try{
+    const r = await fetch(apiUrl("api/patients/" + code + "/records"), { cache:"no-store" });
+    if(!r.ok) throw new Error("the server said " + r.status);
+    recRows = await r.json(); recCodeNow = code;
+  }catch(e){ $("recErr").hidden = false; $("recErr").textContent = "Could not load records: " + e.message; return; }
+  stopReplay(); $("recView").hidden = true;
+  $("recListBox").hidden = false;
+  $("recListTitle").textContent = recRows.length ? `${recRows.length} records for ${code}` : `No records yet for ${code}`;
+  $("recList").innerHTML = recRows.slice().reverse().map(h => {
+    const val = h.ok ? `${Math.round(h.arc)}&deg;` : "no<br>angle";
+    const meta = h.ok ? `${Math.round(h.p5)}&deg; to ${Math.round(h.p95)}&deg;.` : esc(h.fail || "Not measurable.");
+    return `<li class="pick${h.ok ? "" : " bad"}" data-id="${h.id}"><span class="when">${esc(fmtWhen(h.at))}</span>` +
+      `<span class="val">${val}</span><span class="meta">${meta}` +
+      `${h.warnSec ? ` Framing warnings for <b>${h.warnSec}s</b>.` : ""}<br>${srcLabel(h)}</span></li>`;
+  }).join("");
+});
+$("recList").addEventListener("click", async ev => {
+  const li = ev.target.closest("li[data-id]"); if(!li) return;
+  try{
+    const r = await fetch(apiUrl(`api/records/${li.dataset.id}?patient=${recCodeNow}`), { cache:"no-store" });
+    if(!r.ok) throw new Error("the server said " + r.status);
+    const rec = await r.json();
+    $("recView").hidden = false;
+    $("recTitle").textContent = (rec.src === "call" ? "Call" : "Take") + ", " + fmtWhen(rec.at);
+    $("recRom").innerHTML = rec.ok ? Math.round(rec.arc) + "<small>&deg;</small>" : "no angle";
+    replay(rec.frames || []);
+    $("recView").scrollIntoView({ block:"nearest" });
+  }catch(e){ $("recErr").hidden = false; $("recErr").textContent = "Could not open that record: " + e.message; }
+});
+$("recPlay").addEventListener("click", () => { if(replayFrames.length) replay(replayFrames); });
+
+/* The leg's movement, redrawn from the stored joint positions alone. */
+let replayFrames = [];
+function stopReplay(){ if(replayRaf) cancelAnimationFrame(replayRaf); replayRaf = 0; }
+function replay(fr){
+  stopReplay(); replayFrames = fr;
+  const cv = $("recCanvas"), c = cv.getContext("2d");
+  const first = fr.find(f => f && f.w && f.h);
+  if(!first){ c.clearRect(0,0,cv.width,cv.height); $("recFlex").innerHTML = "&mdash;"; return; }
+  const dpr = window.devicePixelRatio || 1;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for(const f of fr) if(f && f.lm) for(const s of ["L","R"]) for(const [x,y] of (f.lm[s] || [])){
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+  }
+  const pad = 0.15 * Math.max(x1 - x0, y1 - y0, 1);
+  x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+  const W = x1 - x0, H = y1 - y0;
+  const cssW = cv.parentElement.clientWidth, cssH = Math.min(Math.max(cssW * H / W, 240), 420);
+  cv.style.height = cssH + "px"; cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+  const sc = Math.min(cv.width / W, cv.height / H);
+  const ox = (cv.width - W*sc)/2 - x0*sc, oy = (cv.height - H*sc)/2 - y0*sc;
+  const css = getComputedStyle(document.documentElement);
+  const col = { fg: css.getPropertyValue("--fg"), mute: css.getPropertyValue("--line"),
+                ok: css.getPropertyValue("--ok"), warn: css.getPropertyValue("--warn"), bad: css.getPropertyValue("--bad") };
+  const t0 = fr[0].t || 0, start = performance.now();
+  function draw(f){
+    c.clearRect(0, 0, cv.width, cv.height);
+    if(!f.lm) return;
+    for(const s of ["L","R"]){
+      const pts = f.lm[s]; if(!pts) continue;
+      const on = f.side ? f.side === s : s === "L";
+      c.strokeStyle = on ? (f.st === "stop" ? col.bad : f.st === "fix" ? col.warn : on ? col.fg : col.mute) : col.mute;
+      c.lineWidth = (on ? 5 : 3) * dpr; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); pts.forEach(([x,y], i) => i ? c.lineTo(ox + x*sc, oy + y*sc) : c.moveTo(ox + x*sc, oy + y*sc)); c.stroke();
+      c.fillStyle = c.strokeStyle;
+      for(const [x,y] of pts){ c.beginPath(); c.arc(ox + x*sc, oy + y*sc, (on ? 6 : 4) * dpr, 0, 7); c.fill(); }
+    }
+    $("recFlex").innerHTML = f.fx === null || f.fx === undefined ? "&mdash;" : Math.round(f.fx) + "<small>&deg;</small>";
+    $("recFlexBox").className = "vital" + (f.st === "ok" ? " good" : f.st === "fix" || f.st === "stop" ? " bad" : "");
+  }
+  let i = 0;
+  (function step(){
+    const el = (performance.now() - start) / 1000;
+    while(i < fr.length - 1 && (fr[i+1].t - t0) <= el) i++;
+    draw(fr[i]);
+    if(i < fr.length - 1) replayRaf = requestAnimationFrame(step); else replayRaf = 0;
+  })();
+}
+
 $("docHang").addEventListener("click", () => { hangUp(); location.reload(); });
 $("dHang").addEventListener("click", () => { hangUp(); location.reload(); });
 
@@ -2367,6 +2824,8 @@ if("serviceWorker" in navigator && window.isSecureContext){
   if(go === "call") showScreen("doctor");
   else if(go === "history"){ renderHistory(); showScreen("history"); }
   else if(go === "film") $("goFilm").click();
+  else renderHome();
+  checkServer();
 }
 
 /* A call needs a secure context for the camera, exactly as filming does. Said on

@@ -12,16 +12,18 @@ Nothing leaves the device. The pose model runs in the browser.
 
 ## The screens
 
-Four tabs, and no home screen behind them. There was one for a day: two cards, *On your own* and
-*With your clinician*, which went to the same two places as the first two tabs -- the same job
-offered twice, with the bottom half of the screen empty to prove it. The tab bar won that
-argument, because it is always on screen and costs no taps.
+It opens on **Home** (2026-12-05), built on the app's structure: two ways to be measured, and
+one history they both feed. Both run on the same engine (MediaPipe, then F1, then F2), which the
+Guide explains; Home does not draw it. Three tabs -- Home, Guide,
+History. *Measure* and *Call* used to be tabs; they are now the two cards on Home, so the first
+screen says what the app is for instead of opening on a sub-step.
 
-| tab | what it is |
+| screen | what it is |
 |---|---|
-| **Measure** | the claim, the privacy line, and the one question left: camera, a file you filmed, or the example clip |
-| **Call** | the clinician call, patient side or clinician side |
-| **History** | every take kept on this device, and whether the change between two of them clears their own spread -- **F3** |
+| **Home** | the two ways in, *Measure my knee* (on your own) and *Clinician call* (F3), and a *History* card (F4) with the latest entry. No feature numbers on screen; they are the deck's labels |
+| **Self-measure** | the one question left: camera, a file you filmed, or the example clip |
+| **Clinician call (F3)** | patient side or clinician side. When the patient ends the call, the call's range is saved to History on the patient's phone |
+| **History (F4)** | every take and every call kept on this device, each marked *On your own* or *With clinician*, and whether the change between two of them clears their own spread |
 | **Guide** | the warnings, what this is and is not, how to film it |
 
 **History is the one that was missing.** The result screen ends by telling you to treat the angle
@@ -46,10 +48,13 @@ Needs a web server, because the camera only works in a secure context and ES mod
 do not load from `file://`. `localhost` counts as secure, so this is enough on a laptop:
 
 ```bash
-cd app && python3 -m http.server 8000
+rom/bin/python server/server.py
 ```
 
-Then open `http://localhost:8000`.
+That is the middle server (`server/server.py`, port 8000): it serves this page, keeps the
+records, and connects calls. Then open `http://localhost:8000`. Served by a plain file server
+instead (`cd app && python3 -m http.server 8000`, or GitHub Pages), the app runs without it:
+History stays on the device and a call is connected by pasting codes.
 
 On a phone it needs real https. GitHub Pages serves this folder as-is with no build step.
 Without https the camera fails and the app says so; **Use a video I filmed** still works
@@ -60,7 +65,7 @@ everywhere, including from `localhost`.
 `manifest.webmanifest` and `sw.js` make it a PWA. Chrome and Edge offer **Install** in the
 address bar; Safari offers **Add to Home Screen**. Installed, it opens in its own window with
 no address bar, and the worker keeps the shell and the 9 MB model, so it opens again with the
-network off. The layout is an app shell -- a bar, one scrolling region, three tabs -- and it
+network off. The layout is an app shell -- a bar, one scrolling region, three tabs (Home, Guide, History) -- and it
 holds itself to phone width on a wide screen, so a screenshot taken on a laptop is a
 screenshot of the same app. `SCREENSHOTS.md` is the runbook for capturing those for a deck.
 
