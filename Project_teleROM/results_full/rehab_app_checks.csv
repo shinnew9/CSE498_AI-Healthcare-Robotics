@@ -1,0 +1,737 @@
+clip_id,exercise,person_id,orientation,target_leg,n_frames,arc_true,separation,legs_apart,in_shot,cropped,joint_out,hip_gap,side_on,tilt,torso_seen,cut_share,hip_guessed,ratio,plausible,arc_app,moved,abs_err,decision,refused_by
+PM_021-Camera17-rep1,leg lunge,2,front,L,55,83.08,1.23,True,1.0,False,False,0.61,False,6.2,True,0.15,False,1.29,True,85.83,True,2.75,refuse,facing
+PM_021-Camera18-rep1,leg lunge,2,side,L,56,83.08,1.69,True,1.0,False,False,0.08,True,11.1,True,0.0,False,1.03,True,81.76,True,1.32,measure,
+PM_021-Camera17-rep2,leg lunge,2,front,L,60,72.99,0.77,True,1.0,False,False,0.56,False,5.2,True,0.0,False,1.08,True,19.76,True,53.23,refuse,facing
+PM_021-Camera18-rep2,leg lunge,2,side,L,60,72.99,1.71,True,1.0,False,False,0.06,True,7.8,True,0.0,False,1.06,True,73.65,True,0.66,measure,
+PM_021-Camera17-rep3,leg lunge,2,front,L,60,80.45,0.88,True,1.0,False,False,0.57,False,5.2,True,0.0,False,1.14,True,12.65,False,67.8,refuse,facing|moved
+PM_021-Camera18-rep3,leg lunge,2,side,L,60,80.45,1.75,True,1.0,False,False,0.06,True,7.7,True,0.0,False,1.05,True,86.61,True,6.16,measure,
+PM_021-Camera17-rep4,leg lunge,2,front,L,65,87.69,0.83,True,1.0,False,False,0.55,False,4.3,True,0.0,False,1.16,True,31.8,True,55.89,refuse,facing
+PM_021-Camera18-rep4,leg lunge,2,side,L,65,87.69,1.75,True,1.0,False,False,0.08,True,11.2,True,0.0,False,1.01,True,96.39,True,8.7,measure,
+PM_021-Camera17-rep5,leg lunge,2,front,L,48,81.68,0.9,True,1.0,False,False,0.58,False,4.7,True,0.0,False,1.3,True,27.49,True,54.19,refuse,facing
+PM_021-Camera18-rep5,leg lunge,2,side,L,48,81.68,1.76,True,1.0,False,False,0.11,True,13.7,True,0.0,False,1.01,True,88.69,True,7.01,measure,
+PM_021-Camera17-rep6,leg lunge,2,front,L,56,88.93,0.68,True,1.0,False,False,0.5,False,4.9,True,0.0,False,1.0,True,15.15,True,73.78,refuse,facing
+PM_021-Camera18-rep6,leg lunge,2,side,L,56,88.93,1.41,True,1.0,False,False,0.1,True,6.3,True,0.0,False,1.04,True,87.14,True,1.79,measure,
+PM_021-Camera17-rep7,leg lunge,2,front,L,40,100.6,0.65,True,1.0,False,False,0.52,False,5.7,True,0.0,False,1.01,True,12.34,False,88.26,refuse,facing|moved
+PM_021-Camera18-rep7,leg lunge,2,side,L,40,100.6,1.42,True,1.0,False,False,0.06,True,9.8,True,0.0,False,1.05,True,100.2,True,0.4,measure,
+PM_021-Camera17-rep8,leg lunge,2,front,L,40,107.35,0.59,True,1.0,False,False,0.51,False,4.8,True,0.0,False,0.99,True,13.94,False,93.41,refuse,facing|moved
+PM_021-Camera18-rep8,leg lunge,2,side,L,40,107.35,1.38,True,1.0,False,False,0.06,True,10.0,True,0.0,False,1.02,True,107.97,True,0.62,measure,
+PM_021-Camera17-rep9,leg lunge,2,front,L,40,107.67,0.61,True,1.0,False,False,0.52,False,5.1,True,0.0,False,1.0,True,14.26,False,93.41,refuse,facing|moved
+PM_021-Camera18-rep9,leg lunge,2,side,L,40,107.67,1.39,True,1.0,False,False,0.04,True,10.3,True,0.0,False,1.03,True,107.11,True,0.56,measure,
+PM_021-Camera17-rep10,leg lunge,2,front,L,30,108.06,0.65,True,1.0,False,False,0.52,False,4.3,True,0.0,False,0.99,True,12.84,False,95.22,refuse,facing|moved
+PM_021-Camera18-rep10,leg lunge,2,side,L,30,108.06,1.41,True,1.0,False,False,0.05,True,11.3,True,0.0,False,1.04,True,106.15,True,1.91,measure,
+PM_021-Camera17-rep11,leg lunge,2,half-profile,L,48,84.77,1.48,True,1.0,False,False,0.34,False,5.8,True,0.0,False,1.12,True,101.55,True,16.78,refuse,facing
+PM_021-Camera18-rep11,leg lunge,2,half-profile,L,48,84.77,0.71,True,1.0,False,False,0.34,False,2.0,True,0.0,False,1.08,True,39.42,True,45.35,refuse,facing
+PM_021-Camera17-rep12,leg lunge,2,half-profile,L,50,91.96,1.46,True,1.0,False,False,0.36,False,5.5,True,0.0,False,1.03,True,95.7,True,3.74,refuse,facing
+PM_021-Camera18-rep12,leg lunge,2,half-profile,L,50,91.96,0.76,True,1.0,False,False,0.35,False,2.6,True,0.0,False,1.04,True,37.98,True,53.98,refuse,facing
+PM_021-Camera17-rep13,leg lunge,2,half-profile,L,48,95.2,1.47,True,1.0,False,False,0.33,False,5.7,True,0.0,False,1.09,True,86.16,True,9.04,refuse,facing
+PM_021-Camera18-rep13,leg lunge,2,half-profile,L,48,95.2,0.75,True,1.0,False,False,0.36,False,3.1,True,0.0,False,1.13,True,44.17,True,51.03,refuse,facing
+PM_021-Camera17-rep14,leg lunge,2,half-profile,L,55,102.58,1.41,True,1.0,False,False,0.34,False,4.5,True,0.0,False,1.09,True,95.91,True,6.67,refuse,facing
+PM_021-Camera18-rep14,leg lunge,2,half-profile,L,55,102.58,0.74,True,1.0,False,False,0.36,False,1.5,True,0.0,False,1.15,True,40.1,True,62.48,refuse,facing
+PM_021-Camera17-rep15,leg lunge,2,half-profile,L,50,95.32,1.46,True,1.0,False,False,0.33,False,6.5,True,0.0,False,1.08,True,108.22,True,12.9,refuse,facing
+PM_021-Camera18-rep15,leg lunge,2,half-profile,L,50,95.32,0.76,True,1.0,False,False,0.34,False,2.9,True,0.0,False,1.09,True,35.96,True,59.36,refuse,facing
+PM_021-Camera17-rep16,leg lunge,2,half-profile,L,46,101.19,1.5,True,1.0,False,False,0.36,False,2.1,True,0.0,False,1.03,True,96.3,True,4.89,refuse,facing
+PM_021-Camera18-rep16,leg lunge,2,half-profile,L,46,101.19,0.73,True,1.0,False,False,0.33,False,2.3,True,0.0,False,1.06,True,51.83,True,49.36,refuse,facing
+PM_021-Camera17-rep17,leg lunge,2,half-profile,L,45,109.03,1.56,True,1.0,False,False,0.34,False,2.9,True,0.0,False,1.07,True,101.67,True,7.36,refuse,facing
+PM_021-Camera18-rep17,leg lunge,2,half-profile,L,45,109.03,0.75,True,1.0,False,False,0.35,False,1.5,True,0.0,False,1.08,True,59.62,True,49.41,refuse,facing
+PM_021-Camera17-rep18,leg lunge,2,half-profile,L,40,93.95,1.59,True,1.0,False,False,0.34,False,1.2,True,0.0,False,1.06,True,86.81,True,7.14,refuse,facing
+PM_021-Camera18-rep18,leg lunge,2,half-profile,L,40,93.95,0.74,True,1.0,False,False,0.34,False,2.0,True,0.0,False,1.04,True,44.57,True,49.38,refuse,facing
+PM_021-Camera17-rep19,leg lunge,2,half-profile,L,48,105.59,1.59,True,1.0,False,False,0.36,False,2.0,True,0.0,False,1.05,True,102.04,True,3.55,refuse,facing
+PM_021-Camera18-rep19,leg lunge,2,half-profile,L,48,105.59,0.75,True,1.0,False,False,0.34,False,2.4,True,0.0,False,1.07,True,57.71,True,47.88,refuse,facing
+PM_021-Camera17-rep20,leg lunge,2,half-profile,L,38,107.83,1.54,True,1.0,False,False,0.36,False,5.0,True,0.0,False,1.0,True,95.08,True,12.75,refuse,facing
+PM_021-Camera18-rep20,leg lunge,2,half-profile,L,38,107.83,0.74,True,1.0,False,False,0.33,False,2.4,True,0.0,False,1.04,True,62.09,True,45.74,refuse,facing
+PM_028-Camera17-rep1,leg lunge,3,front,R,63,41.98,0.53,True,1.0,False,False,0.52,False,9.5,True,0.0,False,1.06,True,3.52,False,38.46,refuse,facing|moved
+PM_028-Camera18-rep1,leg lunge,3,side,R,63,41.98,1.98,True,1.0,False,False,0.12,True,6.3,True,0.0,False,1.06,True,50.72,True,8.74,measure,
+PM_028-Camera17-rep2,leg lunge,3,front,R,76,47.9,0.5,True,1.0,False,False,0.52,False,6.1,True,0.0,False,1.0,True,3.47,False,44.43,refuse,facing|moved
+PM_028-Camera18-rep2,leg lunge,3,side,R,76,47.9,2.05,True,1.0,False,False,0.16,True,3.1,True,0.0,False,1.09,True,48.62,True,0.72,measure,
+PM_028-Camera17-rep3,leg lunge,3,front,R,73,39.69,0.63,True,1.0,False,False,0.53,False,8.4,True,0.0,False,1.05,True,9.06,False,30.63,refuse,facing|moved
+PM_028-Camera18-rep3,leg lunge,3,side,R,73,39.69,1.96,True,1.0,False,False,0.09,True,0.9,True,0.0,False,1.09,True,65.5,True,25.81,measure,
+PM_028-Camera17-rep4,leg lunge,3,front,R,65,45.56,0.71,True,1.0,False,False,0.54,False,9.0,True,0.0,False,1.05,True,16.17,True,29.39,refuse,facing
+PM_028-Camera18-rep4,leg lunge,3,side,R,65,45.56,1.98,True,1.0,False,False,0.12,True,5.2,True,0.0,False,1.08,True,63.41,True,17.85,measure,
+PM_028-Camera17-rep5,leg lunge,3,front,R,70,45.59,0.69,True,1.0,False,False,0.53,False,9.9,True,0.0,False,1.04,True,21.24,True,24.35,refuse,facing
+PM_028-Camera18-rep5,leg lunge,3,side,R,70,45.59,1.97,True,1.0,False,False,0.07,True,4.9,True,0.0,False,1.1,True,64.94,True,19.35,measure,
+PM_028-Camera17-rep6,leg lunge,3,front,R,70,47.54,0.73,True,1.0,False,False,0.53,False,8.1,True,0.0,False,1.05,True,27.78,True,19.76,refuse,facing
+PM_028-Camera18-rep6,leg lunge,3,side,R,70,47.54,1.96,True,1.0,False,False,0.1,True,5.8,True,0.0,False,1.1,True,67.62,True,20.08,measure,
+PM_028-Camera17-rep7,leg lunge,3,front,R,51,51.34,0.66,True,1.0,False,False,0.54,False,8.6,True,0.0,False,1.04,True,36.72,True,14.62,refuse,facing
+PM_028-Camera18-rep7,leg lunge,3,side,R,51,51.34,2.14,True,1.0,False,False,0.16,True,1.3,True,0.0,False,1.13,True,65.98,True,14.64,measure,
+PM_028-Camera17-rep8,leg lunge,3,front,R,53,62.33,0.65,True,1.0,False,False,0.54,False,8.6,True,0.0,False,1.07,True,43.71,True,18.62,refuse,facing
+PM_028-Camera18-rep8,leg lunge,3,side,R,53,62.33,2.03,True,1.0,False,False,0.08,True,1.5,True,0.0,False,1.08,True,80.44,True,18.11,measure,
+PM_028-Camera17-rep9,leg lunge,3,front,R,48,64.58,0.7,True,1.0,False,False,0.53,False,8.5,True,0.0,False,1.04,True,29.26,True,35.32,refuse,facing
+PM_028-Camera18-rep9,leg lunge,3,side,R,48,64.58,2.04,True,1.0,False,False,0.09,True,2.1,True,0.0,False,1.1,True,71.25,True,6.67,measure,
+PM_028-Camera17-rep10,leg lunge,3,front,R,53,75.31,0.74,True,1.0,False,False,0.52,False,7.9,True,0.0,False,1.07,True,33.43,True,41.88,refuse,facing
+PM_028-Camera18-rep10,leg lunge,3,side,R,53,75.31,2.01,True,1.0,False,False,0.06,True,1.4,True,0.0,False,1.07,True,74.43,True,0.88,measure,
+PM_028-Camera17-rep11,leg lunge,3,front,R,44,75.78,0.72,True,1.0,False,False,0.53,False,6.9,True,0.0,False,1.06,True,20.18,True,55.6,refuse,facing
+PM_028-Camera18-rep11,leg lunge,3,side,R,44,75.78,2.03,True,1.0,False,False,0.08,True,2.8,True,0.0,False,1.07,True,73.86,True,1.92,measure,
+PM_028-Camera17-rep12,leg lunge,3,half-profile,R,61,34.8,1.33,True,1.0,False,False,0.36,False,7.9,True,0.0,False,1.29,True,43.19,True,8.39,refuse,facing
+PM_028-Camera18-rep12,leg lunge,3,half-profile,R,61,34.8,1.8,True,1.0,False,False,0.51,False,3.9,True,0.0,False,1.21,True,31.98,True,2.82,refuse,facing
+PM_028-Camera17-rep13,leg lunge,3,half-profile,R,60,36.68,1.33,True,1.0,False,False,0.34,False,8.9,True,0.0,False,1.26,True,40.91,True,4.23,refuse,facing
+PM_028-Camera18-rep13,leg lunge,3,half-profile,R,60,36.68,1.77,True,1.0,False,False,0.47,False,4.6,True,0.0,False,1.23,True,29.71,True,6.97,refuse,facing
+PM_028-Camera17-rep14,leg lunge,3,half-profile,R,65,39.28,1.34,True,1.0,False,False,0.32,False,8.3,True,0.0,False,1.23,True,41.35,True,2.07,refuse,facing
+PM_028-Camera18-rep14,leg lunge,3,half-profile,R,65,39.28,1.77,True,1.0,False,False,0.48,False,4.3,True,0.0,False,1.26,True,28.15,True,11.13,refuse,facing
+PM_028-Camera17-rep15,leg lunge,3,half-profile,R,70,41.09,1.35,True,1.0,False,False,0.35,False,7.7,True,0.0,False,1.25,True,45.6,True,4.51,refuse,facing
+PM_028-Camera18-rep15,leg lunge,3,half-profile,R,70,41.09,1.78,True,1.0,False,False,0.46,False,3.5,True,0.0,False,1.19,True,38.13,True,2.96,refuse,facing
+PM_028-Camera17-rep16,leg lunge,3,half-profile,R,50,40.64,1.37,True,1.0,False,False,0.35,False,7.0,True,0.0,False,1.28,True,41.81,True,1.17,refuse,facing
+PM_028-Camera18-rep16,leg lunge,3,half-profile,R,50,40.64,1.81,True,1.0,False,False,0.48,False,3.9,True,0.0,False,1.23,True,32.69,True,7.95,refuse,facing
+PM_028-Camera17-rep17,leg lunge,3,half-profile,R,71,88.21,1.23,True,1.0,False,False,0.31,False,7.5,True,0.0,False,1.15,True,84.96,True,3.25,refuse,facing
+PM_028-Camera18-rep17,leg lunge,3,half-profile,R,71,88.21,1.71,True,1.0,False,False,0.51,False,3.7,True,0.0,False,1.14,True,56.03,True,32.18,refuse,facing
+PM_028-Camera17-rep18,leg lunge,3,half-profile,R,58,88.35,1.21,True,1.0,False,False,0.3,False,7.7,True,0.0,False,1.1,True,90.88,True,2.53,refuse,facing
+PM_028-Camera18-rep18,leg lunge,3,half-profile,R,58,88.35,1.71,True,1.0,False,False,0.48,False,3.4,True,0.0,False,1.18,True,58.05,True,30.3,refuse,facing
+PM_028-Camera17-rep19,leg lunge,3,half-profile,R,53,80.42,1.21,True,1.0,False,False,0.29,True,5.3,True,0.0,False,1.14,True,79.8,True,0.62,measure,
+PM_028-Camera18-rep19,leg lunge,3,half-profile,R,53,80.42,1.71,True,1.0,False,False,0.5,False,3.5,True,0.0,False,1.21,True,56.8,True,23.62,refuse,facing
+PM_028-Camera17-rep20,leg lunge,3,half-profile,R,58,87.74,1.2,True,1.0,False,False,0.27,True,7.0,True,0.0,False,1.13,True,89.18,True,1.44,measure,
+PM_028-Camera18-rep20,leg lunge,3,half-profile,R,58,87.74,1.72,True,1.0,False,False,0.5,False,3.5,True,0.0,False,1.18,True,60.74,True,27.0,refuse,facing
+PM_028-Camera17-rep21,leg lunge,3,half-profile,R,48,89.86,1.22,True,1.0,False,False,0.3,False,8.6,True,0.0,False,1.09,True,87.93,True,1.93,refuse,facing
+PM_028-Camera18-rep21,leg lunge,3,half-profile,R,48,89.86,1.73,True,1.0,False,False,0.48,False,2.2,True,0.0,False,1.19,True,61.02,True,28.84,refuse,facing
+PM_037-Camera17-rep1,leg lunge,4,front,R,36,36.79,0.68,True,1.0,False,False,0.54,False,4.6,True,0.0,False,1.1,True,13.62,False,23.17,refuse,facing|moved
+PM_037-Camera18-rep1,leg lunge,4,side,R,36,36.79,2.03,True,1.0,False,False,0.13,True,2.1,True,0.0,False,1.02,True,35.1,True,1.69,measure,
+PM_037-Camera17-rep2,leg lunge,4,front,R,27,32.86,0.69,True,1.0,False,False,0.55,False,2.8,True,0.0,False,1.12,True,9.77,False,23.09,refuse,facing|moved
+PM_037-Camera18-rep2,leg lunge,4,side,R,27,32.86,2.05,True,1.0,False,False,0.09,True,2.8,True,0.0,False,1.04,True,31.7,True,1.16,measure,
+PM_037-Camera17-rep3,leg lunge,4,front,R,30,37.21,0.68,True,1.0,False,False,0.57,False,3.9,True,0.0,False,1.07,True,14.63,False,22.58,refuse,facing|moved
+PM_037-Camera18-rep3,leg lunge,4,side,R,30,37.21,2.06,True,1.0,False,False,0.16,True,4.4,True,0.0,False,1.04,True,33.21,True,4.0,measure,
+PM_037-Camera17-rep4,leg lunge,4,front,R,30,34.26,0.68,True,1.0,False,False,0.56,False,4.4,True,0.0,False,1.05,True,8.1,False,26.16,refuse,facing|moved
+PM_037-Camera18-rep4,leg lunge,4,side,R,30,34.26,2.11,True,1.0,False,False,0.16,True,3.6,True,0.0,False,1.03,True,32.21,True,2.05,measure,
+PM_037-Camera17-rep5,leg lunge,4,front,R,27,33.91,0.66,True,1.0,False,False,0.55,False,4.8,True,0.0,False,1.07,True,8.79,False,25.12,refuse,facing|moved
+PM_037-Camera18-rep5,leg lunge,4,side,R,27,33.91,2.08,True,1.0,False,False,0.15,True,2.9,True,0.0,False,1.05,True,32.26,True,1.65,measure,
+PM_037-Camera17-rep6,leg lunge,4,front,R,25,46.45,0.84,True,1.0,False,False,0.56,False,7.9,True,0.0,False,1.18,True,23.67,True,22.78,refuse,facing
+PM_037-Camera18-rep6,leg lunge,4,side,R,25,46.45,2.07,True,1.0,False,False,0.1,True,2.9,True,0.0,False,1.03,True,42.13,True,4.32,measure,
+PM_037-Camera17-rep7,leg lunge,4,front,R,31,47.17,0.71,True,1.0,False,False,0.56,False,4.3,True,0.0,False,1.12,True,30.83,True,16.34,refuse,facing
+PM_037-Camera18-rep7,leg lunge,4,side,R,31,47.17,2.07,True,1.0,False,False,0.16,True,4.7,True,0.0,False,1.05,True,45.75,True,1.42,measure,
+PM_037-Camera17-rep8,leg lunge,4,front,R,31,64.88,0.68,True,1.0,False,False,0.57,False,4.5,True,0.0,False,1.15,True,49.62,True,15.26,refuse,facing
+PM_037-Camera18-rep8,leg lunge,4,side,R,31,64.88,2.1,True,1.0,False,False,0.14,True,9.5,True,0.0,False,1.02,True,58.25,True,6.63,measure,
+PM_037-Camera17-rep9,leg lunge,4,front,R,34,65.11,0.68,True,1.0,False,False,0.56,False,4.9,True,0.0,False,1.15,True,54.29,True,10.82,refuse,facing
+PM_037-Camera18-rep9,leg lunge,4,side,R,34,65.11,2.15,True,1.0,False,False,0.12,True,10.9,True,0.0,False,1.02,True,59.14,True,5.97,measure,
+PM_037-Camera17-rep10,leg lunge,4,front,R,31,70.79,0.71,True,1.0,False,False,0.59,False,4.6,True,0.0,False,1.19,True,58.14,True,12.65,refuse,facing
+PM_037-Camera18-rep10,leg lunge,4,side,R,31,70.79,2.04,True,1.0,False,False,0.12,True,16.3,True,0.0,False,0.99,True,62.2,True,8.59,measure,
+PM_037-Camera17-rep11,leg lunge,4,half-profile,R,23,36.75,1.64,True,1.0,False,False,0.3,True,4.3,True,0.0,False,1.06,True,27.83,True,8.92,measure,
+PM_037-Camera18-rep11,leg lunge,4,half-profile,R,23,36.75,1.66,True,1.0,False,False,0.49,False,2.3,True,0.0,False,1.41,True,34.45,True,2.3,refuse,facing
+PM_037-Camera17-rep12,leg lunge,4,half-profile,R,26,35.97,1.65,True,1.0,False,False,0.31,False,5.4,True,0.0,False,1.05,True,30.67,True,5.3,refuse,facing
+PM_037-Camera18-rep12,leg lunge,4,half-profile,R,26,35.97,1.66,True,1.0,False,False,0.48,False,2.3,True,0.0,False,1.39,True,36.33,True,0.36,refuse,facing
+PM_037-Camera17-rep13,leg lunge,4,half-profile,R,29,35.26,1.66,True,1.0,False,False,0.29,True,3.6,True,0.0,False,1.05,True,27.18,True,8.08,measure,
+PM_037-Camera18-rep13,leg lunge,4,half-profile,R,29,35.26,1.63,True,1.0,False,False,0.5,False,3.8,True,0.0,False,1.43,True,42.3,True,7.04,refuse,facing
+PM_037-Camera17-rep14,leg lunge,4,half-profile,R,27,35.17,1.67,True,1.0,False,False,0.31,False,3.9,True,0.0,False,1.04,True,28.23,True,6.94,refuse,facing
+PM_037-Camera18-rep14,leg lunge,4,half-profile,R,27,35.17,1.67,True,1.0,False,False,0.49,False,2.6,True,0.0,False,1.37,True,39.27,True,4.1,refuse,facing
+PM_037-Camera17-rep15,leg lunge,4,half-profile,R,28,47.83,1.68,True,1.0,False,False,0.31,False,4.3,True,0.0,False,1.07,True,36.19,True,11.64,refuse,facing
+PM_037-Camera18-rep15,leg lunge,4,half-profile,R,28,47.83,1.65,True,1.0,False,False,0.47,False,2.4,True,0.0,False,1.36,True,43.33,True,4.5,refuse,facing
+PM_037-Camera17-rep16,leg lunge,4,half-profile,R,36,60.71,1.67,True,1.0,False,False,0.17,True,4.6,True,0.0,False,1.04,True,50.64,True,10.07,measure,
+PM_037-Camera18-rep16,leg lunge,4,half-profile,R,36,60.71,1.66,True,1.0,False,False,0.54,False,4.1,True,0.0,False,1.27,True,47.63,True,13.08,refuse,facing
+PM_037-Camera17-rep17,leg lunge,4,half-profile,R,30,45.68,1.64,True,1.0,False,False,0.27,True,2.9,True,0.0,False,1.05,True,40.86,True,4.82,measure,
+PM_037-Camera18-rep17,leg lunge,4,half-profile,R,30,45.68,1.68,True,1.0,False,False,0.49,False,3.9,True,0.0,False,1.38,True,50.99,True,5.31,refuse,facing
+PM_037-Camera17-rep18,leg lunge,4,half-profile,R,27,49.72,1.64,True,1.0,False,False,0.28,True,6.5,True,0.0,False,1.04,True,47.03,True,2.69,measure,
+PM_037-Camera18-rep18,leg lunge,4,half-profile,R,27,49.72,1.67,True,1.0,False,False,0.46,False,5.6,True,0.0,False,1.38,True,38.9,True,10.82,refuse,facing
+PM_037-Camera17-rep19,leg lunge,4,half-profile,R,31,50.66,1.66,True,1.0,False,False,0.26,True,12.5,True,0.0,False,1.05,True,44.97,True,5.69,measure,
+PM_037-Camera18-rep19,leg lunge,4,half-profile,R,31,50.66,1.68,True,1.0,False,False,0.51,False,3.5,True,0.0,False,1.48,True,61.91,True,11.25,refuse,facing
+PM_037-Camera17-rep20,leg lunge,4,half-profile,R,29,88.22,1.67,True,1.0,False,False,0.25,True,7.7,True,0.0,False,1.08,True,81.01,True,7.21,measure,
+PM_037-Camera18-rep20,leg lunge,4,half-profile,R,29,88.22,1.61,True,1.0,False,False,0.49,False,3.8,True,0.0,False,1.41,True,76.67,True,11.55,refuse,facing
+PM_042-Camera17-rep1,leg lunge,5,front,R,49,62.6,0.38,True,1.0,False,False,0.5,False,7.3,True,0.0,False,1.05,True,10.05,False,52.55,refuse,facing|moved
+PM_042-Camera18-rep1,leg lunge,5,side,R,49,62.6,1.57,True,1.0,False,False,0.09,True,1.9,True,0.0,False,1.04,True,67.3,True,4.7,measure,
+PM_042-Camera17-rep2,leg lunge,5,front,R,43,55.71,0.54,True,1.0,False,False,0.48,False,8.2,True,0.0,False,1.12,True,9.0,False,46.71,refuse,facing|moved
+PM_042-Camera18-rep2,leg lunge,5,side,R,43,55.71,1.7,True,1.0,False,False,0.21,True,2.3,True,0.0,False,1.17,True,61.05,True,5.34,measure,
+PM_042-Camera17-rep3,leg lunge,5,front,R,55,52.67,0.53,True,1.0,False,False,0.48,False,8.3,True,0.0,False,1.1,True,15.01,True,37.66,refuse,facing
+PM_042-Camera18-rep3,leg lunge,5,side,R,55,52.67,1.7,True,1.0,False,False,0.19,True,3.8,True,0.0,False,1.1,True,55.48,True,2.81,measure,
+PM_042-Camera17-rep4,leg lunge,5,front,R,46,54.4,0.54,True,1.0,False,False,0.5,False,8.2,True,0.0,False,1.13,True,21.33,True,33.07,refuse,facing
+PM_042-Camera18-rep4,leg lunge,5,side,R,46,54.4,1.72,True,1.0,False,False,0.2,True,2.8,True,0.0,False,1.15,True,75.05,True,20.65,measure,
+PM_042-Camera17-rep5,leg lunge,5,front,R,48,56.65,0.57,True,1.0,False,False,0.5,False,8.1,True,0.0,False,1.12,True,18.6,True,38.05,refuse,facing
+PM_042-Camera18-rep5,leg lunge,5,side,R,48,56.65,1.73,True,1.0,False,False,0.19,True,4.2,True,0.0,False,1.16,True,65.3,True,8.65,measure,
+PM_042-Camera17-rep6,leg lunge,5,front,R,50,63.15,0.6,True,1.0,False,False,0.5,False,8.2,True,0.0,False,1.13,True,32.52,True,30.63,refuse,facing
+PM_042-Camera18-rep6,leg lunge,5,side,R,50,63.15,1.78,True,1.0,False,False,0.25,True,5.8,True,0.0,False,1.18,True,66.41,True,3.26,measure,
+PM_042-Camera17-rep7,leg lunge,5,front,R,45,54.98,0.6,True,1.0,False,False,0.5,False,8.2,True,0.0,False,1.11,True,26.76,True,28.22,refuse,facing
+PM_042-Camera18-rep7,leg lunge,5,side,R,45,54.98,1.74,True,1.0,False,False,0.19,True,6.7,True,0.0,False,1.16,True,57.26,True,2.28,measure,
+PM_042-Camera17-rep8,leg lunge,5,front,R,46,54.36,0.56,True,1.0,False,False,0.5,False,7.5,True,0.0,False,1.12,True,29.7,True,24.66,refuse,facing
+PM_042-Camera18-rep8,leg lunge,5,side,R,46,54.36,1.78,True,1.0,False,False,0.17,True,5.9,True,0.0,False,1.14,True,70.06,True,15.7,measure,
+PM_042-Camera17-rep9,leg lunge,5,front,R,48,83.72,0.54,True,1.0,False,False,0.51,False,7.2,True,0.0,False,1.1,True,32.82,True,50.9,refuse,facing
+PM_042-Camera18-rep9,leg lunge,5,side,R,48,83.72,1.78,True,1.0,False,False,0.07,True,2.3,True,0.0,False,1.05,True,96.74,True,13.02,measure,
+PM_042-Camera17-rep10,leg lunge,5,front,R,43,85.9,0.51,True,1.0,False,False,0.5,False,9.4,True,0.0,False,1.07,True,42.78,True,43.12,refuse,facing
+PM_042-Camera18-rep10,leg lunge,5,side,R,43,85.9,1.71,True,1.0,False,False,0.09,True,1.8,True,0.0,False,1.05,True,101.55,True,15.65,measure,
+PM_042-Camera17-rep11,leg lunge,5,front,R,53,84.29,0.56,True,1.0,False,False,0.49,False,9.5,True,0.0,False,1.07,True,40.9,True,43.39,refuse,facing
+PM_042-Camera18-rep11,leg lunge,5,side,R,53,84.29,1.68,True,1.0,False,False,0.03,True,2.8,True,0.0,False,1.07,True,88.19,True,3.9,measure,
+PM_042-Camera17-rep12,leg lunge,5,front,R,50,82.73,0.54,True,1.0,False,False,0.5,False,8.3,True,0.0,False,1.04,True,33.82,True,48.91,refuse,facing
+PM_042-Camera18-rep12,leg lunge,5,side,R,50,82.73,1.65,True,1.0,False,False,0.05,True,2.2,True,0.0,False,1.08,True,80.42,True,2.31,measure,
+PM_042-Camera17-rep13,leg lunge,5,front,R,48,88.99,0.52,True,1.0,False,False,0.5,False,9.8,True,0.0,False,1.04,True,37.11,True,51.88,refuse,facing
+PM_042-Camera18-rep13,leg lunge,5,side,R,48,88.99,1.68,True,1.0,False,False,0.06,True,3.5,True,0.0,False,1.07,True,74.43,True,14.56,measure,
+PM_042-Camera17-rep14,leg lunge,5,half-profile,R,43,57.86,1.5,True,1.0,False,False,0.24,True,4.2,True,0.0,False,1.1,True,66.16,True,8.3,measure,
+PM_042-Camera18-rep14,leg lunge,5,half-profile,R,43,57.86,1.44,True,1.0,False,False,0.47,False,3.1,True,0.0,False,1.16,True,55.46,True,2.4,refuse,facing
+PM_042-Camera17-rep15,leg lunge,5,half-profile,R,50,55.49,1.52,True,1.0,False,False,0.21,True,3.0,True,0.0,False,1.05,True,62.1,True,6.61,measure,
+PM_042-Camera18-rep15,leg lunge,5,half-profile,R,50,55.49,1.43,True,1.0,False,False,0.5,False,2.7,True,0.0,False,1.1,True,49.95,True,5.54,refuse,facing
+PM_042-Camera17-rep16,leg lunge,5,half-profile,R,40,54.88,1.52,True,1.0,False,False,0.22,True,4.2,True,0.0,False,1.04,True,61.72,True,6.84,measure,
+PM_042-Camera18-rep16,leg lunge,5,half-profile,R,40,54.88,1.4,True,1.0,False,False,0.5,False,3.3,True,0.0,False,1.12,True,41.52,True,13.36,refuse,facing
+PM_042-Camera17-rep17,leg lunge,5,half-profile,R,55,59.57,1.47,True,1.0,False,False,0.23,True,3.8,True,0.0,False,1.01,True,63.9,True,4.33,measure,
+PM_042-Camera18-rep17,leg lunge,5,half-profile,R,55,59.57,1.39,True,1.0,False,False,0.51,False,3.9,True,0.0,False,1.12,True,52.05,True,7.52,refuse,facing
+PM_042-Camera17-rep18,leg lunge,5,half-profile,R,50,60.55,1.48,True,1.0,False,False,0.23,True,4.2,True,0.0,False,1.05,True,65.06,True,4.51,measure,
+PM_042-Camera18-rep18,leg lunge,5,half-profile,R,50,60.55,1.38,True,1.0,False,False,0.47,False,3.6,True,0.0,False,1.12,True,51.62,True,8.93,refuse,facing
+PM_042-Camera17-rep19,leg lunge,5,half-profile,R,50,62.46,1.42,True,1.0,False,False,0.22,True,4.1,True,0.0,False,1.03,True,65.74,True,3.28,measure,
+PM_042-Camera18-rep19,leg lunge,5,half-profile,R,50,62.46,1.34,True,1.0,False,False,0.46,False,3.8,True,0.0,False,1.13,True,52.02,True,10.44,refuse,facing
+PM_042-Camera17-rep20,leg lunge,5,half-profile,R,46,80.27,1.2,True,1.0,False,False,0.16,True,1.6,True,0.0,False,0.97,True,83.63,True,3.36,measure,
+PM_042-Camera18-rep20,leg lunge,5,half-profile,R,46,80.27,1.11,True,1.0,False,False,0.51,False,3.2,True,0.0,False,1.09,True,67.21,True,13.06,refuse,facing
+PM_042-Camera17-rep21,leg lunge,5,half-profile,R,8,9.22,1.17,True,1.0,False,True,,,,,,,,,,,,refuse,joint_out
+PM_042-Camera18-rep21,leg lunge,5,half-profile,R,8,9.22,1.05,True,1.0,False,True,,,,,,,,,,,,refuse,joint_out
+PM_042-Camera17-rep22,leg lunge,5,half-profile,R,40,82.22,1.2,True,1.0,False,False,0.17,True,4.0,True,0.0,False,0.97,True,80.83,True,1.39,measure,
+PM_042-Camera18-rep22,leg lunge,5,half-profile,R,40,82.22,1.1,True,1.0,False,False,0.52,False,4.1,True,0.0,False,1.17,True,68.64,True,13.58,refuse,facing
+PM_042-Camera17-rep23,leg lunge,5,half-profile,R,53,79.29,1.19,True,1.0,False,False,0.14,True,4.3,True,0.0,False,0.98,True,83.45,True,4.16,measure,
+PM_042-Camera18-rep23,leg lunge,5,half-profile,R,53,79.29,1.11,True,1.0,False,False,0.51,False,4.2,True,0.0,False,1.13,True,68.18,True,11.11,refuse,facing
+PM_042-Camera17-rep24,leg lunge,5,half-profile,R,43,81.54,1.2,True,1.0,False,False,0.15,True,3.7,True,0.0,False,0.99,True,73.13,True,8.41,measure,
+PM_042-Camera18-rep24,leg lunge,5,half-profile,R,43,81.54,1.12,True,1.0,False,False,0.52,False,4.9,True,0.0,False,1.14,True,60.56,True,20.98,refuse,facing
+PM_042-Camera17-rep25,leg lunge,5,half-profile,R,50,101.2,1.2,True,1.0,False,False,0.13,True,3.5,True,0.0,False,0.98,True,95.46,True,5.74,measure,
+PM_042-Camera18-rep25,leg lunge,5,half-profile,R,50,101.2,1.13,True,1.0,False,False,0.53,False,3.9,True,0.0,False,1.11,True,75.6,True,25.6,refuse,facing
+PM_104-Camera17-rep1,leg lunge,6,front,L,56,75.01,0.72,True,1.0,False,False,0.58,False,6.6,True,0.0,False,0.99,True,4.91,False,70.1,refuse,facing|moved
+PM_104-Camera18-rep1,leg lunge,6,side,L,56,75.01,1.69,True,1.0,False,False,0.15,True,1.2,True,0.0,False,1.05,True,63.43,True,11.58,measure,
+PM_104-Camera17-rep2,leg lunge,6,front,L,55,78.96,0.72,True,1.0,False,False,0.58,False,5.6,True,0.0,False,0.99,True,2.29,False,76.67,refuse,facing|moved
+PM_104-Camera18-rep2,leg lunge,6,side,L,55,78.96,1.68,True,1.0,False,False,0.15,True,1.8,True,0.0,False,1.07,True,71.8,True,7.16,measure,
+PM_104-Camera17-rep3,leg lunge,6,front,L,58,76.46,0.75,True,1.0,False,False,0.57,False,7.1,True,0.0,False,0.99,True,5.85,False,70.61,refuse,facing|moved
+PM_104-Camera18-rep3,leg lunge,6,side,L,58,76.46,1.68,True,1.0,False,False,0.16,True,1.3,True,0.0,False,1.07,True,62.53,True,13.93,measure,
+PM_104-Camera17-rep4,leg lunge,6,front,L,48,74.09,0.73,True,1.0,False,False,0.58,False,5.8,True,0.0,False,1.0,True,2.46,False,71.63,refuse,facing|moved
+PM_104-Camera18-rep4,leg lunge,6,side,L,48,74.09,1.7,True,1.0,False,False,0.16,True,1.7,True,0.0,False,1.07,True,65.83,True,8.26,measure,
+PM_104-Camera17-rep5,leg lunge,6,front,L,45,76.05,0.75,True,1.0,False,False,0.57,False,5.5,True,0.0,False,0.99,True,2.73,False,73.32,refuse,facing|moved
+PM_104-Camera18-rep5,leg lunge,6,side,L,45,76.05,1.71,True,1.0,False,False,0.16,True,3.3,True,0.0,False,1.04,True,72.3,True,3.75,measure,
+PM_104-Camera17-rep6,leg lunge,6,front,L,83,90.74,0.84,True,1.0,False,False,0.6,False,7.7,True,0.0,False,0.96,True,4.84,False,85.9,refuse,facing|moved
+PM_104-Camera18-rep6,leg lunge,6,side,L,83,90.74,1.72,True,1.0,False,False,0.12,True,1.2,True,0.0,False,1.06,True,91.13,True,0.39,measure,
+PM_104-Camera17-rep7,leg lunge,6,front,L,50,96.35,0.8,True,1.0,False,False,0.59,False,7.8,True,0.0,False,0.95,True,3.25,False,93.1,refuse,facing|moved
+PM_104-Camera18-rep7,leg lunge,6,side,L,50,96.35,1.7,True,1.0,False,False,0.12,True,3.3,True,0.0,False,1.02,True,89.96,True,6.39,measure,
+PM_104-Camera17-rep8,leg lunge,6,front,L,50,94.01,0.82,True,1.0,False,False,0.58,False,7.4,True,0.0,False,0.97,True,4.17,False,89.84,refuse,facing|moved
+PM_104-Camera18-rep8,leg lunge,6,side,L,50,94.01,1.7,True,1.0,False,False,0.07,True,3.5,True,0.0,False,1.03,True,85.35,True,8.66,measure,
+PM_104-Camera17-rep9,leg lunge,6,front,L,55,97.5,0.76,True,1.0,False,False,0.58,False,7.3,True,0.0,False,0.97,True,14.39,False,83.11,refuse,facing|moved
+PM_104-Camera18-rep9,leg lunge,6,side,L,55,97.5,1.71,True,1.0,False,False,0.11,True,4.0,True,0.0,False,1.05,True,86.83,True,10.67,measure,
+PM_104-Camera17-rep10,leg lunge,6,front,L,50,103.63,0.77,True,1.0,False,False,0.58,False,7.1,True,0.0,False,0.99,True,6.36,False,97.27,refuse,facing|moved
+PM_104-Camera18-rep10,leg lunge,6,side,L,50,103.63,1.67,True,1.0,False,False,0.09,True,5.6,True,0.0,False,1.03,True,99.05,True,4.58,measure,
+PM_104-Camera17-rep11,leg lunge,6,half-profile,L,56,78.67,1.71,True,1.0,False,False,0.42,False,4.6,True,0.0,False,1.08,True,65.87,True,12.8,refuse,facing
+PM_104-Camera18-rep11,leg lunge,6,half-profile,L,56,78.67,0.62,True,1.0,False,False,0.42,False,4.9,True,0.0,False,1.18,True,55.18,True,23.49,refuse,facing
+PM_104-Camera17-rep12,leg lunge,6,half-profile,L,70,78.42,1.75,True,1.0,False,False,0.4,False,5.1,True,0.0,False,1.1,True,61.18,True,17.24,refuse,facing
+PM_104-Camera18-rep12,leg lunge,6,half-profile,L,70,78.42,0.62,True,1.0,False,False,0.44,False,5.3,True,0.0,False,1.16,True,57.98,True,20.44,refuse,facing
+PM_104-Camera17-rep13,leg lunge,6,half-profile,L,60,84.37,1.77,True,1.0,False,False,0.43,False,4.7,True,0.0,False,1.08,True,67.39,True,16.98,refuse,facing
+PM_104-Camera18-rep13,leg lunge,6,half-profile,L,60,84.37,0.63,True,1.0,False,False,0.4,False,5.3,True,0.0,False,1.18,True,57.85,True,26.52,refuse,facing
+PM_104-Camera17-rep14,leg lunge,6,half-profile,L,48,75.08,1.76,True,1.0,False,False,0.42,False,4.9,True,0.0,False,1.08,True,52.91,True,22.17,refuse,facing
+PM_104-Camera18-rep14,leg lunge,6,half-profile,L,48,75.08,0.66,True,1.0,False,False,0.41,False,4.8,True,0.0,False,1.16,True,52.6,True,22.48,refuse,facing
+PM_104-Camera17-rep15,leg lunge,6,half-profile,L,48,84.84,1.76,True,1.0,False,False,0.42,False,5.3,True,0.0,False,1.12,True,66.95,True,17.89,refuse,facing
+PM_104-Camera18-rep15,leg lunge,6,half-profile,L,48,84.84,0.64,True,1.0,False,False,0.41,False,5.5,True,0.0,False,1.18,True,60.04,True,24.8,refuse,facing
+PM_104-Camera17-rep16,leg lunge,6,half-profile,L,48,93.7,1.58,True,1.0,False,False,0.42,False,7.5,True,0.0,False,1.05,True,68.81,True,24.89,refuse,facing
+PM_104-Camera18-rep16,leg lunge,6,half-profile,L,48,93.7,0.49,True,1.0,False,False,0.41,False,5.9,True,0.0,False,1.09,True,56.2,True,37.5,refuse,facing
+PM_104-Camera17-rep17,leg lunge,6,half-profile,L,55,92.37,1.58,True,1.0,False,False,0.41,False,9.9,True,0.0,False,1.06,True,76.15,True,16.22,refuse,facing
+PM_104-Camera18-rep17,leg lunge,6,half-profile,L,55,92.37,0.51,True,1.0,False,False,0.39,False,5.5,True,0.0,False,1.06,True,56.32,True,36.05,refuse,facing
+PM_104-Camera17-rep18,leg lunge,6,half-profile,L,60,88.85,1.62,True,1.0,False,False,0.41,False,6.6,True,0.0,False,1.08,True,69.58,True,19.27,refuse,facing
+PM_104-Camera18-rep18,leg lunge,6,half-profile,L,60,88.85,0.49,True,1.0,False,False,0.39,False,5.6,True,0.0,False,1.06,True,46.26,True,42.59,refuse,facing
+PM_104-Camera17-rep19,leg lunge,6,half-profile,L,50,101.48,1.62,True,1.0,False,False,0.4,False,6.7,True,0.0,False,1.08,True,78.88,True,22.6,refuse,facing
+PM_104-Camera18-rep19,leg lunge,6,half-profile,L,50,101.48,0.57,True,1.0,False,False,0.39,False,4.9,True,0.0,False,1.06,True,56.17,True,45.31,refuse,facing
+PM_104-Camera17-rep20,leg lunge,6,half-profile,L,38,95.31,1.64,True,1.0,False,False,0.41,False,10.2,True,0.0,False,1.1,True,74.95,True,20.36,refuse,facing
+PM_104-Camera18-rep20,leg lunge,6,half-profile,L,38,95.31,0.53,True,1.0,False,False,0.43,False,5.3,True,0.0,False,1.03,True,51.77,True,43.54,refuse,facing
+PM_112-Camera17-rep1,leg lunge,8,front,R,61,76.99,0.6,True,1.0,False,False,0.58,False,9.0,True,0.0,False,1.15,True,28.26,True,48.73,refuse,facing
+PM_112-Camera18-rep1,leg lunge,8,side,R,61,76.99,1.84,True,1.0,False,False,0.1,True,8.4,True,0.0,False,1.08,True,93.61,True,16.62,measure,
+PM_112-Camera17-rep2,leg lunge,8,front,R,80,75.63,0.54,True,1.0,False,False,0.55,False,9.4,True,0.0,False,1.12,True,23.99,True,51.64,refuse,facing
+PM_112-Camera18-rep2,leg lunge,8,side,R,80,75.63,1.94,True,1.0,False,False,0.14,True,4.6,True,0.0,False,1.09,True,90.94,True,15.31,measure,
+PM_112-Camera17-rep3,leg lunge,8,front,R,73,69.59,0.69,True,1.0,False,False,0.56,False,9.4,True,0.0,False,1.12,True,39.46,True,30.13,refuse,facing
+PM_112-Camera18-rep3,leg lunge,8,side,R,73,69.59,1.95,True,1.0,False,False,0.15,True,6.7,True,0.0,False,1.08,True,99.72,True,30.13,measure,
+PM_112-Camera17-rep4,leg lunge,8,front,R,80,73.8,0.86,True,1.0,False,False,0.57,False,10.0,True,0.0,False,1.13,True,64.47,True,9.33,refuse,facing
+PM_112-Camera18-rep4,leg lunge,8,side,R,80,73.8,1.94,True,1.0,False,False,0.17,True,11.3,True,0.0,False,1.03,True,100.05,True,26.25,measure,
+PM_112-Camera17-rep5,leg lunge,8,front,R,78,71.9,0.58,True,1.0,False,False,0.57,False,10.5,True,0.0,False,1.09,True,23.75,True,48.15,refuse,facing
+PM_112-Camera18-rep5,leg lunge,8,side,R,78,71.9,1.98,True,1.0,False,False,0.14,True,9.6,True,0.0,False,1.03,True,95.21,True,23.31,measure,
+PM_112-Camera17-rep6,leg lunge,8,front,R,80,72.68,0.74,True,1.0,False,False,0.57,False,9.6,True,0.0,False,1.12,True,31.76,True,40.92,refuse,facing
+PM_112-Camera18-rep6,leg lunge,8,side,R,80,72.68,2.05,True,1.0,False,False,0.19,True,10.0,True,0.0,False,1.08,True,98.01,True,25.33,measure,
+PM_112-Camera17-rep7,leg lunge,8,front,R,75,80.04,0.72,True,1.0,False,False,0.63,False,10.2,True,0.0,False,1.21,True,33.92,True,46.12,refuse,facing
+PM_112-Camera18-rep7,leg lunge,8,side,R,75,80.04,1.97,True,1.0,False,False,0.13,True,11.3,True,0.0,False,1.05,True,97.52,True,17.48,measure,
+PM_112-Camera17-rep8,leg lunge,8,front,R,56,86.93,0.65,True,1.0,False,False,0.55,False,10.7,True,0.0,False,1.35,True,63.5,True,23.43,refuse,facing
+PM_112-Camera18-rep8,leg lunge,8,side,R,56,86.93,1.97,True,1.0,False,False,0.13,True,7.4,True,0.0,False,1.07,True,94.28,True,7.35,measure,
+PM_112-Camera17-rep9,leg lunge,8,front,R,58,88.57,0.62,True,1.0,False,False,0.56,False,10.5,True,0.0,False,1.41,True,68.64,True,19.93,refuse,facing
+PM_112-Camera18-rep9,leg lunge,8,side,R,58,88.57,1.95,True,1.0,False,False,0.14,True,8.3,True,0.0,False,1.02,True,89.32,True,0.75,measure,
+PM_112-Camera17-rep10,leg lunge,8,front,R,63,90.53,0.58,True,1.0,False,False,0.56,False,10.7,True,0.0,False,1.3,True,70.27,True,20.26,refuse,facing
+PM_112-Camera18-rep10,leg lunge,8,side,R,63,90.53,1.98,True,1.0,False,False,0.22,True,7.4,True,0.0,False,1.04,True,89.73,True,0.8,measure,
+PM_112-Camera17-rep11,leg lunge,8,front,R,65,96.43,0.59,True,1.0,False,False,0.55,False,10.2,True,0.0,False,1.2,True,72.75,True,23.68,refuse,facing
+PM_112-Camera18-rep11,leg lunge,8,side,R,65,96.43,1.99,True,1.0,False,False,0.22,True,8.5,True,0.0,False,1.04,True,98.76,True,2.33,measure,
+PM_112-Camera17-rep12,leg lunge,8,front,R,55,96.84,0.66,True,1.0,False,False,0.6,False,10.4,True,0.0,False,1.47,True,66.26,True,30.58,refuse,facing
+PM_112-Camera18-rep12,leg lunge,8,side,R,55,96.84,1.99,True,1.0,False,False,0.19,True,8.3,True,0.0,False,1.05,True,97.47,True,0.63,measure,
+PM_112-Camera17-rep13,leg lunge,8,half-profile,R,56,70.06,1.43,True,1.0,False,False,0.36,False,5.6,True,0.0,False,1.09,True,63.75,True,6.31,refuse,facing
+PM_112-Camera18-rep13,leg lunge,8,half-profile,R,56,70.06,1.62,True,1.0,False,False,0.53,False,2.5,True,0.0,False,1.27,True,80.12,True,10.06,refuse,facing
+PM_112-Camera17-rep14,leg lunge,8,half-profile,R,56,67.74,1.51,True,1.0,False,False,0.37,False,5.6,True,0.0,False,1.11,True,64.99,True,2.75,refuse,facing
+PM_112-Camera18-rep14,leg lunge,8,half-profile,R,56,67.74,1.59,True,1.0,False,False,0.53,False,3.5,True,0.0,False,1.39,True,72.01,True,4.27,refuse,facing
+PM_112-Camera17-rep15,leg lunge,8,half-profile,R,80,75.17,1.51,True,1.0,False,False,0.35,False,7.2,True,0.0,False,1.06,True,66.89,True,8.28,refuse,facing
+PM_112-Camera18-rep15,leg lunge,8,half-profile,R,80,75.17,1.59,True,1.0,False,False,0.53,False,4.0,True,0.0,False,1.2,True,81.34,True,6.17,refuse,facing
+PM_112-Camera17-rep16,leg lunge,8,half-profile,R,75,75.15,1.48,True,1.0,False,False,0.37,False,7.9,True,0.0,False,1.08,True,76.21,True,1.06,refuse,facing
+PM_112-Camera18-rep16,leg lunge,8,half-profile,R,75,75.15,1.62,True,1.0,False,False,0.55,False,4.4,True,0.0,False,1.25,True,86.85,True,11.7,refuse,facing
+PM_112-Camera17-rep17,leg lunge,8,half-profile,R,75,77.01,1.48,True,1.0,False,False,0.38,False,7.7,True,0.0,False,1.07,True,72.1,True,4.91,refuse,facing
+PM_112-Camera18-rep17,leg lunge,8,half-profile,R,75,77.01,1.67,True,1.0,False,False,0.55,False,5.9,True,0.0,False,1.23,True,87.97,True,10.96,refuse,facing
+PM_112-Camera17-rep18,leg lunge,8,half-profile,R,85,72.97,1.48,True,1.0,False,False,0.37,False,6.8,True,0.0,False,1.1,True,71.6,True,1.37,refuse,facing
+PM_112-Camera18-rep18,leg lunge,8,half-profile,R,85,72.97,1.61,True,1.0,False,False,0.5,False,3.0,True,0.0,False,1.18,True,83.88,True,10.91,refuse,facing
+PM_112-Camera17-rep19,leg lunge,8,half-profile,R,83,71.64,1.48,True,1.0,False,False,0.38,False,7.8,True,0.0,False,1.16,True,70.84,True,0.8,refuse,facing
+PM_112-Camera18-rep19,leg lunge,8,half-profile,R,83,71.64,1.67,True,1.0,False,False,0.52,False,2.0,True,0.0,False,1.22,True,85.14,True,13.5,refuse,facing
+PM_112-Camera17-rep20,leg lunge,8,half-profile,R,56,85.5,1.48,True,1.0,False,False,0.33,False,6.2,True,0.0,False,1.02,True,85.15,True,0.35,refuse,facing
+PM_112-Camera18-rep20,leg lunge,8,half-profile,R,56,85.5,1.68,True,1.0,False,False,0.56,False,3.8,True,0.0,False,1.27,True,80.47,True,5.03,refuse,facing
+PM_112-Camera17-rep21,leg lunge,8,half-profile,R,63,92.48,1.49,True,1.0,False,False,0.34,False,3.4,True,0.0,False,0.97,True,83.3,True,9.18,refuse,facing
+PM_112-Camera18-rep21,leg lunge,8,half-profile,R,63,92.48,1.62,True,1.0,False,False,0.54,False,5.0,True,0.0,False,1.21,True,77.85,True,14.63,refuse,facing
+PM_112-Camera17-rep22,leg lunge,8,half-profile,R,58,88.36,1.48,True,1.0,False,False,0.35,False,3.1,True,0.0,False,1.03,True,78.08,True,10.28,refuse,facing
+PM_112-Camera18-rep22,leg lunge,8,half-profile,R,58,88.36,1.66,True,1.0,False,False,0.55,False,1.7,True,0.0,False,1.18,True,74.74,True,13.62,refuse,facing
+PM_112-Camera17-rep23,leg lunge,8,half-profile,R,60,91.15,1.46,True,1.0,False,False,0.35,False,5.0,True,0.0,False,1.06,True,86.31,True,4.84,refuse,facing
+PM_112-Camera18-rep23,leg lunge,8,half-profile,R,60,91.15,1.68,True,1.0,False,False,0.54,False,2.1,True,0.0,False,1.14,True,79.41,True,11.74,refuse,facing
+PM_112-Camera17-rep24,leg lunge,8,half-profile,R,73,100.48,1.46,True,1.0,False,False,0.35,False,5.4,True,0.0,False,0.99,True,85.42,True,15.06,refuse,facing
+PM_112-Camera18-rep24,leg lunge,8,half-profile,R,73,100.48,1.65,True,1.0,False,False,0.52,False,2.2,True,0.0,False,1.1,True,78.22,True,22.26,refuse,facing
+PM_112-Camera17-rep25,leg lunge,8,half-profile,R,55,103.32,1.45,True,1.0,False,False,0.33,False,3.8,True,0.0,False,1.0,True,98.9,True,4.42,refuse,facing
+PM_112-Camera18-rep25,leg lunge,8,half-profile,R,55,103.32,1.81,True,1.0,False,False,0.54,False,1.5,True,0.0,False,1.15,True,72.76,True,30.56,refuse,facing
+PM_117a-Camera17-rep1,leg lunge,9,front,L,43,16.96,0.44,True,1.0,False,False,0.53,False,8.0,True,0.0,False,0.92,True,2.42,False,14.54,refuse,facing|moved
+PM_117a-Camera18-rep1,leg lunge,9,side,L,43,16.96,1.65,True,1.0,False,False,0.12,True,1.4,True,0.0,False,1.09,True,20.14,True,3.18,measure,
+PM_117a-Camera17-rep2,leg lunge,9,front,L,55,26.97,0.5,True,1.0,False,False,0.54,False,8.0,True,0.0,False,0.93,True,3.75,False,23.22,refuse,facing|moved
+PM_117a-Camera18-rep2,leg lunge,9,side,L,55,26.97,1.68,True,1.0,False,False,0.09,True,2.1,True,0.0,False,1.11,True,31.09,True,4.12,measure,
+PM_117a-Camera17-rep3,leg lunge,9,front,L,55,33.75,0.51,True,1.0,False,False,0.56,False,8.8,True,0.0,False,0.95,True,2.09,False,31.66,refuse,facing|moved
+PM_117a-Camera18-rep3,leg lunge,9,side,L,55,33.75,1.68,True,1.0,False,False,0.11,True,4.3,True,0.0,False,1.06,True,34.55,True,0.8,measure,
+PM_117a-Camera17-rep4,leg lunge,9,front,L,47,34.44,0.54,True,1.0,False,False,0.56,False,8.6,True,0.0,False,0.96,True,2.68,False,31.76,refuse,facing|moved
+PM_117a-Camera18-rep4,leg lunge,9,side,L,47,34.44,1.69,True,1.0,False,False,0.08,True,2.3,True,0.0,False,1.08,True,35.96,True,1.52,measure,
+PM_117a-Camera17-rep5,leg lunge,9,front,L,51,40.24,0.52,True,1.0,False,False,0.54,False,8.9,True,0.0,False,0.93,True,4.74,False,35.5,refuse,facing|moved
+PM_117a-Camera18-rep5,leg lunge,9,side,L,51,40.24,1.67,True,1.0,False,False,0.12,True,3.8,True,0.0,False,1.07,True,40.04,True,0.2,measure,
+PM_117a-Camera17-rep6,leg lunge,9,front,L,43,55.0,0.5,True,1.0,False,False,0.53,False,8.7,True,0.0,False,0.95,True,4.4,False,50.6,refuse,facing|moved
+PM_117a-Camera18-rep6,leg lunge,9,side,L,43,55.0,1.69,True,1.0,False,False,0.09,True,2.3,True,0.0,False,1.06,True,54.05,True,0.95,measure,
+PM_117a-Camera17-rep7,leg lunge,9,front,L,26,60.17,0.57,True,1.0,False,False,0.56,False,8.3,True,0.0,False,1.01,True,3.52,False,56.65,refuse,facing|moved
+PM_117a-Camera18-rep7,leg lunge,9,side,L,26,60.17,1.28,True,1.0,False,False,0.14,True,15.2,True,0.0,False,1.03,True,69.81,True,9.64,measure,
+PM_117a-Camera17-rep8,leg lunge,9,front,L,21,35.02,0.58,True,1.0,False,False,0.56,False,7.0,True,0.0,False,0.98,True,4.27,False,30.75,refuse,facing|moved
+PM_117a-Camera18-rep8,leg lunge,9,side,L,21,35.02,1.31,True,1.0,False,False,0.15,True,3.4,True,0.0,False,1.05,True,33.05,True,1.97,measure,
+PM_117b-Camera17-rep1,leg lunge,9,front,L,40,76.6,0.65,True,1.0,False,False,0.55,False,6.3,True,0.0,False,0.95,True,5.02,False,71.58,refuse,facing|moved
+PM_117b-Camera18-rep1,leg lunge,9,side,L,40,76.6,1.36,True,1.0,False,False,0.23,True,10.9,True,0.0,False,1.04,True,77.62,True,1.02,measure,
+PM_117b-Camera17-rep2,leg lunge,9,front,L,45,70.81,0.67,True,1.0,False,False,0.55,False,8.0,True,0.0,False,0.95,True,6.08,False,64.73,refuse,facing|moved
+PM_117b-Camera18-rep2,leg lunge,9,side,L,45,70.81,1.35,True,1.0,False,False,0.16,True,6.7,True,0.0,False,1.05,True,67.72,True,3.09,measure,
+PM_117b-Camera17-rep3,leg lunge,9,front,L,33,73.78,0.63,True,1.0,False,False,0.54,False,7.6,True,0.0,False,0.99,True,6.8,False,66.98,refuse,facing|moved
+PM_117b-Camera18-rep3,leg lunge,9,side,L,33,73.78,1.38,True,1.0,False,False,0.18,True,5.6,True,0.0,False,1.03,True,73.0,True,0.78,measure,
+PM_117b-Camera17-rep4,leg lunge,9,half-profile,L,40,38.17,1.52,True,1.0,False,False,0.41,False,3.4,True,0.0,False,1.06,True,35.15,True,3.02,refuse,facing
+PM_117b-Camera18-rep4,leg lunge,9,half-profile,L,40,38.17,0.77,True,1.0,False,False,0.39,False,6.1,True,0.0,False,1.08,True,43.29,True,5.12,refuse,facing
+PM_117b-Camera17-rep5,leg lunge,9,half-profile,L,36,36.86,1.53,True,1.0,False,False,0.42,False,4.3,True,0.0,False,1.09,True,38.35,True,1.49,refuse,facing
+PM_117b-Camera18-rep5,leg lunge,9,half-profile,L,36,36.86,0.76,True,1.0,False,False,0.38,False,6.5,True,0.0,False,1.05,True,38.02,True,1.16,refuse,facing
+PM_117b-Camera17-rep6,leg lunge,9,half-profile,L,50,32.48,1.55,True,1.0,False,False,0.4,False,3.9,True,0.0,False,1.12,True,34.94,True,2.46,refuse,facing
+PM_117b-Camera18-rep6,leg lunge,9,half-profile,L,50,32.48,0.77,True,1.0,False,False,0.38,False,7.7,True,0.0,False,1.06,True,49.57,True,17.09,refuse,facing
+PM_117b-Camera17-rep7,leg lunge,9,half-profile,L,43,35.96,1.56,True,1.0,False,False,0.41,False,6.0,True,0.0,False,1.11,True,36.04,True,0.08,refuse,facing
+PM_117b-Camera18-rep7,leg lunge,9,half-profile,L,43,35.96,0.76,True,1.0,False,False,0.37,False,6.2,True,0.0,False,1.1,True,25.89,True,10.07,refuse,facing
+PM_117b-Camera17-rep8,leg lunge,9,half-profile,L,45,35.27,1.56,True,1.0,False,False,0.41,False,5.8,True,0.0,False,1.09,True,34.61,True,0.66,refuse,facing
+PM_117b-Camera18-rep8,leg lunge,9,half-profile,L,45,35.27,0.77,True,1.0,False,False,0.36,False,8.2,True,0.0,False,1.12,True,52.61,True,17.34,refuse,facing
+PM_117b-Camera17-rep9,leg lunge,9,half-profile,L,40,54.39,1.57,True,1.0,False,False,0.39,False,4.3,True,0.0,False,1.1,True,57.8,True,3.41,refuse,facing
+PM_117b-Camera18-rep9,leg lunge,9,half-profile,L,40,54.39,0.77,True,1.0,False,False,0.38,False,6.5,True,0.0,False,1.07,True,49.24,True,5.15,refuse,facing
+PM_117b-Camera17-rep10,leg lunge,9,half-profile,L,41,80.24,1.5,True,1.0,False,False,0.47,False,6.0,True,0.0,False,1.09,True,74.73,True,5.51,refuse,facing
+PM_117b-Camera18-rep10,leg lunge,9,half-profile,L,41,80.24,0.79,True,1.0,False,False,0.31,False,3.3,True,0.0,False,1.15,True,70.46,True,9.78,refuse,facing
+PM_117b-Camera17-rep11,leg lunge,9,half-profile,L,43,76.28,1.46,True,1.0,False,False,0.46,False,6.1,True,0.0,False,1.04,True,67.78,True,8.5,refuse,facing
+PM_117b-Camera18-rep11,leg lunge,9,half-profile,L,43,76.28,0.83,True,1.0,False,False,0.34,False,3.1,True,0.0,False,1.12,True,77.31,True,1.03,refuse,facing
+PM_117b-Camera17-rep12,leg lunge,9,half-profile,L,43,78.13,1.48,True,1.0,False,False,0.45,False,5.3,True,0.0,False,1.05,True,69.15,True,8.98,refuse,facing
+PM_117b-Camera18-rep12,leg lunge,9,half-profile,L,43,78.13,0.83,True,1.0,False,False,0.37,False,3.3,True,0.0,False,1.13,True,80.91,True,2.78,refuse,facing
+PM_117b-Camera17-rep13,leg lunge,9,half-profile,L,48,73.16,1.52,True,1.0,False,False,0.45,False,7.0,True,0.0,False,1.06,True,68.07,True,5.09,refuse,facing
+PM_117b-Camera18-rep13,leg lunge,9,half-profile,L,48,73.16,0.85,True,1.0,False,False,0.38,False,5.2,True,0.0,False,1.13,True,84.76,True,11.6,refuse,facing
+PM_117b-Camera17-rep14,leg lunge,9,half-profile,L,38,78.62,1.53,True,1.0,False,False,0.47,False,4.6,True,0.0,False,1.06,True,65.14,True,13.48,refuse,facing
+PM_117b-Camera18-rep14,leg lunge,9,half-profile,L,38,78.62,0.8,True,1.0,False,False,0.3,False,4.5,True,0.0,False,1.11,True,58.52,True,20.1,refuse,facing
+PM_125-Camera17-rep1,leg lunge,7,half-profile,L,51,38.22,1.73,True,1.0,False,False,0.39,False,1.4,True,0.0,False,1.09,True,33.26,True,4.96,refuse,facing
+PM_125-Camera18-rep1,leg lunge,7,half-profile,L,51,38.22,0.79,True,1.0,False,False,0.43,False,5.1,True,0.0,False,1.25,True,40.17,True,1.95,refuse,facing
+PM_125-Camera17-rep2,leg lunge,7,half-profile,L,63,37.41,1.73,True,1.0,False,False,0.36,False,1.6,True,0.0,False,1.05,True,37.38,True,0.03,refuse,facing
+PM_125-Camera18-rep2,leg lunge,7,half-profile,L,63,37.41,0.79,True,1.0,False,False,0.41,False,5.6,True,0.0,False,1.24,True,29.83,True,7.58,refuse,facing
+PM_125-Camera17-rep3,leg lunge,7,half-profile,L,65,41.24,1.76,True,1.0,False,False,0.34,False,1.1,True,0.0,False,1.07,True,37.56,True,3.68,refuse,facing
+PM_125-Camera18-rep3,leg lunge,7,half-profile,L,65,41.24,0.8,True,1.0,False,False,0.44,False,6.1,True,0.0,False,1.26,True,31.84,True,9.4,refuse,facing
+PM_125-Camera17-rep4,leg lunge,7,half-profile,L,58,39.98,1.78,True,1.0,False,False,0.35,False,0.7,True,0.0,False,1.1,True,34.5,True,5.48,refuse,facing
+PM_125-Camera18-rep4,leg lunge,7,half-profile,L,58,39.98,0.8,True,1.0,False,False,0.44,False,6.6,True,0.0,False,1.21,True,31.1,True,8.88,refuse,facing
+PM_125-Camera17-rep5,leg lunge,7,half-profile,L,63,49.65,1.76,True,1.0,False,False,0.35,False,0.8,True,0.0,False,1.07,True,47.2,True,2.45,refuse,facing
+PM_125-Camera18-rep5,leg lunge,7,half-profile,L,63,49.65,0.79,True,1.0,False,False,0.42,False,6.6,True,0.0,False,1.22,True,40.31,True,9.34,refuse,facing
+PM_125-Camera17-rep6,leg lunge,7,half-profile,L,48,74.42,1.74,True,1.0,False,False,0.33,False,3.5,True,0.0,False,1.06,True,65.02,True,9.4,refuse,facing
+PM_125-Camera18-rep6,leg lunge,7,half-profile,L,48,74.42,0.86,True,1.0,False,False,0.45,False,4.0,True,0.0,False,1.19,True,51.05,True,23.37,refuse,facing
+PM_125-Camera17-rep7,leg lunge,7,half-profile,L,46,75.26,1.67,True,1.0,False,False,0.32,False,4.0,True,0.0,False,1.08,True,69.89,True,5.37,refuse,facing
+PM_125-Camera18-rep7,leg lunge,7,half-profile,L,46,75.26,0.87,True,1.0,False,False,0.47,False,2.0,True,0.0,False,1.13,True,53.15,True,22.11,refuse,facing
+PM_125-Camera17-rep8,leg lunge,7,half-profile,L,51,80.49,1.69,True,1.0,False,False,0.43,False,3.1,True,0.0,False,1.08,True,72.49,True,8.0,refuse,facing
+PM_125-Camera18-rep8,leg lunge,7,half-profile,L,51,80.49,0.89,True,1.0,False,False,0.41,False,2.2,True,0.0,False,1.2,True,56.24,True,24.25,refuse,facing
+PM_125-Camera17-rep9,leg lunge,7,half-profile,L,65,86.67,1.69,True,1.0,False,False,0.4,False,3.9,True,0.0,False,1.06,True,75.68,True,10.99,refuse,facing
+PM_125-Camera18-rep9,leg lunge,7,half-profile,L,65,86.67,0.88,True,1.0,False,False,0.41,False,5.0,True,0.0,False,1.23,True,44.89,True,41.78,refuse,facing
+PM_125-Camera17-rep10,leg lunge,7,half-profile,L,58,90.07,1.68,True,1.0,False,False,0.41,False,4.3,True,0.0,False,1.09,True,75.92,True,14.15,refuse,facing
+PM_125-Camera18-rep10,leg lunge,7,half-profile,L,58,90.07,0.9,True,1.0,False,False,0.41,False,2.6,True,0.0,False,1.19,True,47.18,True,42.89,refuse,facing
+PM_125-Camera17-rep11,leg lunge,7,front,L,51,58.43,0.77,True,1.0,False,False,0.61,False,6.7,True,0.0,False,1.02,True,6.25,False,52.18,refuse,facing|moved
+PM_125-Camera18-rep11,leg lunge,7,side,L,51,58.43,1.77,True,1.0,False,False,0.09,True,1.1,True,0.0,False,1.09,True,61.64,True,3.21,measure,
+PM_125-Camera17-rep12,leg lunge,7,front,L,53,62.5,0.8,True,1.0,False,False,0.59,False,6.6,True,0.0,False,1.03,True,5.11,False,57.39,refuse,facing|moved
+PM_125-Camera18-rep12,leg lunge,7,side,L,53,62.5,1.81,True,1.0,False,False,0.07,True,1.7,True,0.0,False,1.1,True,60.69,True,1.81,measure,
+PM_125-Camera17-rep13,leg lunge,7,front,L,53,65.85,0.8,True,1.0,False,False,0.6,False,6.3,True,0.0,False,1.06,True,1.8,False,64.05,refuse,facing|moved
+PM_125-Camera18-rep13,leg lunge,7,side,L,53,65.85,1.82,True,1.0,False,False,0.1,True,1.7,True,0.0,False,1.11,True,64.38,True,1.47,measure,
+PM_125-Camera17-rep14,leg lunge,7,front,L,55,45.11,0.78,True,1.0,False,False,0.6,False,6.3,True,0.0,False,1.05,True,1.54,False,43.57,refuse,facing|moved
+PM_125-Camera18-rep14,leg lunge,7,side,L,55,45.11,1.82,True,1.0,False,False,0.15,True,1.0,True,0.0,False,1.11,True,40.13,True,4.98,measure,
+PM_125-Camera17-rep15,leg lunge,7,front,L,53,45.75,0.79,True,1.0,False,False,0.6,False,6.6,True,0.0,False,1.06,True,3.15,False,42.6,refuse,facing|moved
+PM_125-Camera18-rep15,leg lunge,7,side,L,53,45.75,1.81,True,1.0,False,False,0.1,True,2.8,True,0.0,False,1.1,True,44.4,True,1.35,measure,
+PM_125-Camera17-rep16,leg lunge,7,front,L,56,80.29,0.78,True,1.0,False,False,0.62,False,5.8,True,0.0,False,1.07,True,8.13,False,72.16,refuse,facing|moved
+PM_125-Camera18-rep16,leg lunge,7,side,L,56,80.29,1.78,True,1.0,False,False,0.06,True,2.5,True,0.0,False,1.1,True,79.63,True,0.66,measure,
+PM_125-Camera17-rep17,leg lunge,7,front,L,65,78.62,0.8,True,1.0,False,False,0.59,False,5.4,True,0.0,False,0.98,True,4.09,False,74.53,refuse,facing|moved
+PM_125-Camera18-rep17,leg lunge,7,side,L,65,78.62,1.81,True,1.0,False,False,0.09,True,1.6,True,0.0,False,1.07,True,75.77,True,2.85,measure,
+PM_125-Camera17-rep18,leg lunge,7,front,L,68,78.97,0.74,True,1.0,False,False,0.55,False,7.1,True,0.0,False,1.01,True,5.84,False,73.13,refuse,facing|moved
+PM_125-Camera18-rep18,leg lunge,7,side,L,68,78.97,1.78,True,1.0,False,False,0.13,True,1.7,True,0.0,False,1.06,True,72.45,True,6.52,measure,
+PM_125-Camera17-rep19,leg lunge,7,front,L,60,85.64,0.83,True,1.0,False,False,0.53,False,7.3,True,0.0,False,1.03,True,11.55,False,74.09,refuse,facing|moved
+PM_125-Camera18-rep19,leg lunge,7,side,L,60,85.64,1.77,True,1.0,False,False,0.11,True,2.8,True,0.0,False,1.07,True,81.15,True,4.49,measure,
+PM_125-Camera17-rep20,leg lunge,7,front,L,55,86.27,0.77,True,1.0,False,False,0.56,False,6.9,True,0.0,False,1.01,True,5.12,False,81.15,refuse,facing|moved
+PM_125-Camera18-rep20,leg lunge,7,side,L,55,86.27,1.77,True,1.0,False,False,0.09,True,6.8,True,0.0,False,1.06,True,76.72,True,9.55,measure,
+PM_008-Camera17-rep1,squats,1,front,R,61,94.56,1.33,True,1.0,False,False,0.54,False,5.5,True,0.0,False,0.98,True,13.33,False,81.23,refuse,facing|moved
+PM_008-Camera18-rep1,squats,1,side,R,61,94.56,0.43,True,1.0,False,False,0.08,True,7.8,True,0.0,False,0.94,True,95.26,True,0.7,measure,
+PM_008-Camera17-rep2,squats,1,front,R,61,96.99,1.32,True,1.0,False,False,0.54,False,5.0,True,0.0,False,0.98,True,10.6,False,86.39,refuse,facing|moved
+PM_008-Camera18-rep2,squats,1,side,R,61,96.99,0.42,True,1.0,False,False,0.11,True,7.8,True,0.0,False,0.94,True,101.58,True,4.59,measure,
+PM_008-Camera17-rep3,squats,1,front,R,56,98.74,1.33,True,1.0,False,False,0.54,False,4.9,True,0.0,False,1.0,True,5.41,False,93.33,refuse,facing|moved
+PM_008-Camera18-rep3,squats,1,side,R,56,98.74,0.4,True,1.0,False,False,0.1,True,6.8,True,0.0,False,0.94,True,100.0,True,1.26,measure,
+PM_008-Camera17-rep4,squats,1,front,R,53,96.35,1.33,True,1.0,False,False,0.54,False,4.9,True,0.0,False,0.98,True,8.84,False,87.51,refuse,facing|moved
+PM_008-Camera18-rep4,squats,1,side,R,53,96.35,0.4,True,1.0,False,False,0.1,True,7.5,True,0.0,False,0.93,True,99.17,True,2.82,measure,
+PM_008-Camera17-rep5,squats,1,front,R,48,101.06,1.37,True,1.0,False,False,0.56,False,4.9,True,0.0,False,0.99,True,9.16,False,91.9,refuse,facing|moved
+PM_008-Camera18-rep5,squats,1,side,R,48,101.06,0.42,True,1.0,False,False,0.09,True,10.5,True,0.0,False,0.94,True,103.77,True,2.71,measure,
+PM_008-Camera17-rep6,squats,1,front,L,71,68.15,1.06,True,1.0,False,False,0.51,False,5.9,True,0.0,False,0.97,True,36.34,True,31.81,refuse,facing
+PM_008-Camera18-rep6,squats,1,side,L,71,68.15,0.31,True,1.0,False,False,0.06,True,4.9,True,0.0,False,1.05,True,71.96,True,3.81,measure,
+PM_008-Camera17-rep7,squats,1,front,R,62,60.07,1.07,True,1.0,False,False,0.52,False,6.2,True,0.0,False,0.96,True,3.13,False,56.94,refuse,facing|moved
+PM_008-Camera18-rep7,squats,1,side,R,62,60.07,0.31,True,1.0,False,False,0.06,True,7.7,True,0.0,False,0.97,True,69.57,True,9.5,measure,
+PM_008-Camera17-rep8,squats,1,front,R,74,71.24,1.07,True,1.0,False,False,0.52,False,6.5,True,0.0,False,0.95,True,2.81,False,68.43,refuse,facing|moved
+PM_008-Camera18-rep8,squats,1,side,R,74,71.24,0.31,True,1.0,False,False,0.05,True,7.4,True,0.0,False,0.96,True,75.14,True,3.9,measure,
+PM_008-Camera17-rep9,squats,1,front,R,61,75.52,1.06,True,1.0,False,False,0.52,False,6.5,True,0.0,False,0.95,True,1.32,False,74.2,refuse,facing|moved
+PM_008-Camera18-rep9,squats,1,side,R,61,75.52,0.3,False,1.0,False,False,0.04,True,6.0,True,0.0,False,0.96,True,79.14,True,3.62,refuse,legs_apart
+PM_008-Camera17-rep10,squats,1,front,R,71,71.85,1.08,True,1.0,False,False,0.53,False,6.0,True,0.0,False,0.96,True,4.41,False,67.44,refuse,facing|moved
+PM_008-Camera18-rep10,squats,1,side,R,71,71.85,0.32,True,1.0,False,False,0.05,True,9.4,True,0.0,False,0.96,True,77.05,True,5.2,measure,
+PM_008-Camera17-rep11,squats,1,front,R,66,72.63,1.1,True,1.0,False,False,0.54,False,6.5,True,0.0,False,0.95,True,14.61,False,58.02,refuse,facing|moved
+PM_008-Camera18-rep11,squats,1,side,R,66,72.63,0.34,True,1.0,False,False,0.07,True,7.0,True,0.0,False,0.96,True,77.74,True,5.11,measure,
+PM_008-Camera17-rep12,squats,1,front,L,54,77.99,1.12,True,1.0,False,False,0.55,False,6.4,True,0.0,False,0.97,True,51.91,True,26.08,refuse,facing
+PM_008-Camera18-rep12,squats,1,side,L,54,77.99,0.33,True,1.0,False,False,0.05,True,9.4,True,0.0,False,1.09,True,76.01,True,1.98,measure,
+PM_008-Camera17-rep13,squats,1,front,R,48,111.19,1.23,True,1.0,False,False,0.57,False,5.5,True,0.0,False,0.95,True,57.27,True,53.92,refuse,facing
+PM_008-Camera18-rep13,squats,1,side,R,48,111.19,0.46,True,1.0,False,False,0.07,True,15.9,True,0.0,False,0.96,True,111.58,True,0.39,measure,
+PM_008-Camera17-rep14,squats,1,front,R,46,122.06,1.28,True,1.0,False,False,0.55,False,6.8,True,0.0,False,0.95,True,63.72,True,58.34,refuse,facing
+PM_008-Camera18-rep14,squats,1,side,R,46,122.06,0.35,True,1.0,False,False,0.08,True,7.8,True,0.0,False,0.98,True,124.69,True,2.63,measure,
+PM_008-Camera17-rep15,squats,1,front,R,51,103.43,1.3,True,1.0,False,False,0.56,False,4.5,True,0.0,False,0.97,True,61.92,True,41.51,refuse,facing
+PM_008-Camera18-rep15,squats,1,side,R,51,103.43,0.33,True,1.0,False,False,0.1,True,17.9,True,0.0,False,0.99,True,101.15,True,2.28,measure,
+PM_008-Camera17-rep16,squats,1,front,R,48,122.84,1.3,True,1.0,False,False,0.55,False,6.0,True,0.0,False,0.95,True,99.55,True,23.29,refuse,facing
+PM_008-Camera18-rep16,squats,1,side,R,48,122.84,0.38,True,1.0,False,False,0.1,True,4.4,True,0.0,False,1.0,True,129.05,True,6.21,measure,
+PM_008-Camera17-rep17,squats,1,front,L,46,105.22,1.35,True,1.0,False,False,0.62,False,7.6,True,0.0,False,0.99,True,53.19,True,52.03,refuse,facing
+PM_008-Camera18-rep17,squats,1,side,L,46,105.22,0.43,True,1.0,False,False,0.09,True,28.6,True,0.0,False,1.06,True,108.61,True,3.39,measure,
+PM_008-Camera17-rep18,squats,1,half-profile,L,56,68.17,0.78,True,1.0,False,False,0.35,False,1.0,True,0.0,False,0.99,True,57.02,True,11.15,refuse,facing
+PM_008-Camera18-rep18,squats,1,half-profile,L,56,68.17,1.03,True,1.0,False,False,0.47,False,4.1,True,0.0,False,1.08,True,19.67,True,48.5,refuse,facing
+PM_008-Camera17-rep19,squats,1,half-profile,L,66,77.03,0.79,True,1.0,False,False,0.36,False,2.3,True,0.0,False,1.01,True,68.73,True,8.3,refuse,facing
+PM_008-Camera18-rep19,squats,1,half-profile,L,66,77.03,1.03,True,1.0,False,False,0.46,False,4.1,True,0.0,False,1.06,True,20.3,True,56.73,refuse,facing
+PM_008-Camera17-rep20,squats,1,half-profile,L,63,82.59,0.78,True,1.0,False,False,0.36,False,2.6,True,0.0,False,1.02,True,77.86,True,4.73,refuse,facing
+PM_008-Camera18-rep20,squats,1,half-profile,L,63,82.59,1.05,True,1.0,False,False,0.48,False,4.0,True,0.0,False,1.04,True,11.96,False,70.63,refuse,facing|moved
+PM_008-Camera17-rep21,squats,1,half-profile,L,63,83.08,0.78,True,1.0,False,False,0.35,False,2.7,True,0.0,False,1.02,True,72.1,True,10.98,refuse,facing
+PM_008-Camera18-rep21,squats,1,half-profile,L,63,83.08,1.03,True,1.0,False,False,0.47,False,4.1,True,0.0,False,1.06,True,21.84,True,61.24,refuse,facing
+PM_008-Camera17-rep22,squats,1,half-profile,R,63,86.86,0.77,True,1.0,False,False,0.35,False,2.7,True,0.0,False,1.11,True,71.32,True,15.54,refuse,facing
+PM_008-Camera18-rep22,squats,1,half-profile,R,63,86.86,1.04,True,1.0,False,False,0.47,False,3.4,True,0.0,False,1.03,True,71.2,True,15.66,refuse,facing
+PM_008-Camera17-rep23,squats,1,half-profile,R,41,126.82,0.63,True,1.0,False,False,0.35,False,6.0,True,0.0,False,1.1,True,103.6,True,23.22,refuse,facing
+PM_008-Camera18-rep23,squats,1,half-profile,R,41,126.82,0.85,True,1.0,False,False,0.46,False,4.4,True,0.0,False,1.0,True,122.83,True,3.99,refuse,facing
+PM_008-Camera17-rep24,squats,1,half-profile,R,48,115.79,0.76,True,1.0,False,False,0.36,False,9.4,True,0.0,False,1.08,True,107.61,True,8.18,refuse,facing
+PM_008-Camera18-rep24,squats,1,half-profile,R,48,115.79,0.85,True,1.0,False,False,0.48,False,5.0,True,0.0,False,1.05,True,112.38,True,3.41,refuse,facing
+PM_008-Camera17-rep25,squats,1,half-profile,R,43,123.91,0.64,True,1.0,False,False,0.39,False,6.8,True,0.0,False,1.1,True,113.99,True,9.92,refuse,facing
+PM_008-Camera18-rep25,squats,1,half-profile,R,43,123.91,0.84,True,1.0,False,False,0.47,False,4.6,True,0.0,False,1.02,True,120.33,True,3.58,refuse,facing
+PM_008-Camera17-rep26,squats,1,half-profile,R,41,111.74,0.63,True,1.0,False,False,0.33,False,5.0,True,0.0,False,1.08,True,73.46,True,38.28,refuse,facing
+PM_008-Camera18-rep26,squats,1,half-profile,R,41,111.74,0.88,True,1.0,False,False,0.47,False,5.0,True,0.0,False,1.03,True,102.46,True,9.28,refuse,facing
+PM_008-Camera17-rep27,squats,1,half-profile,R,46,128.75,0.7,True,1.0,False,False,0.37,False,23.9,True,0.0,False,1.09,True,77.43,True,51.32,refuse,facing
+PM_008-Camera18-rep27,squats,1,half-profile,R,46,128.75,0.94,True,1.0,False,False,0.48,False,4.9,True,0.0,False,1.04,True,130.9,True,2.15,refuse,facing
+PM_022-Camera17-rep1,squats,2,front,R,41,108.47,1.36,True,1.0,False,False,0.56,False,5.9,True,0.0,False,1.03,True,72.4,True,36.07,refuse,facing
+PM_022-Camera18-rep1,squats,2,side,R,41,108.47,0.31,True,1.0,False,False,0.12,True,15.5,True,0.0,False,0.97,True,100.1,True,8.37,measure,
+PM_022-Camera17-rep2,squats,2,front,L,45,104.85,1.34,True,1.0,False,False,0.55,False,5.3,True,0.0,False,1.02,True,86.42,True,18.43,refuse,facing
+PM_022-Camera18-rep2,squats,2,side,L,45,104.85,0.34,True,1.0,False,False,0.14,True,15.8,True,0.0,False,1.05,True,97.68,True,7.17,measure,
+PM_022-Camera17-rep3,squats,2,front,L,40,106.09,1.4,True,1.0,False,False,0.57,False,5.4,True,0.0,False,1.05,True,81.76,True,24.33,refuse,facing
+PM_022-Camera18-rep3,squats,2,side,L,40,106.09,0.31,True,1.0,False,False,0.14,True,15.9,True,0.0,False,1.08,True,97.35,True,8.74,measure,
+PM_022-Camera17-rep4,squats,2,front,L,41,108.59,1.34,True,1.0,False,False,0.56,False,4.7,True,0.0,False,1.01,True,87.81,True,20.78,refuse,facing
+PM_022-Camera18-rep4,squats,2,side,L,41,108.59,0.33,True,1.0,False,False,0.12,True,15.3,True,0.0,False,1.06,True,99.44,True,9.15,measure,
+PM_022-Camera17-rep5,squats,2,front,L,36,109.86,1.38,True,1.0,False,False,0.57,False,4.6,True,0.0,False,1.04,True,86.11,True,23.75,refuse,facing
+PM_022-Camera18-rep5,squats,2,side,L,36,109.86,0.33,True,1.0,False,False,0.12,True,15.0,True,0.0,False,1.07,True,101.44,True,8.42,measure,
+PM_022-Camera17-rep6,squats,2,front,L,38,117.81,1.43,True,1.0,False,False,0.59,False,6.0,True,0.0,False,1.06,True,86.86,True,30.95,refuse,facing
+PM_022-Camera18-rep6,squats,2,side,L,38,117.81,0.31,True,1.0,False,False,0.12,True,23.6,True,0.0,False,1.05,True,108.38,True,9.43,measure,
+PM_022-Camera17-rep7,squats,2,front,L,43,113.86,1.33,True,1.0,False,False,0.55,False,6.1,True,0.0,False,1.04,True,77.53,True,36.33,refuse,facing
+PM_022-Camera18-rep7,squats,2,side,L,43,113.86,0.32,True,1.0,False,False,0.12,True,24.6,True,0.0,False,1.03,True,107.99,True,5.87,measure,
+PM_022-Camera17-rep8,squats,2,front,L,43,113.93,1.37,True,1.0,False,False,0.54,False,5.7,True,0.0,False,0.99,True,86.84,True,27.09,refuse,facing
+PM_022-Camera18-rep8,squats,2,side,L,43,113.93,0.29,False,1.0,False,False,0.09,True,17.8,True,0.0,False,1.05,True,111.66,True,2.27,refuse,legs_apart
+PM_022-Camera17-rep9,squats,2,front,R,46,118.77,1.36,True,1.0,False,False,0.54,False,5.7,True,0.0,False,0.98,True,51.15,True,67.62,refuse,facing
+PM_022-Camera18-rep9,squats,2,side,R,46,118.77,0.28,False,1.0,False,False,0.1,True,17.8,True,0.0,False,1.02,True,116.73,True,2.04,refuse,legs_apart
+PM_022-Camera17-rep10,squats,2,front,L,36,110.65,1.49,True,1.0,False,False,0.57,False,6.5,True,0.0,False,0.99,True,61.89,True,48.76,refuse,facing
+PM_022-Camera18-rep10,squats,2,side,L,36,110.65,0.28,False,1.0,False,False,0.1,True,20.8,True,0.0,False,1.05,True,111.12,True,0.47,refuse,legs_apart
+PM_022-Camera17-rep11,squats,2,half-profile,L,38,110.03,0.68,True,1.0,False,False,0.31,False,10.7,True,0.0,False,1.04,True,99.63,True,10.4,refuse,facing
+PM_022-Camera18-rep11,squats,2,half-profile,L,38,110.03,1.02,True,1.0,False,False,0.5,False,4.0,True,0.0,False,1.0,True,26.61,True,83.42,refuse,facing
+PM_022-Camera17-rep12,squats,2,half-profile,L,43,105.03,0.66,True,1.0,False,False,0.28,True,5.8,True,0.0,False,1.03,True,95.01,True,10.02,measure,
+PM_022-Camera18-rep12,squats,2,half-profile,L,43,105.03,1.0,True,1.0,False,False,0.49,False,3.3,True,0.0,False,0.99,True,35.9,True,69.13,refuse,facing
+PM_022-Camera17-rep13,squats,2,half-profile,L,43,105.84,0.68,True,1.0,False,False,0.31,False,5.2,True,0.0,False,1.05,True,95.98,True,9.86,refuse,facing
+PM_022-Camera18-rep13,squats,2,half-profile,L,43,105.84,1.03,True,1.0,False,False,0.5,False,4.8,True,0.0,False,1.0,True,28.58,True,77.26,refuse,facing
+PM_022-Camera17-rep14,squats,2,half-profile,L,36,103.89,0.85,True,1.0,False,False,0.29,True,9.7,True,0.0,False,1.07,True,95.85,True,8.04,measure,
+PM_022-Camera18-rep14,squats,2,half-profile,L,36,103.89,1.13,True,1.0,False,False,0.49,False,3.9,True,0.0,False,1.02,True,15.67,True,88.22,refuse,facing
+PM_022-Camera17-rep15,squats,2,half-profile,L,41,105.92,0.8,True,1.0,False,False,0.26,True,8.1,True,0.0,False,1.01,True,100.99,True,4.93,measure,
+PM_022-Camera18-rep15,squats,2,half-profile,L,41,105.92,1.14,True,1.0,False,False,0.49,False,4.0,True,0.0,False,1.02,True,22.46,True,83.46,refuse,facing
+PM_022-Camera17-rep16,squats,2,half-profile,L,41,106.19,0.8,True,1.0,False,False,0.25,True,7.4,True,0.0,False,1.01,True,100.65,True,5.54,measure,
+PM_022-Camera18-rep16,squats,2,half-profile,L,41,106.19,1.13,True,1.0,False,False,0.49,False,4.3,True,0.0,False,1.02,True,24.65,True,81.54,refuse,facing
+PM_022-Camera17-rep17,squats,2,half-profile,L,33,97.75,0.85,True,1.0,False,False,0.26,True,6.2,True,0.0,False,0.99,True,92.61,True,5.14,measure,
+PM_022-Camera18-rep17,squats,2,half-profile,L,33,97.75,1.17,True,1.0,False,False,0.51,False,4.7,True,0.0,False,1.09,True,23.43,True,74.32,refuse,facing
+PM_022-Camera17-rep18,squats,2,half-profile,R,43,121.42,0.79,True,1.0,False,False,0.32,False,11.9,True,0.0,False,1.21,True,96.46,True,24.96,refuse,facing
+PM_022-Camera18-rep18,squats,2,half-profile,R,43,121.42,1.13,True,1.0,False,False,0.49,False,5.0,True,0.0,False,1.0,True,108.81,True,12.61,refuse,facing
+PM_022-Camera17-rep19,squats,2,half-profile,R,46,119.83,0.73,True,1.0,False,False,0.29,True,9.5,True,0.0,False,1.11,True,94.38,True,25.45,measure,
+PM_022-Camera18-rep19,squats,2,half-profile,R,46,119.83,1.11,True,1.0,False,False,0.47,False,4.0,True,0.0,False,0.99,True,106.47,True,13.36,refuse,facing
+PM_022-Camera17-rep20,squats,2,half-profile,L,43,112.67,0.77,True,1.0,False,False,0.31,False,11.7,True,0.0,False,1.03,True,107.44,True,5.23,refuse,facing
+PM_022-Camera18-rep20,squats,2,half-profile,L,43,112.67,1.09,True,1.0,False,False,0.49,False,4.3,True,0.0,False,1.03,True,36.6,True,76.07,refuse,facing
+PM_022-Camera17-rep21,squats,2,half-profile,L,43,115.62,0.73,True,1.0,False,False,0.3,True,8.1,True,0.0,False,0.98,True,111.37,True,4.25,measure,
+PM_022-Camera18-rep21,squats,2,half-profile,L,43,115.62,1.09,True,1.0,False,False,0.46,False,4.0,True,0.0,False,1.05,True,47.7,True,67.92,refuse,facing
+PM_022-Camera17-rep22,squats,2,half-profile,R,36,120.74,0.75,True,1.0,False,False,0.32,False,11.2,True,0.0,False,1.15,True,99.74,True,21.0,refuse,facing
+PM_022-Camera18-rep22,squats,2,half-profile,R,36,120.74,1.12,True,1.0,False,False,0.48,False,4.9,True,0.0,False,1.0,True,106.62,True,14.12,refuse,facing
+PM_029-Camera17-rep1,squats,3,front,L,66,95.5,1.39,True,1.0,False,False,0.56,False,4.8,True,0.0,False,0.93,True,64.91,True,30.59,refuse,facing
+PM_029-Camera18-rep1,squats,3,side,L,66,95.5,0.36,True,1.0,False,False,0.1,True,12.9,True,0.0,False,1.09,True,95.77,True,0.27,measure,
+PM_029-Camera17-rep2,squats,3,front,L,61,94.99,1.36,True,1.0,False,False,0.56,False,5.3,True,0.0,False,0.91,True,62.15,True,32.84,refuse,facing
+PM_029-Camera18-rep2,squats,3,side,L,61,94.99,0.34,True,1.0,False,False,0.1,True,9.6,True,0.0,False,1.07,True,95.5,True,0.51,measure,
+PM_029-Camera17-rep3,squats,3,front,L,61,93.91,1.34,True,1.0,False,False,0.55,False,5.6,True,0.0,False,0.92,True,66.98,True,26.93,refuse,facing
+PM_029-Camera18-rep3,squats,3,side,L,61,93.91,0.37,True,1.0,False,False,0.1,True,8.3,True,0.0,False,1.08,True,95.25,True,1.34,measure,
+PM_029-Camera17-rep4,squats,3,front,L,65,94.67,1.32,True,1.0,False,False,0.55,False,6.0,True,0.0,False,0.92,True,66.64,True,28.03,refuse,facing
+PM_029-Camera18-rep4,squats,3,side,L,65,94.67,0.34,True,1.0,False,False,0.1,True,6.3,True,0.0,False,1.09,True,92.9,True,1.77,measure,
+PM_029-Camera17-rep5,squats,3,front,L,65,97.24,1.33,True,1.0,False,False,0.55,False,6.1,True,0.0,False,0.93,True,65.96,True,31.28,refuse,facing
+PM_029-Camera18-rep5,squats,3,side,L,65,97.24,0.32,True,1.0,False,False,0.09,True,5.6,True,0.0,False,1.09,True,99.93,True,2.69,measure,
+PM_029-Camera17-rep6,squats,3,front,L,46,115.1,1.36,True,1.0,False,False,0.6,False,5.5,True,0.0,False,0.92,True,59.34,True,55.76,refuse,facing
+PM_029-Camera18-rep6,squats,3,side,L,46,115.1,0.34,True,1.0,False,False,0.07,True,18.3,True,0.0,False,1.1,True,113.37,True,1.73,measure,
+PM_029-Camera17-rep7,squats,3,front,R,61,109.31,1.23,True,1.0,False,False,0.53,False,5.1,True,0.0,False,0.97,True,37.75,True,71.56,refuse,facing
+PM_029-Camera18-rep7,squats,3,side,R,61,109.31,0.3,False,1.0,False,False,0.06,True,15.8,True,0.0,False,0.91,True,107.75,True,1.56,refuse,legs_apart
+PM_029-Camera17-rep8,squats,3,front,R,55,110.56,1.25,True,1.0,False,False,0.52,False,4.7,True,0.0,False,0.99,True,64.89,True,45.67,refuse,facing
+PM_029-Camera18-rep8,squats,3,side,R,55,110.56,0.31,True,1.0,False,False,0.07,True,19.2,True,0.0,False,0.9,True,110.22,True,0.34,measure,
+PM_029-Camera17-rep9,squats,3,front,L,50,102.99,1.27,True,1.0,False,False,0.54,False,4.7,True,0.0,False,0.93,True,14.24,False,88.75,refuse,facing|moved
+PM_029-Camera18-rep9,squats,3,side,L,50,102.99,0.31,True,1.0,False,False,0.07,True,15.7,True,0.0,False,1.05,True,104.18,True,1.19,measure,
+PM_029-Camera17-rep10,squats,3,front,R,38,98.85,1.34,True,1.0,False,False,0.54,False,3.7,True,0.0,False,0.97,True,58.95,True,39.9,refuse,facing
+PM_029-Camera18-rep10,squats,3,side,R,38,98.85,0.32,True,1.0,False,False,0.07,True,19.1,True,0.0,False,0.91,True,98.96,True,0.11,measure,
+PM_029-Camera17-rep11,squats,3,half-profile,R,56,86.64,0.76,True,1.0,False,False,0.38,False,7.5,True,0.0,False,1.16,True,63.49,True,23.15,refuse,facing
+PM_029-Camera18-rep11,squats,3,half-profile,R,56,86.64,0.98,True,1.0,False,False,0.43,False,4.2,True,0.0,False,1.04,True,75.06,True,11.58,refuse,facing
+PM_029-Camera17-rep12,squats,3,half-profile,R,58,94.69,0.75,True,1.0,False,False,0.36,False,3.5,True,0.0,False,1.1,True,70.43,True,24.26,refuse,facing
+PM_029-Camera18-rep12,squats,3,half-profile,R,58,94.69,0.97,True,1.0,False,False,0.44,False,1.6,True,0.0,False,1.03,True,82.59,True,12.1,refuse,facing
+PM_029-Camera17-rep13,squats,3,half-profile,R,58,96.04,0.75,True,1.0,False,False,0.36,False,3.7,True,0.0,False,1.11,True,73.18,True,22.86,refuse,facing
+PM_029-Camera18-rep13,squats,3,half-profile,R,58,96.04,0.97,True,1.0,False,False,0.44,False,2.6,True,0.0,False,1.03,True,86.07,True,9.97,refuse,facing
+PM_029-Camera17-rep14,squats,3,half-profile,R,58,93.54,0.75,True,1.0,False,False,0.36,False,3.6,True,0.0,False,1.11,True,71.65,True,21.89,refuse,facing
+PM_029-Camera18-rep14,squats,3,half-profile,R,58,93.54,0.97,True,1.0,False,False,0.44,False,3.2,True,0.0,False,1.02,True,85.64,True,7.9,refuse,facing
+PM_029-Camera17-rep15,squats,3,half-profile,R,55,98.42,0.77,True,1.0,False,False,0.38,False,4.3,True,0.0,False,1.11,True,80.32,True,18.1,refuse,facing
+PM_029-Camera18-rep15,squats,3,half-profile,R,55,98.42,0.96,True,1.0,False,False,0.44,False,3.1,True,0.0,False,1.03,True,88.31,True,10.11,refuse,facing
+PM_029-Camera17-rep16,squats,3,half-profile,L,53,107.61,0.72,True,1.0,False,False,0.36,False,4.5,True,0.0,False,0.97,True,105.73,True,1.88,refuse,facing
+PM_029-Camera18-rep16,squats,3,half-profile,L,53,107.61,0.91,True,1.0,False,False,0.43,False,3.4,True,0.0,False,1.06,True,80.29,True,27.32,refuse,facing
+PM_029-Camera17-rep17,squats,3,half-profile,R,53,108.21,0.72,True,1.0,False,False,0.35,False,4.3,True,0.0,False,1.03,True,94.01,True,14.2,refuse,facing
+PM_029-Camera18-rep17,squats,3,half-profile,R,53,108.21,0.92,True,1.0,False,False,0.43,False,3.0,True,0.0,False,0.98,True,81.02,True,27.19,refuse,facing
+PM_029-Camera17-rep18,squats,3,half-profile,L,55,106.89,0.72,True,1.0,False,False,0.36,False,8.3,True,0.0,False,0.96,True,113.73,True,6.84,refuse,facing
+PM_029-Camera18-rep18,squats,3,half-profile,L,55,106.89,0.93,True,1.0,False,False,0.44,False,4.1,True,0.0,False,1.06,True,82.51,True,24.38,refuse,facing
+PM_029-Camera17-rep19,squats,3,half-profile,L,50,102.29,0.71,True,1.0,False,False,0.35,False,8.1,True,0.0,False,0.98,True,95.29,True,7.0,refuse,facing
+PM_029-Camera18-rep19,squats,3,half-profile,L,50,102.29,0.88,True,1.0,False,False,0.43,False,4.6,True,0.0,False,1.04,True,73.13,True,29.16,refuse,facing
+PM_029-Camera17-rep20,squats,3,half-profile,R,40,81.57,0.71,True,1.0,False,False,0.33,False,6.4,True,0.0,False,1.05,True,69.18,True,12.39,refuse,facing
+PM_029-Camera18-rep20,squats,3,half-profile,R,40,81.57,0.9,True,1.0,False,False,0.43,False,3.4,True,0.0,False,0.97,True,51.61,True,29.96,refuse,facing
+PM_038-Camera17-rep1,squats,4,front,L,36,63.1,1.23,True,1.0,False,False,0.53,False,5.0,True,0.0,False,0.93,True,32.73,True,30.37,refuse,facing
+PM_038-Camera18-rep1,squats,4,side,L,36,63.1,0.42,True,1.0,False,False,0.11,True,18.8,True,0.0,False,1.06,True,55.17,True,7.93,measure,
+PM_038-Camera17-rep2,squats,4,front,L,40,78.99,1.32,True,1.0,False,False,0.56,False,5.1,True,0.0,False,0.96,True,48.47,True,30.52,refuse,facing
+PM_038-Camera18-rep2,squats,4,side,L,40,78.99,0.38,True,1.0,False,False,0.1,True,19.8,True,0.0,False,1.07,True,66.56,True,12.43,measure,
+PM_038-Camera17-rep3,squats,4,front,L,45,83.89,1.28,True,1.0,False,False,0.53,False,5.7,True,0.0,False,0.93,True,53.28,True,30.61,refuse,facing
+PM_038-Camera18-rep3,squats,4,side,L,45,83.89,0.41,True,1.0,False,False,0.09,True,20.2,True,0.0,False,1.09,True,74.56,True,9.33,measure,
+PM_038-Camera17-rep4,squats,4,front,L,40,77.88,1.26,True,1.0,False,False,0.53,False,5.5,True,0.0,False,0.88,True,48.4,True,29.48,refuse,facing
+PM_038-Camera18-rep4,squats,4,side,L,40,77.88,0.34,True,1.0,False,False,0.08,True,13.0,True,0.0,False,1.03,True,68.66,True,9.22,measure,
+PM_038-Camera17-rep5,squats,4,front,L,40,71.55,1.27,True,1.0,False,False,0.53,False,5.9,True,0.0,False,0.9,True,39.17,True,32.38,refuse,facing
+PM_038-Camera18-rep5,squats,4,side,L,40,71.55,0.36,True,1.0,False,False,0.09,True,15.5,True,0.0,False,1.04,True,63.36,True,8.19,measure,
+PM_038-Camera17-rep6,squats,4,front,L,58,106.19,1.38,True,1.0,False,False,0.55,False,6.1,True,0.0,False,0.93,True,67.41,True,38.78,refuse,facing
+PM_038-Camera18-rep6,squats,4,side,L,58,106.19,0.29,False,1.0,False,False,0.08,True,24.6,True,0.0,False,1.05,True,103.28,True,2.91,refuse,legs_apart
+PM_038-Camera17-rep7,squats,4,front,L,48,115.29,1.46,True,1.0,False,False,0.6,False,6.3,True,0.0,False,0.97,True,87.4,True,27.89,refuse,facing
+PM_038-Camera18-rep7,squats,4,side,L,48,115.29,0.3,True,1.0,False,False,0.09,True,29.8,True,0.0,False,1.07,True,111.72,True,3.57,measure,
+PM_038-Camera17-rep8,squats,4,front,L,50,113.82,1.39,True,1.0,False,False,0.58,False,6.1,True,0.0,False,0.93,True,88.09,True,25.73,refuse,facing
+PM_038-Camera18-rep8,squats,4,side,L,50,113.82,0.33,True,1.0,False,False,0.07,True,33.2,True,0.0,False,1.06,True,109.14,True,4.68,measure,
+PM_038-Camera17-rep9,squats,4,front,L,45,116.12,1.49,True,1.0,False,False,0.61,False,5.1,True,0.0,False,0.98,True,95.54,True,20.58,refuse,facing
+PM_038-Camera18-rep9,squats,4,side,L,45,116.12,0.31,True,1.0,False,False,0.08,True,33.8,True,0.0,False,1.07,True,111.38,True,4.74,measure,
+PM_038-Camera17-rep10,squats,4,front,L,45,115.62,1.43,True,1.0,False,False,0.59,False,5.5,True,0.0,False,0.92,True,74.46,True,41.16,refuse,facing
+PM_038-Camera18-rep10,squats,4,side,L,45,115.62,0.32,True,1.0,False,False,0.1,True,27.1,True,0.0,False,1.04,True,110.07,True,5.55,measure,
+PM_038-Camera17-rep11,squats,4,half-profile,L,36,78.0,0.69,True,1.0,False,False,0.39,False,13.1,True,0.0,False,0.98,True,74.7,True,3.3,refuse,facing
+PM_038-Camera18-rep11,squats,4,half-profile,L,36,78.0,1.04,True,1.0,False,False,0.46,False,8.2,True,0.0,False,1.15,True,53.56,True,24.44,refuse,facing
+PM_038-Camera17-rep12,squats,4,half-profile,L,33,87.44,0.68,True,1.0,False,False,0.39,False,11.4,True,0.0,False,0.96,True,82.45,True,4.99,refuse,facing
+PM_038-Camera18-rep12,squats,4,half-profile,L,33,87.44,1.0,True,1.0,False,False,0.45,False,7.6,True,0.0,False,1.08,True,60.57,True,26.87,refuse,facing
+PM_038-Camera17-rep13,squats,4,half-profile,L,45,90.6,0.65,True,1.0,False,False,0.37,False,8.7,True,0.0,False,0.96,True,93.44,True,2.84,refuse,facing
+PM_038-Camera18-rep13,squats,4,half-profile,L,45,90.6,0.99,True,1.0,False,False,0.45,False,3.6,True,0.0,False,1.04,True,67.06,True,23.54,refuse,facing
+PM_038-Camera17-rep14,squats,4,half-profile,L,40,85.32,0.65,True,1.0,False,False,0.37,False,3.9,True,0.0,False,0.95,True,83.97,True,1.35,refuse,facing
+PM_038-Camera18-rep14,squats,4,half-profile,L,40,85.32,0.99,True,1.0,False,False,0.44,False,3.2,True,0.0,False,1.07,True,61.66,True,23.66,refuse,facing
+PM_038-Camera17-rep15,squats,4,half-profile,L,41,97.67,0.67,True,1.0,False,False,0.37,False,7.5,True,0.0,False,0.96,True,90.01,True,7.66,refuse,facing
+PM_038-Camera18-rep15,squats,4,half-profile,L,41,97.67,1.02,True,1.0,False,False,0.45,False,5.2,True,0.0,False,1.08,True,79.67,True,18.0,refuse,facing
+PM_038-Camera17-rep16,squats,4,half-profile,L,49,115.78,0.75,True,1.0,False,False,0.41,False,26.2,True,0.0,False,1.04,True,117.41,True,1.63,refuse,facing
+PM_038-Camera18-rep16,squats,4,half-profile,L,49,115.78,1.12,True,1.0,False,False,0.48,False,17.9,True,0.0,False,1.21,True,88.69,True,27.09,refuse,facing
+PM_038-Camera17-rep17,squats,4,half-profile,L,52,121.75,0.71,True,1.0,False,False,0.39,False,28.0,True,0.0,False,1.02,True,124.96,True,3.21,refuse,facing
+PM_038-Camera18-rep17,squats,4,half-profile,L,52,121.75,1.13,True,1.0,False,False,0.48,False,20.9,True,0.0,False,1.15,True,95.56,True,26.19,refuse,facing
+PM_038-Camera17-rep18,squats,4,half-profile,L,45,117.86,0.73,True,1.0,False,False,0.42,False,17.2,True,0.0,False,1.0,True,117.66,True,0.2,refuse,facing
+PM_038-Camera18-rep18,squats,4,half-profile,L,45,117.86,1.1,True,1.0,False,False,0.44,False,12.5,True,0.0,False,1.08,True,87.51,True,30.35,refuse,facing
+PM_038-Camera17-rep19,squats,4,half-profile,L,48,123.04,0.72,True,1.0,False,False,0.4,False,22.6,True,0.0,False,0.97,True,124.73,True,1.69,refuse,facing
+PM_038-Camera18-rep19,squats,4,half-profile,L,48,123.04,1.09,True,1.0,False,False,0.46,False,16.0,True,0.0,False,1.12,True,120.6,True,2.44,refuse,facing
+PM_038-Camera17-rep20,squats,4,half-profile,L,38,111.56,0.72,True,1.0,False,False,0.4,False,26.0,True,0.0,False,1.02,True,115.24,True,3.68,refuse,facing
+PM_038-Camera18-rep20,squats,4,half-profile,L,38,111.56,1.11,True,1.0,False,False,0.47,False,15.2,True,0.0,False,1.17,True,96.9,True,14.66,refuse,facing
+PM_043-Camera17-rep1,squats,5,front,R,43,74.0,1.4,True,1.0,False,False,0.55,False,5.7,True,0.0,False,1.01,True,24.56,True,49.44,refuse,facing
+PM_043-Camera18-rep1,squats,5,side,R,43,74.0,0.27,False,1.0,False,False,0.05,True,25.5,True,0.0,False,0.97,True,64.27,True,9.73,refuse,legs_apart
+PM_043-Camera17-rep2,squats,5,front,R,46,78.37,1.44,True,1.0,False,False,0.55,False,5.1,True,0.0,False,1.06,True,45.33,True,33.04,refuse,facing
+PM_043-Camera18-rep2,squats,5,side,R,46,78.37,0.29,False,1.0,False,False,0.04,True,21.0,True,0.0,False,0.99,True,72.45,True,5.92,refuse,legs_apart
+PM_043-Camera17-rep3,squats,5,front,R,41,79.22,1.42,True,1.0,False,False,0.55,False,5.5,True,0.0,False,1.06,True,41.48,True,37.74,refuse,facing
+PM_043-Camera18-rep3,squats,5,side,R,41,79.22,0.29,False,1.0,False,False,0.06,True,24.2,True,0.0,False,0.96,True,69.21,True,10.01,refuse,legs_apart
+PM_043-Camera17-rep4,squats,5,front,R,71,94.36,1.33,True,1.0,False,False,0.52,False,4.6,True,0.0,False,1.01,True,54.76,True,39.6,refuse,facing
+PM_043-Camera18-rep4,squats,5,side,R,71,94.36,0.3,True,1.0,False,False,0.05,True,5.8,True,0.0,False,0.96,True,90.58,True,3.78,measure,
+PM_043-Camera17-rep5,squats,5,front,R,43,90.98,1.39,True,1.0,False,False,0.56,False,6.2,True,0.0,False,1.05,True,53.29,True,37.69,refuse,facing
+PM_043-Camera18-rep5,squats,5,side,R,43,90.98,0.28,False,1.0,False,False,0.07,True,22.6,True,0.0,False,1.01,True,88.78,True,2.2,refuse,legs_apart
+PM_043-Camera17-rep6,squats,5,front,R,46,110.17,1.26,True,1.0,False,False,0.56,False,6.6,True,0.0,False,0.95,True,46.92,True,63.25,refuse,facing
+PM_043-Camera18-rep6,squats,5,side,R,46,110.17,0.26,False,1.0,False,False,0.05,True,10.5,True,0.0,False,1.0,True,110.53,True,0.36,refuse,legs_apart
+PM_043-Camera17-rep7,squats,5,front,R,45,118.78,1.22,True,1.0,False,False,0.54,False,7.2,True,0.0,False,0.95,True,60.0,True,58.78,refuse,facing
+PM_043-Camera18-rep7,squats,5,side,R,45,118.78,0.24,False,1.0,False,False,0.05,True,12.6,True,0.0,False,0.99,True,118.87,True,0.09,refuse,legs_apart
+PM_043-Camera17-rep8,squats,5,front,R,46,121.37,1.19,True,1.0,False,False,0.54,False,7.3,True,0.0,False,0.98,True,70.44,True,50.93,refuse,facing
+PM_043-Camera18-rep8,squats,5,side,R,46,121.37,0.26,False,1.0,False,False,0.06,True,7.6,True,0.0,False,1.02,True,119.0,True,2.37,refuse,legs_apart
+PM_043-Camera17-rep9,squats,5,front,R,45,124.54,1.21,True,1.0,False,False,0.54,False,7.4,True,0.0,False,0.98,True,78.06,True,46.48,refuse,facing
+PM_043-Camera18-rep9,squats,5,side,R,45,124.54,0.27,False,1.0,False,False,0.06,True,12.9,True,0.0,False,0.98,True,123.81,True,0.73,refuse,legs_apart
+PM_043-Camera17-rep10,squats,5,front,R,44,124.23,1.21,True,1.0,False,False,0.55,False,7.0,True,0.0,False,0.97,True,83.49,True,40.74,refuse,facing
+PM_043-Camera18-rep10,squats,5,side,R,44,124.23,0.24,False,1.0,False,False,0.05,True,13.0,True,0.0,False,1.01,True,122.09,True,2.14,refuse,legs_apart
+PM_043-Camera17-rep11,squats,5,half-profile,R,53,98.63,0.84,True,1.0,False,False,0.37,False,6.8,True,0.0,False,1.03,True,71.34,True,27.29,refuse,facing
+PM_043-Camera18-rep11,squats,5,half-profile,R,53,98.63,1.18,True,1.0,False,False,0.46,False,4.8,True,0.0,False,1.07,True,81.52,True,17.11,refuse,facing
+PM_043-Camera17-rep12,squats,5,half-profile,R,46,97.58,0.85,True,1.0,False,False,0.36,False,12.2,True,0.0,False,1.04,True,70.46,True,27.12,refuse,facing
+PM_043-Camera18-rep12,squats,5,half-profile,R,46,97.58,1.21,True,1.0,False,False,0.46,False,4.5,True,0.0,False,1.08,True,80.87,True,16.71,refuse,facing
+PM_043-Camera17-rep13,squats,5,half-profile,R,53,94.09,0.82,True,1.0,False,False,0.36,False,5.3,True,0.0,False,1.02,True,71.72,True,22.37,refuse,facing
+PM_043-Camera18-rep13,squats,5,half-profile,R,53,94.09,1.17,True,1.0,False,False,0.45,False,4.3,True,0.0,False,1.06,True,79.14,True,14.95,refuse,facing
+PM_043-Camera17-rep14,squats,5,half-profile,R,53,96.25,0.82,True,1.0,False,False,0.37,False,4.7,True,0.0,False,1.02,True,69.29,True,26.96,refuse,facing
+PM_043-Camera18-rep14,squats,5,half-profile,R,53,96.25,1.17,True,1.0,False,False,0.45,False,3.1,True,0.0,False,1.06,True,80.85,True,15.4,refuse,facing
+PM_043-Camera17-rep15,squats,5,half-profile,R,55,100.75,0.83,True,1.0,False,False,0.35,False,7.2,True,0.0,False,1.05,True,71.04,True,29.71,refuse,facing
+PM_043-Camera18-rep15,squats,5,half-profile,R,55,100.75,1.18,True,1.0,False,False,0.46,False,3.7,True,0.0,False,1.06,True,86.97,True,13.78,refuse,facing
+PM_043-Camera17-rep16,squats,5,half-profile,R,46,109.82,0.86,True,1.0,False,False,0.36,False,15.2,True,0.0,False,1.19,True,100.1,True,9.72,refuse,facing
+PM_043-Camera18-rep16,squats,5,half-profile,R,46,109.82,1.31,True,1.0,False,False,0.5,False,6.3,True,0.0,False,1.03,True,98.95,True,10.87,refuse,facing
+PM_043-Camera17-rep17,squats,5,half-profile,R,48,119.61,0.85,True,1.0,False,False,0.38,False,5.7,True,0.0,False,1.07,True,106.9,True,12.71,refuse,facing
+PM_043-Camera18-rep17,squats,5,half-profile,R,48,119.61,1.19,True,1.0,False,False,0.46,False,4.2,True,0.0,False,1.02,True,107.21,True,12.4,refuse,facing
+PM_043-Camera17-rep18,squats,5,half-profile,R,48,123.71,0.83,True,1.0,False,False,0.36,False,9.5,True,0.0,False,1.08,True,118.85,True,4.86,refuse,facing
+PM_043-Camera18-rep18,squats,5,half-profile,R,48,123.71,1.17,True,1.0,False,False,0.47,False,4.7,True,0.0,False,1.01,True,113.93,True,9.78,refuse,facing
+PM_043-Camera17-rep19,squats,5,half-profile,R,46,124.38,0.83,True,1.0,False,False,0.36,False,9.7,True,0.0,False,1.06,True,120.65,True,3.73,refuse,facing
+PM_043-Camera18-rep19,squats,5,half-profile,R,46,124.38,1.16,True,1.0,False,False,0.46,False,4.2,True,0.0,False,1.01,True,115.54,True,8.84,refuse,facing
+PM_043-Camera17-rep20,squats,5,half-profile,R,44,121.71,0.81,True,1.0,False,False,0.35,False,10.6,True,0.0,False,1.05,True,118.85,True,2.86,refuse,facing
+PM_043-Camera18-rep20,squats,5,half-profile,R,44,121.71,1.16,True,1.0,False,False,0.46,False,4.8,True,0.0,False,1.01,True,111.09,True,10.62,refuse,facing
+PM_105-Camera17-rep1,squats,6,front,L,53,110.45,1.19,True,1.0,False,False,0.56,False,6.9,True,0.0,False,0.9,True,51.55,True,58.9,refuse,facing
+PM_105-Camera18-rep1,squats,6,side,L,53,110.45,0.24,False,1.0,False,False,0.07,True,13.3,True,0.0,False,1.03,True,102.47,True,7.98,refuse,legs_apart
+PM_105-Camera17-rep2,squats,6,front,L,45,113.83,1.25,True,1.0,False,False,0.59,False,7.5,True,0.0,False,0.91,True,55.32,True,58.51,refuse,facing
+PM_105-Camera18-rep2,squats,6,side,L,45,113.83,0.25,False,1.0,False,False,0.1,True,17.2,True,0.0,False,1.02,True,102.8,True,11.03,refuse,legs_apart
+PM_105-Camera17-rep3,squats,6,front,L,48,113.85,1.24,True,1.0,False,False,0.58,False,7.2,True,0.0,False,0.89,True,59.1,True,54.75,refuse,facing
+PM_105-Camera18-rep3,squats,6,side,L,48,113.85,0.24,False,1.0,False,False,0.11,True,18.5,True,0.0,False,1.0,True,105.1,True,8.75,refuse,legs_apart
+PM_105-Camera17-rep4,squats,6,front,L,45,114.98,1.26,True,1.0,False,False,0.58,False,7.7,True,0.0,False,0.9,True,61.22,True,53.76,refuse,facing
+PM_105-Camera18-rep4,squats,6,side,L,45,114.98,0.26,False,1.0,False,False,0.12,True,19.5,True,0.0,False,1.01,True,104.24,True,10.74,refuse,legs_apart
+PM_105-Camera17-rep5,squats,6,front,L,45,117.1,1.23,True,1.0,False,False,0.57,False,7.2,True,0.0,False,0.91,True,60.8,True,56.3,refuse,facing
+PM_105-Camera18-rep5,squats,6,side,L,45,117.1,0.25,False,1.0,False,False,0.1,True,17.4,True,0.0,False,1.03,True,106.15,True,10.95,refuse,legs_apart
+PM_105-Camera17-rep6,squats,6,half-profile,L,48,113.91,0.7,True,1.0,False,False,0.35,False,12.1,True,0.0,False,1.02,True,95.24,True,18.67,refuse,facing
+PM_105-Camera18-rep6,squats,6,half-profile,L,48,113.91,1.05,True,1.0,False,False,0.48,False,5.2,True,0.0,False,1.03,True,68.69,True,45.22,refuse,facing
+PM_105-Camera17-rep7,squats,6,half-profile,L,51,109.32,0.69,True,1.0,False,False,0.34,False,9.7,True,0.0,False,1.0,True,96.83,True,12.49,refuse,facing
+PM_105-Camera18-rep7,squats,6,half-profile,L,51,109.32,1.04,True,1.0,False,False,0.47,False,4.6,True,0.0,False,1.0,True,67.67,True,41.65,refuse,facing
+PM_105-Camera17-rep8,squats,6,half-profile,L,53,114.63,0.69,True,1.0,False,False,0.33,False,9.3,True,0.0,False,1.0,True,97.52,True,17.11,refuse,facing
+PM_105-Camera18-rep8,squats,6,half-profile,L,53,114.63,1.03,True,1.0,False,False,0.47,False,5.1,True,0.0,False,1.0,True,76.22,True,38.41,refuse,facing
+PM_105-Camera17-rep9,squats,6,half-profile,L,45,114.08,0.7,True,1.0,False,False,0.34,False,15.2,True,0.0,False,1.03,True,97.35,True,16.73,refuse,facing
+PM_105-Camera18-rep9,squats,6,half-profile,L,45,114.08,1.06,True,1.0,False,False,0.49,False,4.9,True,0.0,False,1.06,True,74.24,True,39.84,refuse,facing
+PM_105-Camera17-rep10,squats,6,half-profile,L,43,110.87,0.7,True,1.0,False,False,0.35,False,15.4,True,0.0,False,1.03,True,100.13,True,10.74,refuse,facing
+PM_105-Camera18-rep10,squats,6,half-profile,L,43,110.87,1.05,True,1.0,False,False,0.49,False,5.0,True,0.0,False,1.02,True,71.67,True,39.2,refuse,facing
+PM_105-Camera17-rep11,squats,6,half-profile,L,46,80.84,0.7,True,1.0,False,False,0.34,False,3.4,True,0.0,False,0.95,True,56.91,True,23.93,refuse,facing
+PM_105-Camera18-rep11,squats,6,half-profile,L,46,80.84,1.03,True,1.0,False,False,0.49,False,4.2,True,0.0,False,0.99,True,24.84,True,56.0,refuse,facing
+PM_105-Camera17-rep12,squats,6,half-profile,L,51,105.62,0.7,True,1.0,False,False,0.33,False,22.0,True,0.0,False,1.02,True,106.95,True,1.33,refuse,facing
+PM_105-Camera18-rep12,squats,6,half-profile,L,51,105.62,1.07,True,1.0,False,False,0.5,False,5.7,True,0.0,False,1.02,True,62.26,True,43.36,refuse,facing
+PM_105-Camera17-rep13,squats,6,half-profile,L,55,107.85,0.7,True,1.0,False,False,0.33,False,18.5,True,0.0,False,1.03,True,100.97,True,6.88,refuse,facing
+PM_105-Camera18-rep13,squats,6,half-profile,L,55,107.85,1.06,True,1.0,False,False,0.5,False,5.0,True,0.0,False,1.03,True,70.23,True,37.62,refuse,facing
+PM_105-Camera17-rep14,squats,6,half-profile,L,58,119.17,0.7,True,1.0,False,False,0.34,False,24.2,True,0.0,False,1.0,True,120.61,True,1.44,refuse,facing
+PM_105-Camera18-rep14,squats,6,half-profile,L,58,119.17,1.1,True,1.0,False,False,0.51,False,7.4,True,0.0,False,1.06,True,70.54,True,48.63,refuse,facing
+PM_105-Camera17-rep15,squats,6,half-profile,L,53,110.82,0.74,True,1.0,False,False,0.32,False,25.4,True,0.19,False,0.98,True,109.32,True,1.5,refuse,facing
+PM_105-Camera18-rep15,squats,6,half-profile,L,53,110.82,1.2,True,1.0,False,False,0.52,False,6.7,True,0.0,False,1.07,True,70.2,True,40.62,refuse,facing
+PM_105-Camera17-rep16,squats,6,half-profile,L,45,112.72,0.71,True,1.0,False,False,0.32,False,33.6,True,0.09,False,1.0,True,106.36,True,6.36,refuse,facing
+PM_105-Camera18-rep16,squats,6,half-profile,L,45,112.72,1.14,True,1.0,False,False,0.51,False,10.8,True,0.0,False,1.09,True,72.69,True,40.03,refuse,facing
+PM_105-Camera17-rep17,squats,6,front,L,46,110.93,1.34,True,1.0,False,False,0.61,False,5.3,True,0.0,False,0.99,True,76.97,True,33.96,refuse,facing
+PM_105-Camera18-rep17,squats,6,side,L,46,110.93,0.32,True,1.0,False,False,0.11,True,29.0,True,0.0,False,1.06,True,113.54,True,2.61,measure,
+PM_105-Camera17-rep18,squats,6,front,L,45,112.17,1.34,True,1.0,False,False,0.59,False,6.6,True,0.0,False,0.97,True,42.57,True,69.6,refuse,facing
+PM_105-Camera18-rep18,squats,6,side,L,45,112.17,0.3,True,1.0,False,False,0.1,True,30.2,True,0.16,False,1.06,True,107.45,True,4.72,measure,
+PM_105-Camera17-rep19,squats,6,front,L,50,126.48,1.31,True,1.0,False,False,0.57,False,6.2,True,0.0,False,0.96,True,86.66,True,39.82,refuse,facing
+PM_105-Camera18-rep19,squats,6,side,L,50,126.48,0.35,True,1.0,False,False,0.11,True,29.3,True,0.0,False,1.06,True,131.93,True,5.45,measure,
+PM_105-Camera17-rep20,squats,6,front,L,50,126.12,1.28,True,1.0,False,False,0.58,False,6.3,True,0.0,False,0.96,True,82.77,True,43.35,refuse,facing
+PM_105-Camera18-rep20,squats,6,side,L,50,126.12,0.37,True,1.0,False,False,0.12,True,22.2,True,0.0,False,1.03,True,130.56,True,4.44,measure,
+PM_105-Camera17-rep21,squats,6,front,L,40,127.65,1.42,True,1.0,False,False,0.63,False,5.6,True,0.0,False,0.93,True,87.26,True,40.39,refuse,facing
+PM_105-Camera18-rep21,squats,6,side,L,40,127.65,0.37,True,1.0,False,False,0.14,True,28.6,True,0.0,False,1.04,True,132.56,True,4.91,measure,
+PM_113-Camera17-rep1,squats,8,front,L,58,94.62,1.14,True,1.0,False,False,0.58,False,6.7,True,0.0,False,0.98,True,56.97,True,37.65,refuse,facing
+PM_113-Camera18-rep1,squats,8,side,L,58,94.62,0.29,False,1.0,False,False,0.08,True,24.8,True,0.0,False,1.05,True,90.2,True,4.42,refuse,legs_apart
+PM_113-Camera17-rep2,squats,8,front,L,75,95.45,1.1,True,1.0,False,False,0.55,False,7.4,True,0.0,False,0.97,True,51.95,True,43.5,refuse,facing
+PM_113-Camera18-rep2,squats,8,side,L,75,95.45,0.26,False,1.0,False,False,0.07,True,27.3,True,0.0,False,1.05,True,83.55,True,11.9,refuse,legs_apart
+PM_113-Camera17-rep3,squats,8,front,L,75,97.68,1.11,True,1.0,False,False,0.56,False,6.1,True,0.0,False,0.98,True,58.93,True,38.75,refuse,facing
+PM_113-Camera18-rep3,squats,8,side,L,75,97.68,0.27,False,1.0,False,False,0.07,True,28.7,True,0.0,False,1.05,True,88.15,True,9.53,refuse,legs_apart
+PM_113-Camera17-rep4,squats,8,front,R,70,87.75,1.18,True,1.0,False,False,0.58,False,6.8,True,0.0,False,1.0,True,50.63,True,37.12,refuse,facing
+PM_113-Camera18-rep4,squats,8,side,R,70,87.75,0.27,False,1.0,False,False,0.08,True,33.6,True,0.0,False,0.97,True,93.71,True,5.96,refuse,legs_apart
+PM_113-Camera17-rep5,squats,8,front,R,78,88.89,1.13,True,1.0,False,False,0.58,False,6.0,True,0.0,False,0.98,True,63.88,True,25.01,refuse,facing
+PM_113-Camera18-rep5,squats,8,side,R,78,88.89,0.29,False,1.0,False,False,0.07,True,27.1,True,0.0,False,0.96,True,96.55,True,7.66,refuse,legs_apart
+PM_113-Camera17-rep6,squats,8,front,L,46,111.35,1.2,True,1.0,False,False,0.6,False,8.3,True,0.0,False,0.97,True,76.34,True,35.01,refuse,facing
+PM_113-Camera18-rep6,squats,8,side,L,46,111.35,0.28,False,1.0,False,False,0.09,True,25.9,True,0.0,False,1.03,True,113.26,True,1.91,refuse,legs_apart
+PM_113-Camera17-rep7,squats,8,front,L,50,109.04,1.14,True,1.0,False,False,0.57,False,7.5,True,0.0,False,0.99,True,74.9,True,34.14,refuse,facing
+PM_113-Camera18-rep7,squats,8,side,L,50,109.04,0.29,False,1.0,False,False,0.08,True,29.0,True,0.0,False,1.05,True,109.16,True,0.12,refuse,legs_apart
+PM_113-Camera17-rep8,squats,8,front,R,53,96.04,1.18,True,1.0,False,False,0.6,False,8.4,True,0.0,False,1.01,True,15.78,True,80.26,refuse,facing
+PM_113-Camera18-rep8,squats,8,side,R,53,96.04,0.29,False,1.0,False,False,0.09,True,24.0,True,0.0,False,0.93,True,105.79,True,9.75,refuse,legs_apart
+PM_113-Camera17-rep9,squats,8,front,R,55,102.9,1.11,True,1.0,False,False,0.57,False,8.3,True,0.0,False,1.02,True,6.17,False,96.73,refuse,facing|moved
+PM_113-Camera18-rep9,squats,8,side,R,55,102.9,0.26,False,1.0,False,False,0.08,True,22.9,True,0.0,False,0.92,True,113.95,True,11.05,refuse,legs_apart
+PM_113-Camera17-rep10,squats,8,front,R,53,108.06,1.13,True,1.0,False,False,0.57,False,7.4,True,0.0,False,1.01,True,17.92,True,90.14,refuse,facing
+PM_113-Camera18-rep10,squats,8,side,R,53,108.06,0.27,False,1.0,False,False,0.08,True,25.5,True,0.0,False,0.92,True,116.5,True,8.44,refuse,legs_apart
+PM_113-Camera17-rep11,squats,8,half-profile,L,63,107.07,0.81,True,1.0,False,False,0.43,False,16.6,True,0.0,False,1.03,True,90.96,True,16.11,refuse,facing
+PM_113-Camera18-rep11,squats,8,half-profile,L,63,107.07,1.01,True,1.0,False,False,0.5,False,14.1,True,0.0,False,1.18,True,77.54,True,29.53,refuse,facing
+PM_113-Camera17-rep12,squats,8,half-profile,L,66,114.45,0.82,True,1.0,False,False,0.44,False,11.6,True,0.0,False,1.06,True,99.95,True,14.5,refuse,facing
+PM_113-Camera18-rep12,squats,8,half-profile,L,66,114.45,0.99,True,1.0,False,False,0.49,False,10.4,True,0.0,False,1.16,True,96.0,True,18.45,refuse,facing
+PM_113-Camera17-rep13,squats,8,half-profile,L,75,105.71,0.83,True,1.0,False,False,0.45,False,9.9,True,0.0,False,1.06,True,90.22,True,15.49,refuse,facing
+PM_113-Camera18-rep13,squats,8,half-profile,L,75,105.71,1.0,True,1.0,False,False,0.5,False,10.5,True,0.0,False,1.13,True,72.37,True,33.34,refuse,facing
+PM_113-Camera17-rep14,squats,8,half-profile,L,75,106.03,0.83,True,1.0,False,False,0.44,False,16.3,True,0.0,False,1.05,True,97.42,True,8.61,refuse,facing
+PM_113-Camera18-rep14,squats,8,half-profile,L,75,106.03,1.0,True,1.0,False,False,0.51,False,11.7,True,0.0,False,1.14,True,58.32,True,47.71,refuse,facing
+PM_113-Camera17-rep15,squats,8,half-profile,L,80,105.75,0.82,True,1.0,False,False,0.44,False,14.5,True,0.0,False,1.06,True,96.82,True,8.93,refuse,facing
+PM_113-Camera18-rep15,squats,8,half-profile,L,80,105.75,0.99,True,1.0,False,False,0.49,False,12.4,True,0.0,False,1.08,True,79.16,True,26.59,refuse,facing
+PM_113-Camera17-rep16,squats,8,half-profile,L,70,104.77,0.84,True,1.0,False,False,0.43,False,23.1,True,0.0,False,1.06,True,92.48,True,12.29,refuse,facing
+PM_113-Camera18-rep16,squats,8,half-profile,L,70,104.77,1.01,True,1.0,False,False,0.49,False,17.0,True,0.0,False,1.24,True,65.84,True,38.93,refuse,facing
+PM_113-Camera17-rep17,squats,8,half-profile,L,46,106.68,0.84,True,1.0,False,False,0.45,False,12.1,True,0.0,False,0.97,True,97.44,True,9.24,refuse,facing
+PM_113-Camera18-rep17,squats,8,half-profile,L,46,106.68,1.01,True,1.0,False,False,0.5,False,14.2,True,0.0,False,1.23,True,87.71,True,18.97,refuse,facing
+PM_113-Camera17-rep18,squats,8,half-profile,L,48,97.44,0.84,True,1.0,False,False,0.46,False,16.0,True,0.0,False,1.01,True,86.83,True,10.61,refuse,facing
+PM_113-Camera18-rep18,squats,8,half-profile,L,48,97.44,1.08,True,1.0,False,False,0.55,False,13.8,True,0.0,False,1.28,True,85.55,True,11.89,refuse,facing
+PM_113-Camera17-rep19,squats,8,half-profile,R,56,102.59,0.84,True,1.0,False,False,0.46,False,12.9,True,0.0,False,1.14,True,94.24,True,8.35,refuse,facing
+PM_113-Camera18-rep19,squats,8,half-profile,R,56,102.59,1.04,True,1.0,False,False,0.52,False,9.9,True,0.0,False,1.07,True,92.11,True,10.48,refuse,facing
+PM_113-Camera17-rep20,squats,8,half-profile,R,50,98.85,0.82,True,1.0,False,False,0.44,False,19.3,True,0.0,False,1.11,True,92.08,True,6.77,refuse,facing
+PM_113-Camera18-rep20,squats,8,half-profile,R,50,98.85,1.02,True,1.0,False,False,0.52,False,14.1,True,0.0,False,1.0,True,87.66,True,11.19,refuse,facing
+PM_113-Camera17-rep21,squats,8,half-profile,L,61,113.83,0.8,True,1.0,False,False,0.43,False,25.4,True,0.0,False,0.97,True,93.34,True,20.49,refuse,facing
+PM_113-Camera18-rep21,squats,8,half-profile,L,61,113.83,1.01,True,1.0,False,False,0.51,False,16.3,True,0.0,False,1.21,True,89.45,True,24.38,refuse,facing
+PM_113-Camera17-rep22,squats,8,half-profile,L,51,105.75,0.82,True,1.0,False,False,0.44,False,28.4,True,0.0,False,0.98,True,99.73,True,6.02,refuse,facing
+PM_113-Camera18-rep22,squats,8,half-profile,L,51,105.75,1.09,True,1.0,False,False,0.55,False,18.4,True,0.0,False,1.28,True,89.38,True,16.37,refuse,facing
+PM_118-Camera17-rep1,squats,9,front,L,51,67.6,1.11,True,1.0,False,False,0.55,False,3.7,True,0.0,False,0.97,True,35.27,True,32.33,refuse,facing
+PM_118-Camera18-rep1,squats,9,side,L,51,67.6,0.26,False,1.0,False,False,0.06,True,14.8,True,0.0,False,1.04,True,65.43,True,2.17,refuse,legs_apart
+PM_118-Camera17-rep2,squats,9,front,L,38,70.14,1.14,True,1.0,False,False,0.56,False,5.1,True,0.0,False,0.96,True,36.04,True,34.1,refuse,facing
+PM_118-Camera18-rep2,squats,9,side,L,38,70.14,0.25,False,1.0,False,False,0.06,True,17.4,True,0.0,False,1.04,True,70.12,True,0.02,refuse,legs_apart
+PM_118-Camera17-rep3,squats,9,front,L,43,75.16,1.1,True,1.0,False,False,0.54,False,5.0,True,0.0,False,0.96,True,30.48,True,44.68,refuse,facing
+PM_118-Camera18-rep3,squats,9,side,L,43,75.16,0.25,False,1.0,False,False,0.06,True,12.8,True,0.0,False,1.03,True,78.56,True,3.4,refuse,legs_apart
+PM_118-Camera17-rep4,squats,9,front,L,43,76.49,1.09,True,1.0,False,False,0.54,False,4.7,True,0.0,False,0.95,True,30.02,True,46.47,refuse,facing
+PM_118-Camera18-rep4,squats,9,side,L,43,76.49,0.26,False,1.0,False,False,0.06,True,14.0,True,0.0,False,1.02,True,79.12,True,2.63,refuse,legs_apart
+PM_118-Camera17-rep5,squats,9,front,L,43,75.33,1.08,True,1.0,False,False,0.54,False,4.9,True,0.0,False,0.96,True,28.81,True,46.52,refuse,facing
+PM_118-Camera18-rep5,squats,9,side,L,43,75.33,0.25,False,1.0,False,False,0.07,True,10.8,True,0.0,False,1.01,True,78.98,True,3.65,refuse,legs_apart
+PM_118-Camera17-rep6,squats,9,front,L,43,79.34,1.07,True,1.0,False,False,0.53,False,4.9,True,0.0,False,0.95,True,31.82,True,47.52,refuse,facing
+PM_118-Camera18-rep6,squats,9,side,L,43,79.34,0.26,False,1.0,False,False,0.05,True,14.1,True,0.0,False,1.02,True,85.36,True,6.02,refuse,legs_apart
+PM_118-Camera17-rep7,squats,9,front,L,33,102.92,1.17,True,1.0,False,False,0.59,False,7.6,True,0.0,False,0.93,True,30.82,True,72.1,refuse,facing
+PM_118-Camera18-rep7,squats,9,side,L,33,102.92,0.18,False,1.0,False,False,0.05,True,15.0,True,0.0,False,1.03,True,105.61,True,2.69,refuse,legs_apart
+PM_118-Camera17-rep8,squats,9,front,L,38,99.53,1.12,True,1.0,False,False,0.57,False,7.4,True,0.0,False,0.91,True,34.05,True,65.48,refuse,facing
+PM_118-Camera18-rep8,squats,9,side,L,38,99.53,0.2,False,1.0,False,False,0.05,True,18.9,True,0.0,False,1.03,True,102.66,True,3.13,refuse,legs_apart
+PM_118-Camera17-rep9,squats,9,front,L,33,92.77,1.14,True,1.0,False,False,0.58,False,6.8,True,0.0,False,0.93,True,32.51,True,60.26,refuse,facing
+PM_118-Camera18-rep9,squats,9,side,L,33,92.77,0.28,False,1.0,False,False,0.06,True,14.6,True,0.0,False,1.03,True,91.18,True,1.59,refuse,legs_apart
+PM_118-Camera17-rep10,squats,9,front,L,35,102.75,1.14,True,1.0,False,False,0.57,False,7.2,True,0.0,False,0.92,True,38.47,True,64.28,refuse,facing
+PM_118-Camera18-rep10,squats,9,side,L,35,102.75,0.24,False,1.0,False,False,0.07,True,19.6,True,0.0,False,1.05,True,101.6,True,1.15,refuse,legs_apart
+PM_118-Camera17-rep11,squats,9,front,L,33,99.19,1.14,True,1.0,False,False,0.56,False,7.7,True,0.0,False,0.93,True,30.63,True,68.56,refuse,facing
+PM_118-Camera18-rep11,squats,9,side,L,33,99.19,0.41,True,1.0,False,False,0.07,True,15.0,True,0.0,False,1.06,True,99.54,True,0.35,measure,
+PM_118-Camera17-rep12,squats,9,half-profile,L,43,82.75,0.66,True,1.0,False,False,0.35,False,8.8,True,0.0,False,0.99,True,77.59,True,5.16,refuse,facing
+PM_118-Camera18-rep12,squats,9,half-profile,L,43,82.75,0.9,True,1.0,False,False,0.46,False,4.4,True,0.0,False,1.07,True,46.17,True,36.58,refuse,facing
+PM_118-Camera17-rep13,squats,9,half-profile,L,48,74.2,0.66,True,1.0,False,False,0.36,False,9.4,True,0.0,False,0.99,True,74.35,True,0.15,refuse,facing
+PM_118-Camera18-rep13,squats,9,half-profile,L,48,74.2,0.91,True,1.0,False,False,0.45,False,4.9,True,0.0,False,1.08,True,37.73,True,36.47,refuse,facing
+PM_118-Camera17-rep14,squats,9,half-profile,L,36,59.59,0.66,True,1.0,False,False,0.38,False,20.0,True,0.0,False,1.02,True,60.05,True,0.46,refuse,facing
+PM_118-Camera18-rep14,squats,9,half-profile,L,36,59.59,0.92,True,1.0,False,False,0.46,False,8.0,True,0.0,False,1.11,True,35.81,True,23.78,refuse,facing
+PM_118-Camera17-rep15,squats,9,half-profile,L,36,69.08,0.65,True,1.0,False,False,0.38,False,15.3,True,0.0,False,1.01,True,67.25,True,1.83,refuse,facing
+PM_118-Camera18-rep15,squats,9,half-profile,L,36,69.08,0.92,True,1.0,False,False,0.47,False,5.2,True,0.0,False,1.12,True,44.88,True,24.2,refuse,facing
+PM_118-Camera17-rep16,squats,9,half-profile,L,45,72.93,0.65,True,1.0,False,False,0.37,False,6.5,True,0.0,False,1.0,True,68.63,True,4.3,refuse,facing
+PM_118-Camera18-rep16,squats,9,half-profile,L,45,72.93,0.9,True,1.0,False,False,0.45,False,4.0,True,0.0,False,1.08,True,46.98,True,25.95,refuse,facing
+PM_118-Camera17-rep17,squats,9,half-profile,L,40,73.91,0.67,True,1.0,False,False,0.37,False,11.4,True,0.0,False,1.0,True,71.22,True,2.69,refuse,facing
+PM_118-Camera18-rep17,squats,9,half-profile,L,40,73.91,0.91,True,1.0,False,False,0.45,False,5.1,True,0.0,False,1.1,True,50.07,True,23.84,refuse,facing
+PM_118-Camera17-rep18,squats,9,half-profile,L,35,79.5,0.67,True,1.0,False,False,0.38,False,15.3,True,0.0,False,1.03,True,70.93,True,8.57,refuse,facing
+PM_118-Camera18-rep18,squats,9,half-profile,L,35,79.5,0.93,True,1.0,False,False,0.46,False,5.6,True,0.0,False,1.15,True,56.43,True,23.07,refuse,facing
+PM_118-Camera17-rep19,squats,9,half-profile,L,33,89.14,0.66,True,1.0,False,False,0.37,False,9.9,True,0.0,False,0.99,True,88.32,True,0.82,refuse,facing
+PM_118-Camera18-rep19,squats,9,half-profile,L,33,89.14,0.89,True,1.0,False,False,0.44,False,4.8,True,0.0,False,1.04,True,64.69,True,24.45,refuse,facing
+PM_118-Camera17-rep20,squats,9,half-profile,L,33,86.62,0.65,True,1.0,False,False,0.37,False,6.3,True,0.0,False,0.98,True,84.27,True,2.35,refuse,facing
+PM_118-Camera18-rep20,squats,9,half-profile,L,33,86.62,0.89,True,1.0,False,False,0.45,False,5.1,True,0.0,False,1.02,True,57.88,True,28.74,refuse,facing
+PM_118-Camera17-rep21,squats,9,half-profile,L,35,93.54,0.65,True,1.0,False,False,0.37,False,6.4,True,0.0,False,0.97,True,84.94,True,8.6,refuse,facing
+PM_118-Camera18-rep21,squats,9,half-profile,L,35,93.54,0.84,True,1.0,False,False,0.43,False,5.0,True,0.0,False,1.01,True,64.59,True,28.95,refuse,facing
+PM_118-Camera17-rep22,squats,9,half-profile,L,38,97.04,0.66,True,1.0,False,False,0.37,False,7.4,True,0.0,False,0.96,True,95.19,True,1.85,refuse,facing
+PM_118-Camera18-rep22,squats,9,half-profile,L,38,97.04,0.85,True,1.0,False,False,0.46,False,4.6,True,0.0,False,1.04,True,67.93,True,29.11,refuse,facing
+PM_118-Camera17-rep23,squats,9,half-profile,L,28,97.78,0.65,True,1.0,False,False,0.36,False,21.0,True,0.0,False,1.01,True,94.32,True,3.46,refuse,facing
+PM_118-Camera18-rep23,squats,9,half-profile,L,28,97.78,0.92,True,1.0,False,False,0.49,False,9.9,True,0.0,False,1.13,True,68.94,True,28.84,refuse,facing
+PM_126-Camera17-rep1,squats,7,front,L,56,53.95,1.19,True,1.0,False,False,0.57,False,5.3,True,0.0,False,0.94,True,26.48,True,27.47,refuse,facing
+PM_126-Camera18-rep1,squats,7,side,L,56,53.95,0.38,True,1.0,False,False,0.14,True,14.1,True,0.0,False,1.07,True,56.46,True,2.51,measure,
+PM_126-Camera17-rep2,squats,7,front,L,66,58.91,1.16,True,1.0,False,False,0.57,False,4.9,True,0.0,False,0.92,True,26.43,True,32.48,refuse,facing
+PM_126-Camera18-rep2,squats,7,side,L,66,58.91,0.42,True,1.0,False,False,0.15,True,15.7,True,0.0,False,1.07,True,61.26,True,2.35,measure,
+PM_126-Camera17-rep3,squats,7,front,L,61,55.5,1.17,True,1.0,False,False,0.58,False,5.5,True,0.0,False,0.92,True,22.26,True,33.24,refuse,facing
+PM_126-Camera18-rep3,squats,7,side,L,61,55.5,0.39,True,1.0,False,False,0.14,True,14.6,True,0.0,False,1.07,True,56.28,True,0.78,measure,
+PM_126-Camera17-rep4,squats,7,front,L,61,61.26,1.18,True,1.0,False,False,0.59,False,5.2,True,0.0,False,0.91,True,22.3,True,38.96,refuse,facing
+PM_126-Camera18-rep4,squats,7,side,L,61,61.26,0.38,True,1.0,False,False,0.12,True,12.8,True,0.0,False,1.08,True,63.3,True,2.04,measure,
+PM_126-Camera17-rep5,squats,7,front,L,61,64.69,1.16,True,1.0,False,False,0.58,False,5.2,True,0.0,False,0.9,True,21.39,True,43.3,refuse,facing
+PM_126-Camera18-rep5,squats,7,side,L,61,64.69,0.37,True,1.0,False,False,0.12,True,16.6,True,0.0,False,1.06,True,66.54,True,1.85,measure,
+PM_126-Camera17-rep6,squats,7,front,L,48,83.86,1.11,True,1.0,False,False,0.56,False,5.0,True,0.0,False,0.88,True,5.96,False,77.9,refuse,facing|moved
+PM_126-Camera18-rep6,squats,7,side,L,48,83.86,0.38,True,1.0,False,False,0.12,True,15.0,True,0.0,False,1.04,True,87.5,True,3.64,measure,
+PM_126-Camera17-rep7,squats,7,front,L,58,110.65,1.14,True,1.0,False,False,0.55,False,6.4,True,0.0,False,0.89,True,56.48,True,54.17,refuse,facing
+PM_126-Camera18-rep7,squats,7,side,L,58,110.65,0.38,True,1.0,False,False,0.14,True,18.8,True,0.0,False,1.04,True,112.87,True,2.22,measure,
+PM_126-Camera17-rep8,squats,7,front,R,48,91.22,1.13,True,1.0,False,False,0.58,False,5.9,True,0.0,False,0.95,True,4.54,False,86.68,refuse,facing|moved
+PM_126-Camera18-rep8,squats,7,side,R,48,91.22,0.37,True,1.0,False,False,0.14,True,20.4,True,0.0,False,0.91,True,94.18,True,2.96,measure,
+PM_126-Camera17-rep9,squats,7,front,L,46,99.41,1.11,True,1.0,False,False,0.58,False,7.5,True,0.0,False,0.9,True,15.22,True,84.19,refuse,facing
+PM_126-Camera18-rep9,squats,7,side,L,46,99.41,0.35,True,1.0,False,False,0.14,True,21.4,True,0.0,False,1.02,True,102.37,True,2.96,measure,
+PM_126-Camera17-rep10,squats,7,front,L,51,123.1,1.13,True,1.0,False,False,0.58,False,7.3,True,0.0,False,1.01,True,102.81,True,20.29,refuse,facing
+PM_126-Camera18-rep10,squats,7,side,L,51,123.1,0.37,True,1.0,False,False,0.18,True,25.6,True,0.0,False,1.07,True,122.36,True,0.74,measure,
+PM_126-Camera17-rep11,squats,7,half-profile,R,56,65.31,0.67,True,1.0,False,False,0.35,False,14.1,True,0.0,False,1.05,True,57.36,True,7.95,refuse,facing
+PM_126-Camera18-rep11,squats,7,half-profile,R,56,65.31,1.02,True,1.0,False,False,0.49,False,6.1,True,0.0,False,0.97,True,54.15,True,11.16,refuse,facing
+PM_126-Camera17-rep12,squats,7,half-profile,R,66,61.17,0.67,True,1.0,False,False,0.35,False,8.2,True,0.0,False,1.03,True,56.21,True,4.96,refuse,facing
+PM_126-Camera18-rep12,squats,7,half-profile,R,66,61.17,0.98,True,1.0,False,False,0.49,False,5.2,True,0.0,False,0.98,True,52.55,True,8.62,refuse,facing
+PM_126-Camera17-rep13,squats,7,half-profile,L,66,60.61,0.67,True,1.0,False,False,0.35,False,7.8,True,0.0,False,0.97,True,71.17,True,10.56,refuse,facing
+PM_126-Camera18-rep13,squats,7,half-profile,L,66,60.61,0.99,True,1.0,False,False,0.49,False,5.7,True,0.0,False,1.05,True,20.19,True,40.42,refuse,facing
+PM_126-Camera17-rep14,squats,7,half-profile,R,66,54.71,0.68,True,1.0,False,False,0.36,False,3.7,True,0.0,False,1.04,True,52.98,True,1.73,refuse,facing
+PM_126-Camera18-rep14,squats,7,half-profile,R,66,54.71,0.97,True,1.0,False,False,0.49,False,4.4,True,0.0,False,0.98,True,49.18,True,5.53,refuse,facing
+PM_126-Camera17-rep15,squats,7,half-profile,R,61,58.33,0.66,True,1.0,False,False,0.36,False,4.0,True,0.0,False,1.05,True,55.37,True,2.96,refuse,facing
+PM_126-Camera18-rep15,squats,7,half-profile,R,61,58.33,0.95,True,1.0,False,False,0.48,False,4.8,True,0.0,False,0.96,True,50.71,True,7.62,refuse,facing
+PM_126-Camera17-rep16,squats,7,half-profile,L,51,97.95,0.66,True,1.0,False,False,0.36,False,10.1,True,0.0,False,0.98,True,84.87,True,13.08,refuse,facing
+PM_126-Camera18-rep16,squats,7,half-profile,L,51,97.95,0.95,True,1.0,False,False,0.49,False,5.5,True,0.0,False,1.06,True,54.15,True,43.8,refuse,facing
+PM_126-Camera17-rep17,squats,7,half-profile,L,56,99.8,0.63,True,1.0,False,False,0.35,False,14.8,True,0.0,False,0.95,True,88.05,True,11.75,refuse,facing
+PM_126-Camera18-rep17,squats,7,half-profile,L,56,99.8,0.95,True,1.0,False,False,0.5,False,6.0,True,0.0,False,1.1,True,48.99,True,50.81,refuse,facing
+PM_126-Camera17-rep18,squats,7,half-profile,L,51,85.61,0.62,True,1.0,False,False,0.34,False,4.9,True,0.0,False,0.96,True,74.63,True,10.98,refuse,facing
+PM_126-Camera18-rep18,squats,7,half-profile,L,51,85.61,0.92,True,1.0,False,False,0.5,False,4.0,True,0.0,False,1.05,True,45.75,True,39.86,refuse,facing
+PM_126-Camera17-rep19,squats,7,half-profile,L,56,93.99,0.63,True,1.0,False,False,0.33,False,7.9,True,0.0,False,0.96,True,78.95,True,15.04,refuse,facing
+PM_126-Camera18-rep19,squats,7,half-profile,L,56,93.99,0.93,True,1.0,False,False,0.51,False,4.7,True,0.0,False,1.06,True,50.99,True,43.0,refuse,facing
+PM_126-Camera17-rep20,squats,7,half-profile,L,61,101.05,0.63,True,1.0,False,False,0.35,False,16.7,True,0.0,False,0.96,True,87.29,True,13.76,refuse,facing
+PM_126-Camera18-rep20,squats,7,half-profile,L,61,101.05,0.92,True,1.0,False,False,0.51,False,9.1,True,0.0,False,1.07,True,63.48,True,37.57,refuse,facing

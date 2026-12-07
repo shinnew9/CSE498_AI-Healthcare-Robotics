@@ -19,7 +19,7 @@
  * Bump CACHE whenever the shell changes. The old cache is deleted on activate,
  * so a stale version cannot survive a deploy.
  */
-const CACHE = "telerom-v16";
+const CACHE = "telerom-v34";
 
 /* The shell: enough to open the app offline. The model and the sample clips are
    deliberately NOT here -- precaching 9 MB on first visit would make the first

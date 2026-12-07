@@ -1,0 +1,431 @@
+% CSE498-Project-Report-Shin
+% Upload this folder (main.tex + figures/) to Overleaf and compile with pdfLaTeX.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\dg}{\ensuremath{^\circ}}
+
+\title{\textbf{teleROM: Measuring a Knee's Range of Motion from a Home Video}}
+\author{Yoojin Shin\\[2pt]
+  \small CSE 498 $\cdot$ AI, Healthcare and Robotics $\cdot$ Lehigh University}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small GitHub (code, data and the 8 pilot videos, face covered):\\
+\url{https://github.com/shinnew9/CSE498_AI-Healthcare-Robotics/tree/main/Project_teleROM}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{What teleROM is}
+
+\paragraph{What it is.} teleROM is a phone app for people in rehabilitation after knee surgery. The patient
+films the knee at home; the app measures how far it bends, and tells both the patient
+and the clinician whether that angle can be trusted, so that the clinician can decide
+on the next step of care.
+
+\paragraph{Why measure at home.} After knee surgery, recovery is judged by how far the knee can bend. Usually, the
+patient has to visit a hospital, where a clinician measures it. But a patient who can
+barely bend the knee feels pain with every step, so even the trip to the hospital is
+hard, and some patients live far from one. teleROM lets the patient film the knee at
+home instead, and call the clinician from home to be assessed remotely.
+
+\paragraph{Why precision matters.} A reading taken at home, with no clinician in the room, has to be as precise as one
+taken in the clinic. Even a small error in the angle could lead the clinician to a
+wrong decision. So teleROM is built to measure the knee angle from the camera as
+accurately as possible, and to make sure the number is safe to use for both patients
+and clinicians. In short, the goal is a knee angle that a patient can film at home
+and a clinician can trust.
+
+Each measurement goes through three steps:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.3\linewidth}L@{}}
+\toprule
+\textbf{Step} & \textbf{What happens}\\
+\midrule
+1 $\cdot$ The patient films the knee & At home, the patient sits sideways to the phone,
+  so the camera sees the leg from the side, and bends the knee a few times (5 times),
+  while someone holds the phone.\\
+2 $\cdot$ The app checks the video, then measures & The app gives the knee angle only
+  if the video was filmed well. If not, it gives no number and guides the patient
+  to film again.\\
+3 $\cdot$ The clinician sees the angle & In a call from the app, the clinician sees
+  each angle live, with a note on whether it can be trusted.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{What I contributed.} MediaPipe finds the joints; I built the part that
+decides whether the angle from them can be trusted, using only the joints themselves,
+and checked it against motion capture.
+\begin{itemize}
+  \item I found the failure that matters: a front view, or a video with the upper body
+  cut off, gives a wrong angle that still looks normal.
+  \item Seven checks judge a video from the joints alone, with no extra model
+  (Section~\ref{sec:f2}).
+  \item I scored the angle against motion capture on lab videos, and added the check
+  that now refuses front views (E2, E3).
+  \item The measurement shows how far its own repetitions agree, and says this is not
+  the true angle (Section~\ref{sec:method}).
+  \item History tests whether a week's change is more than the variation between takes
+  (Section~\ref{sec:f4}).
+  \item The checks become one live instruction while filming, and a ``do not read the
+  angle'' note on the clinician's screen.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{How it was developed}
+
+teleROM is one web page on the patient's phone, plus a small server in the middle.
+It works offline, and the video is never uploaded.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\linewidth]{fig1_system.png}
+  \caption{How teleROM is built: five steps on the phone, the server in the middle,
+  the clinician.}
+  \label{fig:system}
+\end{figure}
+
+\paragraph{On the phone.} The page runs the pose model in the phone's browser. The
+patient names the knee, then films it or picks a video already filmed. The model finds
+the hip, knee and ankle in each frame. The filming guide (F1) says what to fix, live.
+After filming, seven checks run (F2), and the angle is given only if all pass. Every
+take goes into History (F4).
+
+\paragraph{The server, in the middle.} It knows who is who (sign-up and log-in), pairs
+each patient with their clinician, rings the clinician when the patient calls, and
+stores every angle and joint position as the patient's record. Numbers go through the
+server. Video goes phone to phone, only during a call, and is never stored.
+
+\paragraph{Two models only.} MediaPipe, the app's model, runs on the phone and is the
+one tested. Keypoint R-CNN, the comparison, ran the lab videos first.
+
+\paragraph{How the work went.} The app was built and tested in rounds. Each round
+filmed or replayed videos, found where the app gave a wrong or unsafe answer, and
+changed the app:
+\begin{enumerate}
+  \item \emph{Home videos first.} Eight home videos, filmed side-on in the kind of room
+  where patients would film themselves, showed the main failure: with the upper body
+  cut off, the model guesses the hip halfway down the thigh, and the angle looks
+  believable but is wrong. The checks were built against it.
+  \item \emph{Lab videos next.} REHAB24-6 gave an answer key (motion capture), so the
+  angle could be scored. It showed that from the front the angle is far off but looks
+  normal, and that the first checks let front views through. A 7th check was added.
+  \item \emph{Feedback last.} A roommate pointed out that only one knee matters after
+  surgery. The patient now names the knee first, and the app follows only that leg.
+\end{enumerate}
+
+\subsection{Method: how the angle is measured}
+\label{sec:method}
+
+The app works on the picture only: each joint is a point $(x,y)$ in the frame, in
+pixels. Everything below is what the app computes, in order.
+
+\paragraph{Knee angle in one frame.} Take the hip $H$, knee $K$ and ankle $A$ of the
+leg the patient named. The thigh points from the knee to the hip, $\mathbf{u}=H-K$,
+and the lower leg from the knee to the ankle, $\mathbf{v}=A-K$. The knee angle is how
+far the leg is from straight:
+\begin{equation}
+  \theta \;=\; 180\dg \;-\; \arccos\!\left(
+    \frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}
+  \right),
+  \label{eq:angle}
+\end{equation}
+so $\theta = 0\dg$ is a straight leg and a larger $\theta$ is a more bent knee.
+
+\paragraph{Smoothing.} A pose model jumps a little from frame to frame. Each angle is
+replaced by the middle value of itself and its two neighbours on each side (a
+five-frame median), $\tilde\theta_t = \operatorname{median}(\theta_{t-2},\dots,\theta_{t+2})$.
+
+\paragraph{Range of motion.} The range is the most bent angle minus the straightest
+one. To keep a single bad frame from setting either end, the app uses the 95th and
+5th percentiles of the smoothed angles instead of the maximum and minimum:
+\begin{equation}
+  \mathrm{ROM} \;=\; P_{95}(\tilde\theta) \;-\; P_{5}(\tilde\theta).
+  \label{eq:rom}
+\end{equation}
+This is why the result screen says the range ``leaves out brief extremes''.
+
+\paragraph{Repetitions.} One repetition is one bend and back. The app finds each
+repetition's far end (its most bent point, or its straightest point when the patient
+rests with the knee bent) as a peak of $\tilde\theta$ that stands out by at least
+$\max(8\dg,\;0.35\cdot\mathrm{ROM})$.
+
+\paragraph{How much the repetitions agree.} If the far ends are
+$\theta_1,\dots,\theta_R$, the app reports how much they vary as their standard
+deviation:
+\begin{equation}
+  s \;=\; \sqrt{\frac{1}{R}\sum_{r=1}^{R}\left(\theta_r-\bar\theta\right)^2},
+  \qquad \bar\theta=\frac{1}{R}\sum_{r=1}^{R}\theta_r .
+  \label{eq:spread}
+\end{equation}
+This is the ``varies by about'' figure on the result screen. It is the only
+uncertainty the app measures by itself: it says the repetitions agree with one
+another, not that the angle is the true angle.
+
+% ---------------------------------------------------------------------------
+\section{Features}
+
+Every screenshot below is from the working app, run on the example recordings.
+History pictures use example data, not a real patient.
+
+\subsection{Sign-up, and who sees what}
+
+Patient and clinician each sign up once and get their own Home. The patient's Home has
+three ways in: measure on their own, call their clinician, or look back at History.
+The clinician's Home lists their own patients; each row shows the latest angle and the
+typical angle this week. From the second week on, History says whether a change is
+real or just normal variation. A switch says when a call may ring. A clinic code links
+the two: the clinician gives it once, the patient types it once, and a clinician can
+open only their own patients.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_roles.png}
+  \caption{Sign-up, the patient's Home, the clinician's Home, and one patient opened.}
+  \label{fig:roles}
+\end{figure}
+
+\subsection{F1 $\cdot$ Filming guide}
+
+While filming, the app says what is wrong and how to fix it. First, the patient names
+the knee: only one knee is followed after surgery, and the phone tracks the leg nearer
+to it well and the far one badly. Then, frame by frame, the app checks the picture and
+shows one instruction at a time. Hip, knee and ankle are marked green inside the
+picture, amber at the edge, red outside it; ``no angle'' means it cannot be measured.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_filming_guide.png}
+  \caption{Name the knee; good position; legs overlapping; upper body cut off; a joint
+  out of the picture.}
+  \label{fig:f1}
+\end{figure}
+
+\subsection{F2 $\cdot$ Trusted angle}\label{sec:f2}
+
+After filming, the app runs seven checks on the recording. It gives the angle only if
+all seven pass:
+\begin{enumerate}[itemsep=0pt]
+  \item The upper body was in the picture.
+  \item The leg is in proportion.
+  \item You were side-on to the camera.
+  \item Your two legs stayed apart.
+  \item The knee moved enough to measure.
+  \item There was more than one repetition.
+  \item Hip, knee and ankle stayed in frame.
+\end{enumerate}
+
+A side view is measured: range of motion, the straightest and most bent angles, and
+the straightest angle in each repetition (Section~\ref{sec:method}). A front view is refused,
+because the lower leg looks twice as long as the thigh, so the leg is pointing at the
+camera. A close-up is refused, because with the upper body cut off the app would have
+to guess where the hip is. A hip found in the wrong place can still pass every check,
+so the app also shows the straightest and most bent frames for a person to look over.
+
+Where the seven come from: the first version had four checks. Three stayed, one was
+dropped and three were added. The check for facing the camera came from testing them
+(E3).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig4_trusted_angle.png}
+  \caption{A side view measured, with all seven checks passed; a front view and a
+  close-up refused.}
+  \label{fig:f2}
+\end{figure}
+
+\subsection{F3 $\cdot$ Clinician call}
+
+In a live call, the clinician sees the angle and whether to trust it. The patient
+starts the call: they name the knee, press Call, and only their own clinician's phone
+rings. The patient's phone does the measuring. It sends only the joint positions, the
+angle and whether to trust it to the server, which saves them in the patient's record.
+The video goes straight from phone to phone and is never saved. If the framing goes
+wrong, the clinician's screen says not to read the angle, and why.
+
+Alone or in a call, every take lands in the same record. The measuring is the same both
+ways: a call uses the same pose model and the same checks, and only adds the video link
+to the clinician.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{fig5_clinician_call.png}
+  \caption{The patient's phone in the call; the clinician's phone rings; the
+  clinician's screen when the angle can be trusted, and when it cannot.}
+  \label{fig:f3}
+\end{figure}
+
+\subsection{F4 $\cdot$ History}\label{sec:f4}
+
+History keeps every take, and checks whether each change is real. It compares this
+week's typical angle with last week's, and says whether the change is bigger than the
+normal variation between takes. The patient can pick the last four weeks or all of
+them; a dot is one take, and the line joins each week's typical angle. Every take goes
+into one list, whether it was measured alone or in a call, labelled On your own or
+With clinician. Takes the app refused are kept too.
+
+\paragraph{Real change or just variation.} For week $w$, let $n_w$ be the number of
+takes, $m_w$ the middle (median) range of motion of those takes, and $s_w$ how much
+they vary (their standard deviation; with a single take, that take's own repetition
+spread $s$ from Eq.~\ref{eq:spread}). Between last week $a$ and this week $b$ the
+change is $\Delta = m_b - m_a$. The app counts it as more than the normal variation
+only if
+\begin{equation}
+  |\Delta| \;>\; T, \qquad
+  T \;=\; 2\sqrt{\frac{s_a^{2}}{n_a}+\frac{s_b^{2}}{n_b}} .
+  \label{eq:change}
+\end{equation}
+$T$ shrinks as a week has more takes, which is why the screen says ``more takes each
+week make smaller changes visible''. Neither week is checked against a goniometer, so
+passing this test says the weeks differ by more than the takes vary, not that the knee
+has truly gained that much.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig6_history.png}
+  \caption{Real change or just variation; the chart over weeks; each week, newest
+  first; every record in one list (example data).}
+  \label{fig:f4}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Testing}
+
+Five experiments, one question for each feature. Filming from the side works, a new
+check now refuses the front view, and the rest is still to test.
+
+\paragraph{The data.} REHAB24-6 is a public dataset of rehab exercises: 18 lab videos
+of squats and lunges, 368 repetitions, each filmed by two ordinary cameras at the same
+moment. OptiTrack, 16 ceiling cameras tracking markers on the suit, gives the true knee
+angle: the answer key. The person turns between repetitions, so 185 repetitions are seen
+from the front and the side at once, and 183 from two half-profiles. Each view's angle
+is compared with the answer key for the same repetition. My 8 home phone videos are used only in E1; they have no answer
+key, so no angle from them is called right or wrong.
+
+\paragraph{What ``off'' means.} In each repetition, the video gives a range: most bent
+minus straightest (Eq.~\ref{eq:rom}). Motion capture gives the true range. ``Off'' is
+the gap between the two,
+\begin{equation}
+  e \;=\; \left|\,\mathrm{ROM}_{\text{video}} - \mathrm{ROM}_{\text{motion capture}}\,\right| .
+  \label{eq:err}
+\end{equation}
+A reading shifted as a whole, $10$--$90\dg$ read as $20$--$100\dg$, still counts as
+$0\dg$ off. Measured twice with a goniometer, the same knee usually reads about $5\dg$
+apart, so within $5\dg$ is as good as a goniometer. The front is tested because from the
+front the angle is far off but looks normal, and people at home often film from the
+front.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.17\linewidth}p{0.3\linewidth}L@{}}
+\toprule
+\textbf{Feature} & \textbf{Experiment} & \textbf{Result}\\
+\midrule
+F1 $\cdot$ Filming guide & E1 $\cdot$ Can the app capture the whole leg? &
+  Turned out right. On my home video, MediaPipe found the hip in every frame;
+  Keypoint R-CNN, the comparison, found it in only 7 of every 100 frames. With no answer
+  key, this shows only that a joint was found.\\
+F2 $\cdot$ Trusted angle & E2 $\cdot$ Is the angle correctly measured? &
+  Turned out right. From the side the angle is right, typically $3.7\dg$ off. From a
+  half-profile it is $10.6\dg$ off; from the front $43.1\dg$ off, and the number still
+  looks normal. Held again with MediaPipe, the app's model.\\
+F2 $\cdot$ Trusted angle & E3 $\cdot$ Does the app refuse the bad clips? &
+  Turned out wrong, then fixed. The checks let front views through, and refused some
+  good squats. A 7th check, do the two hips overlap, now refuses the front: before, most
+  angles the app gave were more than $5\dg$ off; now most are within $5\dg$.\\
+F3 $\cdot$ Clinician call & E4 $\cdot$ Does the clinician see what the patient sees? &
+  Not tested yet. Works between two browser windows on one computer, with a recorded
+  video as the camera.\\
+F4 $\cdot$ History & E5 $\cdot$ How much change is real progress? & Not tested yet.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{The 7th check.} From the side, one hip hides behind the other; from the
+front, they sit apart. If the gap is wide next to the thigh, the app gives no angle.
+From the side, angles are measured as before and mostly close, though some good squats
+are still refused, because both legs sit in one place. From a half-profile, only the
+views nearest to side-on are measured. From the front, none are measured, and the app
+asks the patient to turn sideways.
+
+\paragraph{Found while testing.} The leg nearer the phone is tracked well, the far one
+badly. So the patient now names the knee and sits with it nearer the phone. The 7th
+check is not proven yet: its cut-off was set on the same lab clips it was tested on.
+On my home videos it let every well-framed side view through, but told one close-up,
+hip cut off, to turn sideways.
+
+% ---------------------------------------------------------------------------
+\section{Feedback}
+
+Each row is one person's feedback on the app, in their own words where possible, and
+what it changed.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.03\linewidth}p{0.15\linewidth}LL@{}}
+\toprule
+\textbf{\#} & \textbf{Who, when} & \textbf{What they said} & \textbf{What it changed}\\
+\midrule
+1 & Roommate, 2026-12-07 &
+  The idea is good, but the system needs improvement. An error range of $5\dg$ to
+  $15\dg$ is too large to be useful. The angle on self-filmed home videos has no
+  ground truth, so nobody can tell it is right without a goniometer. On some videos
+  the app cannot even find the hip, knee and ankle. After knee surgery only one knee
+  matters, so the app must follow that leg, especially when the legs overlap. &
+  MediaPipe, the app's own model, was tested on the lab videos against motion capture
+  for the first time. Every home video was checked for frames where the hip, knee or
+  ankle is missed. The patient now names the knee first; the app measures only that
+  leg, asks the patient to sit with it nearer the phone, and warns if the other leg
+  moved more.\\
+\addlinespace
+2 & [Name, date] & [What they said] & [What it changed]\\
+\addlinespace
+3 & [Name, date] & [What they said] & [What it changed]\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Limitations and next steps}
+
+The angle is right from the side, and the app refuses the front view; nothing yet
+checks the app's angle against a goniometer.
+
+\begin{itemize}
+  \item \textbf{Not checked against a goniometer.} The app says the repetitions agree
+  with one another, not that the angle is the true angle. Next, for all four features:
+  check the app's angle against a goniometer.
+  \item \textbf{F1.} E1 used only my home video, which has no answer key. Next: the
+  same test on the lab videos, against motion capture.
+  \item \textbf{F2.} The 7th check was set on the same lab clips it was tested on.
+  Next: test it on videos it was not set on. Close-ups with the upper body cut off are
+  refused, because the hip would be a guess.
+  \item \textbf{F3.} The call works between two browsers, with a recorded video as the
+  camera. Next: a clinician and a patient on two real phones.
+  \item \textbf{F4.} How much a week's change has to be before it counts as real is
+  not measured yet. Next: film one person doing the same exercise many times in a day,
+  and see how much the angle moves when the knee has not changed.
+\end{itemize}
+
+\end{document}

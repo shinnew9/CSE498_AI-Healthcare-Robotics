@@ -81,7 +81,7 @@ body{overscroll-behavior-y:none}
   padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top,0px));
   border-bottom:1px solid var(--line); background:var(--bg); z-index:20;
 }
-.appbar img.mark{width:24px; height:24px; border-radius:6px; flex:0 0 auto; display:block}
+.appbar .mark{width:26px; height:26px; flex:0 0 auto; display:block; color:var(--fg)}
 .appbar .abt{font-size:15.5px; font-weight:600; letter-spacing:-0.01em; flex:1 1 auto;
              min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 
@@ -117,6 +117,49 @@ header{display:flex; flex-direction:column; gap:4px; padding-bottom:16px; border
 .crumb button{padding:7px 13px; min-height:0; font-size:13.5px}
 
 .stage{display:flex; flex-direction:column; gap:16px}
+
+/* ---- opening screen and account ---- */
+.app{position:relative}
+.splash{position:absolute; inset:0; z-index:60; background:var(--bg); color:var(--fg);
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+        transition:opacity .35s ease}
+.splash.gone{opacity:0; pointer-events:none}
+.splashmark{width:132px; height:132px}
+.splashname{font-size:30px; letter-spacing:-0.02em; font-weight:500}
+.splashname b, .authname b{font-weight:700}
+.splashsub{color:var(--mute); font-size:14px}
+.authhead{display:flex; align-items:center; gap:14px; margin:0 0 10px}
+.authmark{width:64px; height:64px; flex:0 0 auto; color:var(--fg)}
+.authname{font-size:24px; letter-spacing:-0.02em; font-weight:500}
+.seg{display:flex; border:1px solid var(--line); border-radius:10px; padding:3px; gap:3px; background:var(--panel)}
+.seg button{flex:1 1 0; background:transparent; color:var(--mute); border:0; border-radius:7px;
+            padding:9px 6px; font-size:14.5px; min-height:0}
+.seg.knee{max-width:360px}
+.seg button.on{background:var(--bg); color:var(--fg); box-shadow:0 0 0 1px var(--line)}
+.fld{display:flex; flex-direction:column; gap:6px}
+#auth{display:flex; flex-direction:column; gap:16px; padding-top:18px}
+#authRoleBox{display:flex; flex-direction:column; gap:7px}
+.fldlbl{font-size:13px; font-weight:600; color:var(--mute); letter-spacing:.02em}
+.fld input{font:inherit; font-size:16px; padding:11px 12px; border-radius:10px;
+           border:1px solid var(--line); background:var(--panel); color:var(--fg)}
+.fld input:focus{outline:2px solid var(--fg); outline-offset:1px}
+.fldhint{color:var(--mute); font-size:13px; margin:-9px 0 0; line-height:1.4}
+.authgo{margin-top:4px}
+.pwwrap{position:relative; display:block}
+.pwwrap input{width:100%; box-sizing:border-box; padding-right:52px}
+.pweye{position:absolute; right:4px; top:50%; transform:translateY(-50%); background:transparent; border:0;
+       color:var(--mute); padding:8px; min-height:0; border-radius:8px; display:flex}
+.pweye:hover{color:var(--fg)}
+.pweye svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.codebox{display:flex; flex-direction:column; gap:12px; border:1px solid var(--line); border-radius:12px;
+         padding:14px; background:var(--panel)}
+.codebox .fld input.otp{font:600 24px var(--mono); letter-spacing:.4em; text-align:center; background:var(--bg)}
+.codeacts{display:flex; gap:8px; flex-wrap:wrap}
+.authgo{width:100%; padding:13px; font-size:16px}
+.who{display:flex; align-items:center; justify-content:space-between; gap:10px;
+     font-size:13.5px; color:var(--mute); margin-bottom:6px}
+.who b{color:var(--fg)}
+.linkbtn{padding:5px 11px; min-height:0; font-size:13px}
 [hidden]{display:none!important}
 
 /* ---- home ---- */
@@ -134,6 +177,10 @@ header{display:flex; flex-direction:column; gap:4px; padding-bottom:16px; border
 .card .cw{min-width:0}
 .card .ct{display:block; font-size:17px; font-weight:600; letter-spacing:-0.01em}
 .card .cd{display:block; font-size:14px; color:var(--mute); margin-top:3px}
+.excard{cursor:default}
+.excard:hover{border-color:var(--line)}
+.excard .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.excard .chip{padding:8px 14px; font-size:14px; border-radius:999px}
 
 .strip{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px;
        border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--line)}
@@ -177,6 +224,9 @@ header{display:flex; flex-direction:column; gap:4px; padding-bottom:16px; border
 .frame canvas{position:absolute; left:0; top:0; pointer-events:none}
 .frame .placeholder{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
        text-align:center; padding:24px; color:var(--mute); font-size:14px}
+/* The clinician's note when the picture is missing but the numbers are not. */
+.novid{margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
+       background:var(--panel); font-size:14px; line-height:1.45}
 
 /* ---- THE WARNING. On the picture, not under it.
    The previous build put one quiet line in a grey box below the video, and
@@ -302,6 +352,59 @@ button:focus-visible{outline:2px solid var(--fg); outline-offset:2px}
 .hist li.pick{cursor:pointer}
 .hist li.pick:hover{background:var(--panel)}
 .mono{font-family:var(--mono)}
+/* Calls between accounts: who the patient calls, and the ring on the clinician's side. */
+.clinwho{display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:11px;
+         padding:13px 15px; background:var(--panel); margin-bottom:14px}
+.clinwho .cw{flex:1; display:flex; flex-direction:column; gap:2px; min-width:0}
+.clinwho .sn{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute)}
+.clinwho b{font-size:17px}
+.clinwho .on{font-size:13px; color:var(--mute)}
+.clinwho .on.live{color:var(--ok)}
+.ringcard{border:1px solid var(--ok-line); border-radius:12px; padding:15px 16px; margin-bottom:14px;
+          background:var(--ok-bg)}
+.ringcard .ringwho{font-size:17px; margin-bottom:10px}
+.stage > .ringcard{position:sticky; top:8px; z-index:15}
+.askcard{border:1px solid var(--ok-line); border-radius:12px; padding:14px 16px; margin-bottom:16px;
+         background:var(--ok-bg); font-size:15px}
+.askcard .controls{margin-top:10px}
+.mute{color:var(--mute)}
+.availcard{display:flex; align-items:center; gap:14px; border:1px solid var(--line); border-radius:11px;
+           padding:14px 16px; background:var(--panel); margin-bottom:16px}
+.availcard .cw{flex:1; display:flex; flex-direction:column; gap:3px; min-width:0}
+.availcard .cw > span{font-size:13.5px; color:var(--mute)}
+.availcard.on{border-color:var(--ok-line); background:var(--ok-bg)}
+.availcard.on .cw > span{color:var(--ok)}
+.switch{position:relative; flex:0 0 52px; height:30px}
+.switch input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer; z-index:1}
+.switch span{position:absolute; inset:0; border-radius:15px; background:var(--line); transition:background .15s}
+.switch span::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+                    background:var(--bg); transition:transform .15s}
+.switch input:checked + span{background:var(--ok)}
+.switch input:checked + span::after{transform:translateX(22px)}
+.switch input:focus-visible + span{outline:2px solid var(--fg); outline-offset:2px}
+.hist .chg{display:block; margin-top:3px; font-size:12.5px}
+.hist .chg.up{color:var(--ok)}
+.hist .asked{display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em;
+             text-transform:uppercase; border:1px solid var(--ok-line); color:var(--ok); border-radius:5px;
+             padding:0 6px; margin-top:5px}
+.trend{border:1px solid var(--line); border-radius:10px; background:var(--panel); padding:10px}
+/* History, one card per week, newest on top. A <details>, so it opens and closes
+   with no script and a screen reader announces it as expandable. */
+.weeks{display:flex; flex-direction:column; gap:10px}
+.wk{border:1px solid var(--line); border-radius:10px; background:var(--bg); overflow:hidden}
+.wk summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:12px 14px}
+.wk summary::-webkit-details-marker{display:none}
+.wk .wl{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+.wk .wn{font-weight:600}
+.wk .wn::before{content:"\25B8"; display:inline-block; margin-right:8px; color:var(--mute); transition:transform .15s}
+.wk[open] .wn::before{transform:rotate(90deg)}
+.wk .wm{color:var(--mute); font-size:13px}
+.wk .wv{font-family:var(--mono); font-weight:600; font-size:20px; text-align:right; font-variant-numeric:tabular-nums}
+.wk .wv small{display:block; font:500 10.5px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--mute)}
+.wk .wv.none{color:var(--bad); font-size:13px}
+.wk[open] summary{border-bottom:1px solid var(--line); background:var(--panel)}
+.wk .hist{border:0; border-radius:0}
+.trend svg{display:block; width:100%; height:170px}
 .hist .src.call{background:var(--fg); color:var(--bg); border-color:var(--fg)}
 /* A file name is as long as someone's folder habits. One line, clipped. */
 .srcline{font-family:var(--mono); font-size:12px; color:var(--mute); margin:0 0 10px;
@@ -357,16 +460,49 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- The teleROM mark: a person on a chair straightening the knee; the shaded wedge is the
+       range the knee moves through. Drawn without the arm and with the head out of frame,
+       the way the pilot recordings were filmed. Same drawing as the app icons
+       (src/40_logo.py). -->
+  <symbol id="logoMark" viewBox="0 0 100 100">
+    <g transform="translate(1 -3)">
+      <path d="M38 44 L38 74 A30 30 0 0 1 23.00 69.98 Z" fill="#2fbd79" fill-opacity=".30"/>
+      <line x1="49" y1="50" x2="88" y2="50" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="52" y1="50" x2="52" y2="92" stroke="var(--mute)" stroke-width="4" stroke-linecap="round"/>
+      <line x1="38" y1="56" x2="38" y2="86" stroke="var(--mute)" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+      <line x1="80" y1="44" x2="85" y2="8" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <line x1="38" y1="44" x2="80" y2="44" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <polyline points="38,44 19.00,76.91 6.00,71.91" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="38" cy="44" r="8.5" fill="#2fbd79"/>
+    </g>
+  </symbol>
+</svg>
 <div class="app">
 
+<!-- The opening screen: the mark and the name while the app finds out whether a
+     clinic server is there and whether someone is already signed in. -->
+<div class="splash" id="splash">
+  <svg class="splashmark" aria-hidden="true"><use href="#logoMark"/></svg>
+  <div class="splashname">tele<b>ROM</b></div>
+  <div class="splashsub">Knee range of motion, from a home video</div>
+</div>
+
 <div class="appbar">
-  <img class="mark" src="./icon-192.png" alt="">
+  <svg class="mark" aria-hidden="true"><use href="#logoMark"/></svg>
   <span class="abt" id="pageTitle">Knee range of motion</span>
   <span class="pill" id="swPill" hidden><i></i><span id="swText">offline ready</span></span>
 </div>
 
 <div class="content" id="content">
 <div class="stage">
+<!-- A clinician who is available: a patient's call rings here, over whatever screen is open. -->
+<div class="ringcard" id="dRing" hidden>
+  <div class="ringwho"><b id="dRingName"></b> is calling</div>
+  <div class="controls"><button id="dPick">Answer</button>
+    <button class="ghost danger" id="dDecline">Decline</button></div>
+  <p class="note" id="dRingBusy" hidden style="margin:10px 0 0">Finish this call first. The other one keeps ringing.</p>
+</div>
 
 <!-- ================= HOME: the first screen =================
      The app's structure (2026-12-05): two ways to be measured -- on your own,
@@ -374,7 +510,71 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
      offers exactly those three things. The tab bar no longer offers "Measure"
      and "Call"; they are the two cards here. Feature numbers (F1-F4) belong to
      the slides, not to the patient's screen, so none appear here. -->
-<section id="home">
+<!-- ================= SIGN UP / LOG IN =================
+     2026-12-05. With the clinic's server, a patient or a clinician has an account:
+     name and password, the password kept on the server only as a salted hash. A
+     patient's records are filed under their account, so logging in on another phone
+     brings their History back, and only they and a clinician can read them. With no
+     server (the static copy) there is nothing to sign up to: the same screen keeps a
+     name and a role on this phone only. -->
+<section id="auth" hidden>
+  <div class="authhead">
+    <svg class="authmark" aria-hidden="true"><use href="#logoMark"/></svg>
+    <div><div class="authname">tele<b>ROM</b></div>
+    <div class="sub" style="margin:2px 0 0">Knee range of motion, from a home video</div></div>
+  </div>
+
+  <div class="seg" id="authMode" data-server hidden>
+    <button class="on" data-m="signup">Create account</button>
+    <button data-m="login">Log in</button>
+  </div>
+
+  <div id="authRoleBox">
+    <div class="fldlbl">I am a</div>
+    <div class="seg" id="authRole">
+      <button class="on" data-r="patient">Patient</button>
+      <button data-r="clinician">Clinician</button>
+    </div>
+  </div>
+
+  <label class="fld"><span class="fldlbl" id="authNameLbl">Name</span>
+    <input id="authName" autocomplete="username" maxlength="80" spellcheck="false"></label>
+  <label class="fld" id="authEmailBox" data-server hidden><span class="fldlbl">Email</span>
+    <input id="authEmail" type="email" autocomplete="email" maxlength="120" spellcheck="false"></label>
+  <label class="fld" data-server hidden><span class="fldlbl">Password</span>
+    <span class="pwwrap"><input id="authPw" type="password" autocomplete="new-password">
+      <button type="button" class="pweye" id="authPwEye" aria-label="Show password" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="eyeOpen"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="eyeShut" hidden><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+      </button></span></label>
+  <p class="fldhint" id="authHint" data-server hidden>At least 6 characters. We email you a code to finish signing up; after that you log in with your name or email and this password.</p>
+
+  <!-- Second step of signing up: the six-digit code mailed to the address above. -->
+  <div class="codebox" id="authCodeBox" hidden>
+    <p class="fldhint" style="margin:0" id="authCodeSent"></p>
+    <label class="fld"><span class="fldlbl">Code from the email</span>
+      <input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" class="otp"></label>
+    <div class="codeacts"><button class="ghost linkbtn" id="authResend">Send a new code</button>
+      <button class="ghost linkbtn" id="authBack">Change my details</button></div>
+  </div>
+
+  <div class="err" id="authErr" hidden></div>
+  <button id="authGo" class="authgo">Create account</button>
+
+  <p class="note" data-server hidden>Your account is kept on the clinic's server, the password
+  only in scrambled form. Videos never go there.</p>
+  <p class="note" data-noserver>There is no clinic server here, so this profile stays on this
+  phone and needs no password.</p>
+</section>
+
+<section id="home" hidden>
+  <div class="who" id="homeWho" hidden><span id="homeWhoText"></span>
+    <button class="ghost linkbtn" id="logout">Log out</button></div>
+  <div class="askcard" id="homeAsk" hidden>
+    <div><b class="askwho"></b> asked you to call. <span class="askwhen mute"></span></div>
+    <div class="controls"><button class="askgo">Call now</button>
+      <button class="ghost askno">Dismiss</button></div>
+  </div>
   <h1>teleROM</h1>
   <p class="sub" style="margin-bottom:20px">Measure how far your knee bends at home. You get an
   angle only when the video is good enough to trust it.</p>
@@ -414,6 +614,68 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
      Reached from the "Self-measure" card on Home. It used to be the landing
      screen, when Measure and Call were tabs; since 2026-12-05 the two ways in
      are the two cards on Home and the tab bar is Home / History / Guide. -->
+<!-- ================= CLINICIAN HOME =================
+     A clinician account with the server lands here instead of the patient's Home:
+     their patients, whether they can be called, and the code that links a patient. -->
+<section id="clinic" hidden>
+  <div class="who"><span id="clinicWhoText"></span>
+    <button class="ghost linkbtn" id="clinicLogout">Log out</button></div>
+  <h1>Your patients</h1>
+  <p class="sub" style="margin-bottom:18px">Each patient's latest angle, and whether this week
+  differs from last week by more than the takes vary.</p>
+  <div class="availcard" id="availCard">
+    <span class="cw"><b>Available for calls</b><span id="availLine">Off. Your patients see that you
+      are not available, and nothing is connected.</span></span>
+    <label class="switch"><input type="checkbox" id="availSw" aria-label="Available for calls"><span></span></label>
+  </div>
+  <ul class="hist" id="clinicList"></ul>
+  <div class="step" style="margin-top:20px">
+    <div class="sn">Your clinic code</div>
+    <div class="roomcode" id="clinicCode" style="margin-top:6px">&mdash;</div>
+    <p style="font-size:14px;margin:10px 0 0">Give this to a patient. They type it once, in
+      Clinician call; then they appear here, and their calls ring on this phone while
+      <b>Available</b> is on.</p>
+  </div>
+</section>
+
+<!-- ================= ONE PATIENT (clinician) ================= -->
+<section id="patient" hidden>
+  <div class="crumb"><button class="ghost" id="backFromPatient">&larr; Your patients</button></div>
+  <h1 id="ptName">&mdash;</h1>
+  <p class="sub mono" id="ptCode" style="margin-bottom:14px"></p>
+  <div class="controls"><button class="ghost" id="ptAsk">Ask for a call</button></div>
+  <p class="note" id="ptAskState" hidden style="margin-top:10px"></p>
+  <div id="ptChangeBox" hidden style="margin-top:20px">
+    <h2>Change from week to week</h2>
+    <div class="hero">
+      <div class="label" id="ptLabel">Change</div>
+      <div class="figure" id="ptFigure">&mdash;</div>
+      <div class="range" id="ptWhy"></div>
+    </div>
+  </div>
+  <div id="ptTrendBox" hidden style="margin-top:20px">
+    <h2>Week by week</h2>
+    <div class="trend"><svg id="ptTrend" role="img" aria-label="Typical knee range each week, with each take as a small dot"></svg></div>
+    <p class="note" id="ptTrendNote" style="margin-top:8px"></p>
+  </div>
+  <p class="note" style="margin-top:20px">Joint positions and angles only. No video ever reached
+  the server, so none can be shown; a record replays the leg from its joint positions.</p>
+    <div class="err" id="recErr" hidden style="margin-top:14px"></div>
+    <div id="recView" hidden style="margin-top:18px">
+      <h2 id="recTitle">Replay</h2>
+      <div class="replay"><canvas id="recCanvas"></canvas></div>
+      <div class="vitals" style="margin-top:12px">
+        <div class="vital" id="recFlexBox"><div class="vk">Knee at this moment</div><div class="vv" id="recFlex">&mdash;</div></div>
+        <div class="vital"><div class="vk">Range</div><div class="vv" id="recRom">&mdash;</div></div>
+      </div>
+      <div class="controls" style="margin-top:12px"><button class="ghost" id="recPlay">Play again</button></div>
+    </div>
+    <div id="recListBox" hidden style="margin-top:18px">
+      <h2 id="recListTitle">Records</h2>
+      <ul class="hist" id="recList"></ul>
+    </div>
+</section>
+
 <section id="practice" hidden>
   <div class="crumb">
     <button class="ghost" id="backFromPractice">&larr; Home</button>
@@ -421,6 +683,14 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
   <h1>Measure a knee at home</h1>
   <p class="sub" style="margin-bottom:20px">It checks whether the recording can be measured at
   all, and only then gives you an angle.</p>
+  <!-- Asked, not guessed. After knee surgery only one knee is followed, and when
+       the app picked the leg itself it sometimes measured the other one (feedback,
+       2026-12-07). The answer is kept on this phone and asked again only if changed. -->
+  <h2>Which knee are you measuring?</h2>
+  <div class="seg knee" id="kneePick" role="group" aria-label="Which knee are you measuring">
+    <button data-k="L">Left knee</button><button data-k="R">Right knee</button>
+  </div>
+  <p class="note" id="kneeNote" style="margin:10px 0 22px"></p>
   <h2>Where is the video coming from?</h2>
   <div class="cards">
     <button class="card" id="goFilm">
@@ -435,17 +705,22 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
       <span class="ic">2</span>
       <span class="cw">
         <span class="ct">Use a video I filmed</span>
-        <span class="cd">Plays it through once and flags every moment the framing went wrong,
-        with a timestamp.</span>
+        <span class="cd">Reads it frame by frame and flags every moment the framing went wrong,
+        with a timestamp. You can pause it at any point.</span>
       </span>
     </button>
-    <button class="card" id="goSample" hidden>
-      <span class="ic alt">&middot;</span>
+    <!-- One card, two knees. A div, not a button: it holds the two buttons. -->
+    <div class="card alt excard" id="goSample" hidden>
+      <span class="ic">&#9654;</span>
       <span class="cw">
-        <span class="ct">Use the example clip</span>
-        <span class="cd">The one take in the pilot that measured cleanly.</span>
+        <span class="ct">Try an example</span>
+        <span class="cd">A pilot take filmed side-on, five bends.</span>
+        <span class="chips">
+          <button class="ghost chip" id="goSampleL" hidden>Left knee</button>
+          <button class="ghost chip" id="goSampleR" hidden>Right knee</button>
+        </span>
       </span>
-    </button>
+    </div>
   </div>
 
   <p class="note" style="margin-top:22px" data-noserver>Nothing is uploaded. The video, the pose
@@ -475,8 +750,12 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
   video</b>. Your patient code is <b id="histCode" class="mono">&mdash;</b> &mdash; give it to
   your clinician.</p>
 
+  <p class="note" id="histExample" hidden style="margin-bottom:18px;border-color:var(--warn-line,#d9a441)">
+  <b>Example data, not a real patient.</b> Eight made-up weeks, shown so the screen can be seen
+  filled in. Nothing here was measured, and nothing is saved.</p>
+
   <div id="histChangeBox" hidden>
-    <h2>Change since the previous take</h2>
+    <h2>Change from week to week</h2>
     <div class="hero" id="histHero" style="margin-top:-2px">
       <div class="label" id="histLabel">Change</div>
       <div class="figure" id="histFigure">&mdash;</div>
@@ -484,9 +763,19 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
     </div>
   </div>
 
-  <div id="histListBox" hidden style="margin-top:4px">
-    <h2>Every take on this device</h2>
-    <ul class="hist" id="histList"></ul>
+  <div id="histTrendBox" hidden style="margin-top:20px">
+    <h2>Week by week</h2>
+    <div class="seg" id="histSpan" role="group" aria-label="How many weeks to show" hidden style="margin-bottom:10px">
+      <button data-k="4">Last 4 weeks</button><button data-k="8">Last 8 weeks</button><button data-k="all" class="on">All</button>
+    </div>
+    <div class="trend"><svg id="histTrend" role="img" aria-label="Typical knee range each week, with each take as a small dot"></svg></div>
+    <p class="note" id="histTrendNote" style="margin-top:8px"></p>
+  </div>
+
+  <div id="histListBox" hidden style="margin-top:20px">
+    <h2>Each week, newest first</h2>
+    <p class="note" style="margin:-2px 0 10px">Tap a week to see its takes, the refused ones included.</p>
+    <div class="weeks" id="histWeeks"></div>
     <div class="controls" style="margin-top:14px">
       <button id="histClear" class="ghost">Forget all of these</button>
     </div>
@@ -535,6 +824,7 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
   <div class="controls" style="margin-top:14px">
     <button id="btnCam" hidden>Turn on camera</button>
     <button id="btnRec" class="ghost" disabled hidden>Record</button>
+    <button id="btnPause" class="ghost" hidden>Pause</button>
     <button id="btnGuide" class="ghost">Hide the guide</button>
   </div>
 
@@ -550,6 +840,9 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 
 <!-- ================= RESULT ================= -->
 <section id="result" hidden>
+  <div class="crumb">
+    <button class="ghost" id="backFromResult">&larr; Back</button>
+  </div>
   <p class="srcline" id="resSrc" hidden></p>
   <div class="hero" id="heroBox">
     <div class="label" id="heroLabel">Range of motion</div>
@@ -565,6 +858,7 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 
   <div style="margin-top:20px">
     <h2>What was checked</h2>
+    <p class="note" id="legWarn" hidden style="margin:-4px 0 12px;border-color:var(--warn-line,#d9a441)"></p>
     <ul class="checks" id="checks"></ul>
   </div>
 
@@ -629,12 +923,6 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
         <span class="cd">You watch. You see the live angle, the range so far, and the same framing
         warnings the patient sees.</span></span>
       </button>
-      <button class="card" id="roleR" hidden>
-        <span class="ic">R</span>
-        <span class="cw"><span class="ct">See a patient's records</span>
-        <span class="cd">Every take and call the patient saved: the angle, the verdict, and the
-        leg's movement replayed from its joint positions.</span></span>
-      </button>
     </div>
 
     <h2 style="margin-top:26px" data-server hidden>What goes where</h2>
@@ -666,6 +954,32 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 
   <!-- patient -->
   <div id="sidePatient" hidden>
+    <div class="askcard" id="callAsk" hidden>
+    <div><b class="askwho"></b> asked you to call. <span class="askwhen mute"></span></div>
+    <div class="controls"><button class="askgo" hidden>Call now</button>
+      <button class="ghost askno">Dismiss</button></div>
+  </div>
+    <!-- with an account: who this patient calls. Linked once, by the clinician's clinic code. -->
+    <div id="pLinkBox" class="step" hidden style="margin-bottom:14px">
+      <div class="sn">Your clinician</div>
+      <p style="font-size:14px;margin-bottom:9px">Type the clinic code your clinician gave you.
+        You only do this once.</p>
+      <div class="controls">
+        <input class="codein" id="pLinkIn" maxlength="6" placeholder="CODE" autocapitalize="characters" aria-label="Clinic code">
+        <button id="pLinkGo">Link</button>
+      </div>
+    </div>
+    <div id="pWhoBox" class="clinwho" hidden>
+      <span class="cw"><span class="sn">Your clinician</span><b id="pWhoName"></b>
+        <span class="on" id="pWhoOn"></span></span>
+      <button class="ghost linkbtn" id="pUnlink">Change</button>
+    </div>
+    <div style="margin-bottom:12px">
+      <h2 style="margin:0 0 8px">Knee being measured</h2>
+      <div class="seg knee" id="docKneePick" role="group" aria-label="Which knee is being measured">
+        <button data-k="L">Left knee</button><button data-k="R">Right knee</button>
+      </div>
+    </div>
     <div class="frame" id="docFrame">
       <video id="docVideo" playsinline muted></video>
       <canvas id="docOverlay"></canvas>
@@ -679,24 +993,28 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
     </div>
     <div class="vitals" style="margin-top:12px">
       <div class="vital" id="vFlexBox"><div class="vk">Knee now</div><div class="vv" id="vFlex">&mdash;</div></div>
-      <div class="vital" id="vRomBox"><div class="vk">Range this call</div><div class="vv" id="vRom">&mdash;</div></div>
+      <div class="vital" id="vRomBox"><div class="vk">Bend range so far</div><div class="vv" id="vRom">&mdash;</div></div>
     </div>
     <div class="controls" style="margin-top:14px">
       <button id="docCam">Turn on camera</button>
       <button class="ghost danger" id="docHang" hidden>End call</button>
     </div>
+    <p class="note" id="pNoVid" hidden style="margin-top:10px"></p>
     <div class="err" id="docErr" hidden style="margin-top:14px"></div>
 
     <div style="margin-top:20px" id="pSignal">
       <div id="pRoomBox" hidden>
-        <h2>Connect the clinician</h2>
+        <h2>Call your clinician</h2>
         <div class="step">
-          <p style="font-size:14px;margin-bottom:9px">Turn on the camera, start the call, and tell
-          your clinician the call code.</p>
-          <div class="controls"><button id="pRoom">Start the call</button></div>
-          <div class="roomcode" id="pRoomCode" hidden></div>
+          <p style="font-size:14px;margin-bottom:9px">Turn on the camera and check the framing
+            first. Nothing is sent until you press Call.</p>
+          <div class="controls"><button id="pRoom" disabled>Call</button>
+            <button class="ghost" id="pCancel" hidden>Cancel</button></div>
           <p class="note" id="pRoomState" hidden style="margin-top:10px"></p>
         </div>
+        <p class="note" style="margin-top:14px">The video goes straight to your clinician's phone
+          and is never stored. Only <b>joint positions and angles</b> pass through the clinic's
+          server, and the call is kept in your History.</p>
       </div>
       <div id="pManual">
       <h2>Connect the clinician</h2>
@@ -723,6 +1041,7 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
 
   <!-- clinician -->
   <div id="sideDoc" hidden>
+    <div id="dCall">
     <div class="frame wide" id="remFrame">
       <video id="remVideo" playsinline autoplay style="pointer-events:auto"></video>
       <canvas id="remOverlay"></canvas>
@@ -735,9 +1054,10 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
       </div>
       <div class="placeholder" id="remPlaceholder">No video yet.</div>
     </div>
+    <div class="novid" id="remNoVid" hidden></div>
     <div class="vitals" style="margin-top:12px">
       <div class="vital" id="rFlexBox"><div class="vk">Knee now</div><div class="vv" id="rFlex">&mdash;</div></div>
-      <div class="vital" id="rRomBox"><div class="vk">Range this call</div><div class="vv" id="rRom">&mdash;</div></div>
+      <div class="vital" id="rRomBox"><div class="vk">Bend range so far</div><div class="vv" id="rRom">&mdash;</div></div>
       <div class="vital" id="rTrustBox"><div class="vk">Measurable</div><div class="vv" id="rTrust">&mdash;</div></div>
     </div>
     <p class="note" style="margin-top:14px" id="rTrustWhy">Nothing yet.</p>
@@ -781,31 +1101,9 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
       <h2>Framing warnings during the call</h2>
       <ul class="log" id="dLog"></ul>
     </div>
+    </div>
   </div>
 
-  <!-- clinician: a patient's records, from the server -->
-  <div id="sideRec" hidden>
-    <p class="note" style="margin-bottom:14px">Joint positions and angles only. No video ever
-    reached the server, so none can be shown.</p>
-    <div class="controls">
-      <input class="codein" id="recCode" maxlength="6" placeholder="CODE" autocapitalize="characters" aria-label="Patient code">
-      <button id="recLoad">Show records</button>
-    </div>
-    <div class="err" id="recErr" hidden style="margin-top:14px"></div>
-    <div id="recView" hidden style="margin-top:18px">
-      <h2 id="recTitle">Replay</h2>
-      <div class="replay"><canvas id="recCanvas"></canvas></div>
-      <div class="vitals" style="margin-top:12px">
-        <div class="vital" id="recFlexBox"><div class="vk">Knee at this moment</div><div class="vv" id="recFlex">&mdash;</div></div>
-        <div class="vital"><div class="vk">Range</div><div class="vv" id="recRom">&mdash;</div></div>
-      </div>
-      <div class="controls" style="margin-top:12px"><button class="ghost" id="recPlay">Play again</button></div>
-    </div>
-    <div id="recListBox" hidden style="margin-top:18px">
-      <h2 id="recListTitle">Records</h2>
-      <ul class="hist" id="recList"></ul>
-    </div>
-  </div>
 </section>
 
 <!-- ================= GUIDE ================= -->
@@ -846,7 +1144,8 @@ code{font-family:var(--mono); font-size:12.5px; background:var(--panel); padding
       <b>The camera screen draws this for you</b> &mdash; corner marks for the safe zone, and
       hip, knee and ankle labelled on your body as the tracker finds them. The corners turn green
       when the framing passes.</span></li>
-    <li><span class="k">move</span><span>Straighten and bend slowly, five times. Slowly matters more than far.</span></li>
+    <li><span class="k">one knee</span><span>One knee per video. To measure the other knee, film a second video.</span></li>
+    <li><span class="k">move</span><span>Straighten and bend slowly, five times, then stop. Slowly matters more than far. The app measures only the first five.</span></li>
     <li><span class="k">then</span><span>Look at the two end frames. If the hip dot is not on your hip,
       film it again &mdash; whatever the checks said.</span></li>
   </ul>
@@ -895,7 +1194,25 @@ const CDN = {
   wasm:"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
   model:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
         "pose_landmarker_full/float16/1/pose_landmarker_full.task" };
-const SAMPLE = "./sample/clip.mp4";
+/* Two example takes, one per knee: the two pilot recordings the tracker follows
+   cleanly (FrameOut_LeftVertical and FrameOut_RightVertical), cut to their first
+   five bends, taken from the face-masked copies. */
+const SAMPLES = { goSampleL: ["./sample/left_knee.mp4", "example clip, left knee", "L"],
+                  goSampleR: ["./sample/right_knee.mp4", "example clip, right knee", "R"] };
+
+/* Which knee. The patient says; the app does not guess. MediaPipe names each
+   landmark by the person's own left and right, and on every pilot take the leg
+   the file was named for was the one whose ankle travelled furthest, so the
+   label can be trusted to mean the person's leg. Measuring that leg alone, the
+   live check and the result both stop choosing between two legs, which is
+   where the wrong one was picked (REHAB24-6, side-view lunges: a leg nearer the
+   camera was measured about three times closer to the lab system's angle than
+   a leg behind it). Hence the instruction that goes with the question: that
+   leg nearer the phone. */
+const KNEE_KEY = "telerom.knee";
+let kneeSide = (() => { try{ const k = localStorage.getItem(KNEE_KEY); return k === "L" || k === "R" ? k : null; }catch(e){ return null; } })();
+let runSide = null;   // the leg the take on screen measures: the chosen knee, or an example clip's own
+const sideWord = s => s === "L" ? "left" : "right";
 
 async function has(url){
   try { return (await fetch(url, { method:"HEAD" })).ok; } catch(e){ return false; }
@@ -913,8 +1230,10 @@ const HOLD_MS      = 1000;  // the framing must stay good this long before Recor
 const MIN_FRAMES   = 20;    // src/29 refuses to measure below this many usable frames
 const MIN_ARC      = 15;    // src/28: below this the knee did not do a repetition
 const TORSO_TILT   = 60;    // pilot_t1, 2026-12-02: hip-to-shoulder line further than this from upright = upper body not in shot
+const FACING_FRAC  = 0.30;  // src/43, 2026-12-07: the two hips further apart than this share of a thigh = facing the camera, not side-on
+const FILE_FPS     = 15;    // a filmed video is read at this many frames per second of video, every one of them
+const MAX_REPS     = 5;     // a take is five bends; anything after the fifth is not measured
 const ARC_MARGIN   = 1.25;  // how much more knee arc one leg needs before it decides
-const WEEKLY_CHANGE = 5;    // the smallest week-to-week change worth detecting
 
 /* src/29's MOVER (1.2 thigh-lengths of ankle travel) is used to pick which leg
    moved and NOT as a gate on whether the take is measurable. An ankle swinging
@@ -1007,6 +1326,13 @@ const nearEdge = (p,W,H) => p.x < TIGHT_FRAC*W || p.x > (1-TIGHT_FRAC)*W
    wide gap between them, and nobody lying down has been filmed. Session log,
    2026-12-02. */
 const torsoTilt = g => Math.atan2(Math.abs(g.shoulder.x - g.hip.x), g.hip.y - g.shoulder.y) * 180 / Math.PI;
+/* The trunk is one body, but filmed side-on only the near side of it is seen;
+   the far shoulder and hip are hidden and the tracker guesses them. Judging the
+   lean on the far side refused the example clip on 2026-12-05 (the leg picker
+   had chosen the far leg on a run with few frames). So the lean is taken from
+   whichever side stands straighter. A close-up still fails it: with the upper
+   body out of the picture, BOTH shoulders are guesses and both lie flat. */
+const trunkTilt = (a, b) => Math.min(torsoTilt(a), torsoTilt(b));
 
 /* ------------------------------------------------------------------ *
  * The live check — one frame in, one instruction out.
@@ -1016,7 +1342,7 @@ const torsoTilt = g => Math.atan2(Math.abs(g.shoulder.x - g.hip.x), g.hip.y - g.
  * while the sentence still names only the thing to do next.
  * ------------------------------------------------------------------ */
 const andList = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length-1];
-function checkFrame(lms, W, H){
+function checkFrame(lms, W, H, side){
   if(!lms) return { state:"stop", line:"I can't see anyone.",
     why:"Step into the picture, side-on to the camera.", joints:null };
 
@@ -1027,8 +1353,10 @@ function checkFrame(lms, W, H){
              whole: inFrame(g.hip,W,H) && inFrame(g.knee,W,H) && inFrame(g.ankle,W,H) };
   });
 
-  // Judge the leg nearer to a believable shape; that is the one being filmed.
-  const pick = [...sides].sort((a,b) => Math.abs(a.ratio-1) - Math.abs(b.ratio-1))[0];
+  // The knee the patient named. Only with no answer (an old link straight into a
+  // call) does the app fall back to judging the leg nearer a believable shape.
+  const pick = side ? sides.find(s => s.s === side)
+             : [...sides].sort((a,b) => Math.abs(a.ratio-1) - Math.abs(b.ratio-1))[0];
   const g = pick.g;
 
   // Per-joint verdict for the chips along the bottom of the picture. The toe is
@@ -1041,7 +1369,7 @@ function checkFrame(lms, W, H){
   const out = [["hip",g.hip],["knee",g.knee],["ankle",g.ankle]]
     .filter(([,p]) => !inFrame(p,W,H)).map(([n]) => n);
 
-  if(!sides.some(s => s.whole))
+  if(side ? !pick.whole : !sides.some(s => s.whole))
     return { state:"stop", leg:pick, joints,
       line:`Your ${andList(out)} ${out.length>1?"are":"is"} out of the picture.`,
       why:"To measure the knee, your hip, knee and ankle should all be inside the frame. Step back, or tilt the phone up." };
@@ -1050,7 +1378,7 @@ function checkFrame(lms, W, H){
   // hip and the hip itself is a guess. The leg can still come out in proportion,
   // which is why this is asked before the proportion check and not inside it:
   // until 2026-12-02 such a frame was shown as "Framing is good".
-  if(torsoTilt(g) > TORSO_TILT)
+  if(trunkTilt(sides[0].g, sides[1].g) > TORSO_TILT)
     return { state:"fix", leg:pick, joints, line:"Please step back so your upper body is in the picture.",
       why:"When your upper body is cut off, the app has to guess where your hip is, and the angle would rest on that guess." };
 
@@ -1065,10 +1393,24 @@ function checkFrame(lms, W, H){
           why:"When your leg points at the camera, your thigh looks shorter than it is, and the angle comes out wrong." };
   }
 
+  /* Facing the camera. From the side the two hips sit almost on top of each
+     other; from the front they are a hip's width apart. The proportion check
+     above catches a SEATED front view (the thigh points at the lens and comes
+     out short), but not a standing one, where the leg is flat to the camera
+     and only the bend points at it -- on the lab videos two in three front
+     views passed every check and were measured about 40 degrees wrong (src/43).
+     Lab and home videos alike: side-on the gap stayed under a quarter of a
+     thigh, facing the camera it was over half. */
+  const hipGap = dist(sides[0].g.hip, sides[1].g.hip) / (((sides[0].thigh + sides[1].thigh) / 2) || 1e-9);
+  if(hipGap > FACING_FRAC)
+    return { state:"fix", leg:pick, joints, line:"Please turn sideways to the camera.",
+      why:"You are facing the camera. From the front your knee bends toward the camera, so the angle comes out wrong even when it looks normal." };
+
   const ankleGap = dist(leg(lms,"L",W,H).ankle, leg(lms,"R",W,H).ankle);
   if(ankleGap < MERGE_FRAC * pick.thigh)
     return { state:"fix", leg:pick, joints, line:"Your legs are overlapping.",
-      why:"The app can't tell whether your two legs are apart, so it may guide you the wrong way. Turn, or move your legs apart, so the leg you are exercising is closer to the camera." };
+      why:"The app can't tell whether your two legs are apart, so it may guide you the wrong way. Turn, or move your legs apart, so "
+        + (side ? `your ${sideWord(side)} leg is nearer the camera.` : "the leg you are exercising is closer to the camera.") };
 
   const tightNames = [["hip",g.hip],["knee",g.knee],["ankle",g.ankle]]
     .filter(([,p]) => nearEdge(p,W,H)).map(([n]) => n);
@@ -1112,7 +1454,7 @@ function seatedWindow(rec, thigh){
   return best[0] < 30 ? rec : rec.slice(best[1], best[2]+1);
 }
 
-function measure(all, W, H){
+function measure(all, W, H, chosen){
   const r = { ok:false, frames:all.length };
   if(all.length < MIN_FRAMES)
     return Object.assign(r, { fail:"The recording was too short to measure.",
@@ -1150,9 +1492,16 @@ function measure(all, W, H){
   const win = arcs.L >= arcs.R ? "L" : "R", lose = win === "L" ? "R" : "L";
   const clear = shapes[win] > PLAUSIBLE[0] && shapes[win] < PLAUSIBLE[1]
              && arcs[win] >= ARC_MARGIN * Math.max(arcs[lose], 1e-9);
-  const side = clear ? win : (travel.L >= travel.R ? "L" : "R");
+  /* With a knee named, that is the leg, and the vote above is only a cross-check:
+     if the OTHER ankle travelled clearly further, the patient may have named one
+     knee and exercised the other. On the pilot takes the exercised ankle always
+     travelled at least 1.2 times as far as the resting one, and usually 1.6 to
+     2.5 times; so "the other went 1.5 times further" is said, not acted on. */
+  const side = chosen || (clear ? win : (travel.L >= travel.R ? "L" : "R"));
   r.side = side;
-  r.legBy = clear ? "knee arc" : "ankle travel";
+  r.legBy = chosen ? "you chose" : clear ? "knee arc" : "ankle travel";
+  const other = side === "L" ? "R" : "L";
+  r.otherMoved = !!chosen && travel[other] > 1.5 * travel[side];
   r.travel = +travel[side].toFixed(2);
 
   // 2. Are the two legs told apart? Judged at their furthest, not on average:
@@ -1198,8 +1547,27 @@ function measure(all, W, H){
 
   // 3b. Was the upper body in the picture? Judged over the take, by the median,
   //     so a few frames of leaning forward to stand up do not condemn it.
-  r.tilt = Math.round(median(rec.map(f => torsoTilt(f[side]))));
+  r.tilt = Math.round(median(rec.map(f => trunkTilt(f.L, f.R))));
   r.torsoSeen = r.tilt <= TORSO_TILT;
+
+  // 3c. Side-on, or facing the camera? The gap between the two hips, against a
+  //     thigh, over the take. See checkFrame for why the proportion check is
+  //     not enough on its own.
+  r.hipGap = +(median(rec.map(f => dist(f.L.hip, f.R.hip))) / thigh).toFixed(2);
+  r.sideOn = r.hipGap <= FACING_FRAC;
+
+  // 3d. Hips far apart, or a guessed hip? With the upper body cut off the
+  //     tracker has to guess where both hips are, and its guesses can sit apart
+  //     on a person who is side-on. 3b can miss it: it looks only at the stretch
+  //     of the take kept for measuring, and on one home close-up (FrameIn,
+  //     right leg, 2026-12-07) that stretch was short and happened to have the
+  //     shoulder guessed upright, so the person was told to turn sideways while
+  //     sitting sideways. Over the whole recording the upper body was cut off in
+  //     most frames. When that is so, the hip gap is not evidence of anything,
+  //     and the refusal says what is really wrong: step back.
+  r.cutShare = +(all.filter(f => trunkTilt(f.L, f.R) > TORSO_TILT).length / all.length).toFixed(2);
+  r.hipGuessed = !r.sideOn && r.torsoSeen && r.cutShare >= 0.5;
+  if(r.hipGuessed) r.torsoSeen = false;
 
   // 4. Is the limb in the picture the shape of a leg? Taken from the same hip
   //    the angle uses, so a clip is never condemned for noise the angle avoids.
@@ -1209,6 +1577,7 @@ function measure(all, W, H){
 
   // the angle itself
   const t = rec.map(f => f.t - rec[0].t);
+  r.t0 = rec[0].t;   // where in the video the measured stretch starts, in seconds
   const fv = medfilt5(rec.map(f => flexion(f[side].hip, f[side].knee, f[side].ankle)));
   r.trace = { t, fv };
   r.p5 = pct(fv, 5); r.p95 = pct(fv, 95); r.arc = r.p95 - r.p5;
@@ -1216,11 +1585,53 @@ function measure(all, W, H){
   // src/29 used a minimum spacing of about half a second between repetitions.
   // Frames arrive here at whatever rate the device managed, so work it out.
   const fps = rec.length / Math.max(0.5, rec[rec.length-1].t - rec[0].t);
-  const prom = Math.max(8, 0.25 * r.arc);
+  /* A third of the swing, not a quarter. At a quarter, a wobble halfway through
+     one movement counted as a turning point of its own, and the example take
+     came out at six bends one run and five the next (2026-12-05). Tuned on the
+     pilot takes of one person; see the session log. */
+  const prom = Math.max(8, 0.35 * r.arc);
   const gap = Math.max(4, Math.round(fps * 0.5));
-  const bent = peaks(fv, prom, gap);
-  const straight = peaks(fv.map(v => -v), prom, gap);
-  r.reps = Math.min(bent.length, straight.length);
+  let bent = peaks(fv, prom, gap);
+  let straight = peaks(fv.map(v => -v), prom, gap);
+
+  /* A take is five bends. People lose count, and the pilot recordings run to
+     however many the person happened to do, so the measurement stops after the
+     fifth. What is counted is the MOVE AWAY FROM REST: sitting, the knee rests
+     bent and each repetition is a straightening and back, so on the pilot takes
+     that is a straightening; a take that rests straight counts bends instead.
+     Rest is whichever end the trace sits nearer for most of the take. The
+     turning points are taken in time order, and two of the same kind with
+     nothing between them (a wobble inside one movement) count once. The cut
+     falls on the return to rest after the fifth. Everything below -- the range,
+     the repetitions, the spread -- is taken from those five. */
+  const turns = [...bent.map(i => [i, 1]), ...straight.map(i => [i, -1])].sort((a,b) => a[0]-b[0]);
+  const alt = [];
+  for(const [i, k] of turns){
+    const last = alt[alt.length-1];
+    if(last && last[1] === k){ if(k*fv[i] > k*fv[last[0]]) last[0] = i; }
+    else alt.push([i, k]);
+  }
+  const away = median(fv) > (r.p5 + r.p95) / 2 ? -1 : 1;
+  r.away = away;     // 1: each repetition is a bend; -1: each is a straighten (rest is bent)
+  const moves = alt.filter(a => a[1] === away);
+  r.repsSeen = moves.length;
+  r.peaksAll = { bent: bent.slice(), straight: straight.slice() };
+  if(moves.length > MAX_REPS){
+    const fifth = alt.indexOf(moves[MAX_REPS-1]);
+    const back = alt[fifth+1];                           // the return to rest after the fifth
+    const cut = back ? back[0] : Math.round((moves[MAX_REPS-1][0] + moves[MAX_REPS][0]) / 2);
+    rec = rec.slice(0, cut + 1);
+    t.length = cut + 1; fv.length = cut + 1;
+    r.trace = { t, fv };
+    r.p5 = pct(fv, 5); r.p95 = pct(fv, 95); r.arc = r.p95 - r.p5;
+    r.cutAt = +t[cut].toFixed(1);
+  }
+  const lastIdx = fv.length - 1;
+  bent = alt.filter(a => a[1] === 1 && a[0] <= lastIdx).map(a => a[0]);
+  straight = alt.filter(a => a[1] === -1 && a[0] <= lastIdx).map(a => a[0]);
+  /* The repetitions are the movements away from rest counted above, so the page
+     never says "five bends measured" over "4 repetitions" (it did, 2026-12-05). */
+  r.reps = moves.filter(a => a[0] <= lastIdx).length;
   r.bentIdx = bent; r.straightIdx = straight;
   if(bent.length >= 3) r.spreadBent = stdev(bent.map(i => fv[i]));
   if(straight.length >= 3) r.spreadStraight = stdev(straight.map(i => fv[i]));
@@ -1238,11 +1649,12 @@ function measure(all, W, H){
   if(!r.plausible)
     r.torsoOut = rec.filter(f => !inFrame(f[side].shoulder, W, H)).length > rec.length / 2;
 
-  r.ok = r.torsoSeen && r.moved && r.legsApart && r.plausible && r.reps >= 2;
+  r.ok = r.torsoSeen && r.sideOn && r.moved && r.legsApart && r.plausible && r.reps >= 2;
   if(!r.ok){
     r.fail = !r.torsoSeen ? "Your upper body was cut off."
       : !r.plausible
       ? (r.torsoOut ? "Your upper body was cut off." : "Your leg was pointing at the camera.")
+      : !r.sideOn ? "You were facing the camera, not side-on."
       : !r.legsApart ? "Your legs overlapped, so the app could not tell which one was moving."
       : !r.moved ? "Your knee barely moved."
       : "There were fewer than two full repetitions.";
@@ -1253,6 +1665,8 @@ function measure(all, W, H){
       ? (r.torsoOut ? stepBack
           : "Please film again sitting sideways to the camera. When your leg points at the camera, "
             + "your thigh looks much shorter than it is, so the angle comes out wrong.")
+      : !r.sideOn ? `Please film again sitting sideways to the camera, with your ${sideWord(side)} leg nearer the phone. `
+          + "From the front your knee bends toward the camera, so the angle comes out wrong even when it looks normal."
       : !r.legsApart ? "Turn so the leg you are exercising is nearer the camera."
       : !r.moved ? "Slowly straighten and bend your knee, five times."
       : "Slowly straighten and bend your knee five times. One repetition is one bend and one "
@@ -1342,10 +1756,10 @@ function mpSource(src, W, H){
 }
 
 /* ---- screens ---- */
-const SCREENS = ["home","practice","capture","result","history","doctor","guide"];
+const SCREENS = ["auth","home","clinic","patient","practice","capture","result","history","doctor","guide"];
 /* Which tab owns which screen. Both ways of being measured start from Home, so
    filming, its result and the call all keep the Home tab lit. */
-const TAB_OF = { home:"tabHome", practice:"tabHome", capture:"tabHome", result:"tabHome",
+const TAB_OF = { home:"tabHome", clinic:"tabHome", patient:"tabHome", practice:"tabHome", capture:"tabHome", result:"tabHome",
                  history:"tabHistory", doctor:"tabHome", guide:"tabGuide" };
 const TAB_IDS = ["tabHome","tabGuide","tabHistory"];
 /* The bar title. It used to be set only on picking a side of a call and never
@@ -1354,19 +1768,61 @@ const TAB_IDS = ["tabHome","tabGuide","tabHistory"];
    up in a screenshot and misdescribes what is on it. The screen names it now. */
 const TITLE_OF = { home:"Knee range of motion", practice:"On your own", capture:"On your own",
                    result:"Your measurement", history:"History",
-                   doctor:"With your clinician", guide:"Guide" };
+                   doctor:"With your clinician", guide:"Guide", auth:"Welcome",
+                   clinic:"Your patients", patient:"Patient" };
 let barRole = null;
+/* A clinician account with a server has its own Home: their patients. Every way
+   home (the tab, Back, the end of a flow) lands there instead of the patient's. */
+function isClinic(){ const a = authRead(); return !!(serverOK && a && a.token && a.role === "clinician"); }
+/* The phone's own Back (the gesture, the hardware key, the browser arrow).
+   Screens are swapped inside one page, so until v31 that Back left the app
+   altogether -- from a result, from a call. Now one history entry is kept while
+   the app is on any screen below the top one, and Back spends it on the
+   on-screen Back of whatever is showing. On the top screens (Home, the clinic
+   list, sign-in) the entry is dropped, so Back there leaves the app as usual. */
+const TOP_SCREENS = new Set(["auth", "home", "clinic"]);
+let backGuard = false, backDropping = false;
+function syncBackGuard(name){
+  try{
+    if(!TOP_SCREENS.has(name) && !backGuard){ history.pushState({ telerom: 1 }, ""); backGuard = true; }
+    else if(TOP_SCREENS.has(name) && backGuard){ backGuard = false; backDropping = true; history.back(); }
+  }catch(e){ backDropping = false; }
+}
+function phoneBack(){
+  const on = SCREENS.find(s => !$(s).hidden);
+  const inCall = !!(roomWs || docWs || callWith);
+  if(on === "doctor" && inCall && !confirm("End the call?")){ syncBackGuard(on); return; }
+  const BTN = { practice:"backFromPractice", capture:"backFromCapture", result:"backFromResult",
+                patient:"backFromPatient", doctor:"backFromDoctor" };
+  if(BTN[on]) $(BTN[on]).click();
+  else stopAndHome();                       // History and Guide are tabs: Back goes Home
+  // Some Backs stay on the same screen (the call's role choice); keep the entry then.
+  syncBackGuard(SCREENS.find(s => !$(s).hidden));
+}
+window.addEventListener("popstate", () => {
+  if(backDropping){ backDropping = false; return; }
+  backGuard = false;
+  phoneBack();
+});
+
 function showScreen(name){
+  if(name === "home" && isClinic()) name = "clinic";
+  $("tabHistory").hidden = isClinic();          // a clinician has no History of their own
   for(const s of SCREENS) $(s).hidden = (s !== name);
+  // Signing up comes before the app: no tab bar to wander off through.
+  document.querySelector(".tabs").hidden = (name === "auth");
+  document.querySelector(".appbar").hidden = (name === "auth");   // the screen carries the mark itself
   for(const t of TAB_IDS) $(t).classList.toggle("on", TAB_OF[name] === t);
   $("pageTitle").textContent =
     (name === "doctor" && barRole) ? barRole : (TITLE_OF[name] || "Knee range of motion");
   $("content").scrollTop = 0;
   if(name === "home") renderHome();
+  if(name === "clinic") renderClinic();
+  syncBackGuard(name);
 }
 $("tabHome").addEventListener("click", () => stopAndHome());
 $("homeSelf").addEventListener("click", () => showScreen("practice"));
-$("homeCall").addEventListener("click", () => showScreen("doctor"));
+$("homeCall").addEventListener("click", () => openCall());
 $("homeHist").addEventListener("click", () => { renderHistory(); showScreen("history"); });
 $("tabHistory").addEventListener("click", () => { stopFilming(); renderHistory(); showScreen("history"); });
 $("tabGuide").addEventListener("click", () => { stopFilming(); showScreen("guide"); });
@@ -1647,7 +2103,7 @@ function liveFrame(src, mediaTime, intoFrames, clockT, tail, doLog){
   dims = { W, H };
   const res = mpDetect(mpSource(src, W, H), mpClock(mediaTime));
   const lms = res && res.landmarks && res.landmarks[0] ? res.landmarks[0] : null;
-  const check = checkFrame(lms, W, H);
+  const check = checkFrame(lms, W, H, runSide);
   draw(lms, check);
   paintJoints($("joints"), { hip:"jHip", knee:"jKnee", ankle:"jAnkle", toe:"jToe" }, check.joints);
 
@@ -1712,7 +2168,7 @@ function openCapture(mode, isCamera){
   showScreen("capture");
   $("error").hidden = true;
   resetWarnings();
-  $("capModeText").textContent = mode;
+  $("capModeText").textContent = mode + (runSide && !/^example clip/.test(mode) ? ` \u00b7 ${sideWord(runSide)} knee` : "");
   takeSource = mode;
   $("btnCam").hidden = !isCamera;
   $("btnRec").hidden = !isCamera;
@@ -1730,30 +2186,60 @@ function openCapture(mode, isCamera){
   $("btnRec").textContent = "Record"; $("btnRec").className = "ghost"; $("btnRec").disabled = true;
 }
 
+function paintKnee(){
+  for(const id of ["kneePick", "docKneePick"])
+    for(const b of $(id).querySelectorAll("button")) b.classList.toggle("on", b.dataset.k === kneeSide);
+  $("goFilm").disabled = $("goFile").disabled = !kneeSide;
+  $("kneeNote").innerHTML = kneeSide
+    ? `Only your <b>${sideWord(kneeSide)}</b> leg is measured. Sit side-on, with <b>your ${sideWord(kneeSide)} leg nearer the phone</b>, so the camera sees all of it.`
+    : "Choose the knee that had the operation. Only that leg is measured, so the app never has to guess which one you are moving.";
+}
+function setKnee(k){
+  kneeSide = k === "L" || k === "R" ? k : null;
+  try{ kneeSide ? localStorage.setItem(KNEE_KEY, kneeSide) : localStorage.removeItem(KNEE_KEY); }catch(e){}
+  paintKnee();
+}
+for(const id of ["kneePick", "docKneePick"])
+  $(id).addEventListener("click", ev => { const b = ev.target.closest("button"); if(b) setKnee(b.dataset.k); });
+paintKnee();
+
 $("goFilm").addEventListener("click", () => {
+  if(!kneeSide) return;
+  runSide = kneeSide;
   openCapture("camera", true);
   $("placeholder").textContent = "Turn on the camera to start.";
-  say("", "Not watching yet", "Sit side-on to the camera with your whole upper body in shot.");
+  say("", "Not watching yet", `Sit side-on to the camera, your ${sideWord(runSide)} leg nearer the phone and your whole upper body in shot. Five slow bends.`);
 });
-$("goFile").addEventListener("click", () => $("fileInput").click());
-$("goSample").addEventListener("click", () => runOnVideo(SAMPLE, "example clip"));
+$("goFile").addEventListener("click", () => { if(kneeSide) $("fileInput").click(); });
+for(const [id, [src, label, side]] of Object.entries(SAMPLES))
+  $(id).addEventListener("click", () => runOnVideo(src, label, side));
 $("backFromCapture").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
 $("backFromPractice").addEventListener("click", () => showScreen("home"));
-/* Back from the role choice goes Home. Back from inside a call goes to the
-   call's own front door (the role choice), not further: dropping someone two
-   screens away because they ended a call is hanging up on them twice. */
+/* Back. With an account there is no role choice any more: the call screen opens on
+   the account's own side, so Back from it goes Home (hanging up / no longer waiting).
+   A clinician looking at records goes back to their waiting screen. Without an account
+   (no server) Back from inside a call goes to the role choice, as before. */
 $("backFromDoctor").addEventListener("click", () => {
+  const a = authRead();
   if(!$("rolePick").hidden){ showScreen("home"); return; }
+  if(callWith || docWs){ endDocCall(); return; }
   hangUp(); barRole = null;
-  $("rolePick").hidden = false; $("sidePatient").hidden = true; $("sideDoc").hidden = true;
-  $("sideRec").hidden = true; $("callPill").hidden = false; stopReplay();
+  $("sidePatient").hidden = true; $("sideDoc").hidden = true;
+  $("callPill").hidden = false; stopReplay();
+  if(a){ showScreen("home"); return; }
+  $("rolePick").hidden = false;
   showScreen("doctor");
 });
 $("btnAgain").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
+/* Back at the top of the result, as on every other screen. Until v31 the result
+   had only Start over, at the bottom of a long page. Same place, same effect. */
+$("backFromResult").addEventListener("click", () => { stopFilming(); showScreen("practice"); });
 $("btnHist").addEventListener("click", () => { renderHistory(); showScreen("history"); });
 
 function stopFilming(){
-  loop = false; recording = false;
+  loop = false; recording = false; runId++;
+  $("btnPause").hidden = true;
+  if(paused) setPaused(false);
   if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   try{ video.pause(); }catch(e){}
 }
@@ -1797,8 +2283,36 @@ $("btnRec").addEventListener("click", () => {
 });
 
 /* ---- a clip that already exists: picked by the viewer, or bundled ---- */
-async function runOnVideo(src, label){
+/* A filmed video is READ, not played. Until 2026-12-05 it was played at normal
+   speed and the tracker took whatever frames it had time for, so a slow phone
+   measured a different clip from a fast one: the example clip gave 47 degrees
+   with nearly every frame and 31, or a refusal, with a fifth of them (session
+   log, 2026-12-03). Now the video is stopped on each frame in turn, FILE_FPS
+   frames to every second of video, and the tracker sees every one. A slow phone
+   takes longer; it no longer gets a different answer. Stopping on each frame is
+   also what makes Pause possible. */
+let runId = 0, paused = false, resumeRun = null;
+function setPaused(on){
+  paused = on;
+  $("btnPause").textContent = on ? "Resume" : "Pause";
+  if(on) say("", "Paused.", "The skeleton on the picture is what the app saw at this moment. Press Resume to carry on.");
+  if(!on && resumeRun){ const r = resumeRun; resumeRun = null; r(); }
+}
+$("btnPause").addEventListener("click", () => setPaused(!paused));
+function seekTo(t){
+  return new Promise(res => {
+    let done = false;
+    const fin = () => { if(done) return; done = true; video.removeEventListener("seeked", fin); res(); };
+    video.addEventListener("seeked", fin);
+    setTimeout(fin, 3000);            // a seek that never reports back must not stall the take
+    video.currentTime = t;
+  });
+}
+
+async function runOnVideo(src, label, side){
+  runSide = side || kneeSide;
   openCapture(label || "video file", false);
+  const me = ++runId;
   try{ await model(); }catch(e){ return fail("Could not load the pose model: " + e.message); }
   if(stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
   video.srcObject = null;
@@ -1807,25 +2321,46 @@ async function runOnVideo(src, label){
   $("placeholder").hidden = true;
   frames = []; readingFile = true; mpRestart(); resetSnaps(); resetWarnings();
 
-  await new Promise(r => { video.onloadedmetadata = r; });
-  const total = video.duration || 0;
-  say("", "Reading the video…", "It plays through once; this takes about as long as the clip.");
-
-  await video.play();
+  await new Promise(r => { if(video.readyState >= 2) r(); else video.onloadeddata = r; });
+  if(me !== runId) return;
+  const total = video.duration;
   loop = true; recording = true;
   $("recDot").hidden = false;
-  const run = mediaTime => {
-    if(!loop) return;
+  paused = false; $("btnPause").textContent = "Pause"; $("btnPause").hidden = false;
+  const end = () => { loop = false; recording = false; $("recDot").hidden = true; $("btnPause").hidden = true; finish(); };
+
+  // A recording whose length the browser cannot tell (some phone recorders write
+  // none) cannot be stepped through. It is played instead, the old way.
+  if(!isFinite(total) || total <= 0){
+    $("btnPause").hidden = true;
+    say("", "Reading the video…", "It plays through once; this takes about as long as the clip.");
+    await video.play();
+    const run = mediaTime => {
+      if(!loop || me !== runId) return;
+      liveFrame(video, mediaTime, true, mediaTime, `${frames.length} frames with a pose.`, true);
+      $("recText").textContent = "reading";
+      nextFrame(video, run);
+    };
+    video.onended = () => { if(me === runId) end(); };
+    nextFrame(video, run);
+    return;
+  }
+
+  video.pause();
+  say("", "Reading the video…", "Frame by frame, so a slow phone gets the same answer as a fast one. You can pause at any point.");
+  const n = Math.floor(total * FILE_FPS);
+  for(let i = 0; i <= n; i++){
+    if(paused) await new Promise(r => { resumeRun = r; });
+    if(!loop || me !== runId) return;
+    const t = Math.min(i / FILE_FPS, Math.max(0, total - 0.01));
+    await seekTo(t);
+    if(!loop || me !== runId) return;
     // Same warnings as the live camera, on a clip that was already filmed --
     // which is the only way to see what went wrong in a take you cannot redo.
-    liveFrame(video, mediaTime, true, mediaTime,
-      total ? `${Math.round(100*mediaTime/total)}% through, ${frames.length} frames with a pose.` : null,
-      true);
-    $("recText").textContent = total ? Math.round(100*mediaTime/total) + "%" : "reading";
-    nextFrame(video, run);
-  };
-  video.onended = () => { loop = false; recording = false; $("recDot").hidden = true; finish(); };
-  nextFrame(video, run);
+    liveFrame(video, t, true, t, `${Math.round(100*t/total)}% through, ${frames.length} frames with a pose.`, true);
+    $("recText").textContent = Math.round(100*t/total) + "%";
+  }
+  end();
 }
 
 $("fileInput").addEventListener("change", ev => {
@@ -1833,9 +2368,10 @@ $("fileInput").addEventListener("change", ev => {
   // The file's own name, so a screen about a recording says WHICH recording.
   if(f) runOnVideo(URL.createObjectURL(f), f.name || "video file");
 });
-// The example clip is optional and is not part of the page. If nobody put one
-// at ./sample/clip.mp4, the card simply never appears.
-has(SAMPLE).then(ok => { if(ok) $("goSample").hidden = false; });
+// The example clips are optional and are not part of the page. If a clip is not
+// in ./sample/, its card simply never appears.
+for(const [id, [src]] of Object.entries(SAMPLES))
+  has(src).then(ok => { if(ok){ $(id).hidden = false; $("goSample").hidden = false; } });
 
 /* ---- result ---- */
 let shown = null;
@@ -1916,11 +2452,12 @@ function srcLabel(h){
     const min = h.durSec ? Math.max(1, Math.round(h.durSec / 60)) : null;
     return `<span class="src call">With clinician</span> live call${min ? `, ${min} min` : ""}`;
   }
-  const how = h.src === "camera" ? "filmed live" : h.src === "example clip" ? "example clip" : "from a video";
+  const how = h.src === "camera" ? "filmed live" : String(h.src).startsWith("example clip") ? h.src : "from a video";
   return `<span class="src">On your own</span> ${how}`;
 }
 
 function renderHome(){
+  refreshMe();
   const a = histRead();
   const last = a[a.length - 1];
   if(!last){
@@ -1938,8 +2475,31 @@ function renderHome(){
     " saved. Latest: " + (last.src === "call" ? "with clinician." : "on your own.");
 }
 
+/* ?example=history fills History with four made-up weeks, so the screen can be
+   seen (and photographed) filled in. It is labelled on screen, never saved, and
+   never sent. */
+const EXAMPLE = new URLSearchParams(location.search).get("example") === "history";
+function exampleRows(){
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const out = [];
+  const t0x = dayStart(Date.now()) - 55 * DAY_MS + 10 * 3600000;
+  const weekly = [45, 53, 60, 66, 71, 75, 78, 80];
+  const days = weekly.map((_, w) => (w % 2 ? [0, 2, 4, 6] : [0, 2, 5]).map(d => w * 7 + d));
+  days.forEach((ds, w) => ds.forEach(d => {
+    const arc = weekly[w] + (rnd() - 0.5) * 10, p5 = 30 + (rnd() - 0.5) * 6;
+    out.push({ at: t0x + d * DAY_MS + rnd() * 6 * 3600000, src: rnd() < 0.25 ? "call" : "own", ok: true,
+               arc: +arc.toFixed(1), p5: +p5.toFixed(1), p95: +(p5 + arc).toFixed(1), reps: 5,
+               spread: +(3 + rnd() * 3).toFixed(1), fail: null });
+  }));
+  out.push({ at: t0x + 43 * DAY_MS + 5 * 3600000, src: "own", ok: false, arc: null, reps: 0,
+             fail: "Your upper body was cut off.", warnSec: 14.2 });
+  return out.sort((x, y) => x.at - y.at);
+}
 function renderHistory(){
-  const a = histRead();
+  const a = EXAMPLE ? exampleRows() : histRead();
+  $("histExample").hidden = !EXAMPLE;
+  if(EXAMPLE) $("histServer").hidden = true;
+  $("histClear").hidden = EXAMPLE;
 
   if(histBroken){
     $("histEmpty").hidden = false;
@@ -1951,20 +2511,7 @@ function renderHistory(){
   }
   $("histListBox").hidden = a.length === 0;
 
-  $("histList").innerHTML = a.slice().reverse().map(h => h.ok
-    ? `<li><span class="when">${esc(fmtWhen(h.at))}</span>` +
-      `<span class="val">${Math.round(h.arc)}&deg;</span>` +
-      `<span class="meta">${Math.round(h.p5)}&deg; to ${Math.round(h.p95)}&deg;` +
-      `${h.reps ? `, over ${h.reps} repetitions` : ""}` +
-      `${h.spread ? `. They disagreed by up to <b>${h.spread}&deg;</b>` : ""}` +
-      `${h.warnSec ? `. Framing warnings for <b>${h.warnSec}s</b>` : ""}.` +
-      `<br>${srcLabel(h)}</span></li>`
-    : `<li class="bad"><span class="when">${esc(fmtWhen(h.at))}</span>` +
-      `<span class="val">no<br>angle</span>` +
-      `<span class="meta">${esc(h.fail)}` +
-      `${h.warnSec ? ` Framing warnings for <b>${h.warnSec}s</b>.` : ""}` +
-      `<br>${srcLabel(h)}</span></li>`
-  ).join("");
+  paintWeeks(a);
 
   /* ---- F4: is the change bigger than the measurement's own spread? ----
      Only measured takes can be compared, and only the two most recent of them.
@@ -1972,47 +2519,161 @@ function renderHistory(){
      against the disagreement BETWEEN REPETITIONS, which is the app's own noise
      and not a validated accuracy. A change that clears it is "not simply the
      spread" -- never "a real improvement". */
-  const rows = a.filter(h => h.ok && h.arc !== null);
-  if(rows.length < 2){ $("histChangeBox").hidden = true; return; }
-  $("histChangeBox").hidden = false;
-
-  const b = rows[rows.length-1], p = rows[rows.length-2];
-  const delta = b.arc - p.arc;
-  const noise = Math.max(p.spread || 0, b.spread || 0);
-  const days = Math.round((new Date(new Date(b.at).toDateString())
-                         - new Date(new Date(p.at).toDateString())) / 86400000);
-
-  $("histLabel").textContent = days === 0 ? "Change, within the same day"
-                             : days === 1 ? "Change since yesterday"
-                             : "Change over " + days + " days";
-  $("histFigure").innerHTML =
-    (delta >= 0 ? "+" : "&minus;") + Math.abs(delta).toFixed(1) + "<small>&deg;</small>";
-
-  const between = `From <b>${Math.round(p.arc)}&deg;</b> (${esc(fmtWhen(p.at))}) to ` +
-                  `<b>${Math.round(b.arc)}&deg;</b> (${esc(fmtWhen(b.at))}).`;
-  let verdict, cleared = false;
-  if(!noise){
-    verdict = "Neither take had enough repetitions to show how much they disagreed with one " +
-      "another, so there is nothing here to judge this change against.";
-  } else if(Math.abs(delta) > noise){
-    cleared = true;
-    verdict = `Inside those two takes the repetitions disagreed by up to <b>${noise}&deg;</b>, ` +
-      `and this change is larger than that, so it is <b>not simply the spread</b>. ` +
-      `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;.`;
-  } else {
-    verdict = `Inside those two takes the repetitions already disagreed by up to ` +
-      `<b>${noise}&deg;</b>, so a change of ${Math.abs(delta).toFixed(1)}&deg; ` +
-      `<b>is no larger than the measurement's own spread</b>. Film more repetitions, ` +
-      `or wait &mdash; a week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;.`;
-  }
-  // The goniometer caveat only qualifies a change that cleared the spread. Saying
-  // "the two takes differ by more than the takes wobble" under a verdict that they
-  // do not was a contradiction on screen (fixed 2026-12-03).
-  $("histWhy").innerHTML = between + "<br><br>" + verdict + "<br><br>" + (cleared
-    ? "Neither number was checked against a goniometer, so this says the two takes " +
-      "differ by more than the takes wobble &mdash; not that the knee has truly gained that much."
-    : "Neither number was checked against a goniometer.");
+  const c = changeCheck(a);
+  $("histChangeBox").hidden = !c;
+  if(!c) return;
+  $("histLabel").textContent = c.label; $("histFigure").innerHTML = c.figure; $("histWhy").innerHTML = c.why;
 }
+
+/* F4 as one function, so the patient's History and the clinician's view of that
+   patient say the same thing about the same takes. `a` is any list of records,
+   oldest first; null when none of them has an angle.
+
+   Week by week, not take by take (changed 2026-12-06). One take wobbles with the
+   day and with where the phone stood: two takes on the same day differed by 13 deg.
+   So each week is summed up by its MIDDLE take (the median, which one bad take
+   cannot drag), and two weeks are compared. Weeks count from the first take:
+   week 1 is its first seven days.
+
+   When is a change "not simply the variation"? Takes within a week vary by some
+   amount s (their standard deviation). The middle of n takes wobbles less, by
+   about s / sqrt(n), so more takes make smaller changes visible. The change must
+   be larger than twice the combined wobble of the two weeks,
+       2 * sqrt(s1^2/n1 + s2^2/n2),
+   the usual two-standard-error rule. A week with only one take has no take-to-take
+   spread, so that take's own repetition spread stands in for s; it is smaller than
+   the real day-to-day spread, which is said on screen as "about". */
+const DAY_MS = 86400000;
+function dayStart(t){ const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+/* Week 1 starts on the day of the first take, refused or not, so a take keeps its
+   week number when the chart shows only the last few weeks (pass that start as t0). */
+function weekZero(a){ return a.length ? dayStart(Math.min(...a.map(h => h.at))) : null; }
+/* Calendar days, not 24-hour steps: a week that crosses a clock change still starts at midnight. */
+function addDays(t, k){ const d = new Date(t); d.setDate(d.getDate() + k); return d.getTime(); }
+function weekNo(t, t0){ return Math.floor(Math.round((dayStart(t) - t0) / DAY_MS) / 7); }
+function weeksOf(a, t0){
+  const rows = a.filter(h => h.ok && h.arc !== null && h.arc !== undefined).slice().sort((x, y) => x.at - y.at);
+  if(!rows.length) return [];
+  if(t0 === undefined || t0 === null) t0 = weekZero(a);
+  const W = [];
+  for(const h of rows){
+    const i = weekNo(h.at, t0);
+    (W[i] = W[i] || { n: i + 1, start: addDays(t0, i * 7), takes: [] }).takes.push(h);
+  }
+  return W.filter(Boolean).map(w => {
+    const v = w.takes.map(h => h.arc);
+    w.count = v.length; w.median = median(v);
+    w.sd = v.length >= 2 ? stdev(v) : (w.takes[0].spread || null);
+    return w;
+  });
+}
+const nTakes = n => n + (n === 1 ? " take" : " takes");
+
+function changeCheck(a){
+  const W = weeksOf(a);
+  if(!W.length) return null;
+  const b = W[W.length-1];
+
+  if(W.length < 2){
+    const why = `The middle of ${nTakes(b.count)} in week ${b.n}` +
+      (b.count >= 2 ? `; they vary by about <b>${b.sd.toFixed(1)}&deg;</b>.` : ".") +
+      `<br><br>A change can be judged once there is a second week to compare with.`;
+    return { label: `Week ${b.n}: typical angle`, figure: Math.round(b.median) + "<small>&deg;</small>",
+             why, short: `week ${b.n}: ${Math.round(b.median)}° typical, ${nTakes(b.count)}`,
+             cleared: false, delta: null, noise: b.sd, weeks: W };
+  }
+
+  const p = W[W.length-2];
+  const delta = b.median - p.median;
+  const thr = (p.sd && b.sd) ? 2 * Math.sqrt(p.sd * p.sd / p.count + b.sd * b.sd / b.count) : null;
+  const noise = (p.sd && b.sd) ? Math.max(p.sd, b.sd) : null;
+  const label = `Week ${p.n} to week ${b.n}`;
+  const figure = (delta >= 0 ? "+" : "&minus;") + Math.abs(delta).toFixed(1) + "<small>&deg;</small>";
+  const between = `Typical angle <b>${Math.round(p.median)}&deg;</b> in week ${p.n} (${nTakes(p.count)}), ` +
+                  `<b>${Math.round(b.median)}&deg;</b> in week ${b.n} (${nTakes(b.count)}).`;
+  let verdict, cleared = false;
+  if(thr === null){
+    verdict = "These weeks have too few repetitions to show how much a take varies, so there " +
+      "is nothing to judge this change against.";
+  } else if(Math.abs(delta) > thr){
+    cleared = true;
+    verdict = `Takes within a week vary by about <b>${noise.toFixed(1)}&deg;</b>. With this many takes, ` +
+      `a change above <b>${thr.toFixed(1)}&deg;</b> is more than that, so this change is ` +
+      `<b>not simply the variation</b>.`;
+  } else {
+    verdict = `Takes within a week vary by about <b>${noise.toFixed(1)}&deg;</b>. With this many takes, ` +
+      `only a change above <b>${thr.toFixed(1)}&deg;</b> would be more than that, so this one ` +
+      `<b>could still be the variation</b>. More takes each week make smaller changes visible.`;
+  }
+  const why = between + "<br><br>" + verdict + "<br><br>" + (cleared
+    ? "Neither week was checked against a goniometer, so this says the weeks differ by more " +
+      "than the takes vary &mdash; not that the knee has truly gained that much."
+    : "Neither week was checked against a goniometer.");
+  const sign = (delta >= 0 ? "+" : "−") + Math.abs(delta).toFixed(1) + "°";
+  const short = thr === null ? `${sign} week ${p.n} to ${b.n} — too few repetitions to judge`
+              : cleared ? `${sign} week ${p.n} to ${b.n} — more than the variation`
+              : `${sign} week ${p.n} to ${b.n} — within the variation`;
+  return { label, figure, why, short, cleared, delta, noise, weeks: W };
+}
+
+/* One take, as a line in a week's card. */
+function histLi(h){
+  return h.ok
+    ? `<li><span class="when">${esc(fmtWhen(h.at))}</span>` +
+      `<span class="val">${Math.round(h.arc)}&deg;</span>` +
+      `<span class="meta">${Math.round(h.p5)}&deg; to ${Math.round(h.p95)}&deg;` +
+      `${h.reps ? `, over ${h.reps} repetitions` : ""}` +
+      `${h.spread ? `. Repetitions varied by about <b>${h.spread}&deg;</b>` : ""}` +
+      `${h.warnSec ? `. Framing warnings for <b>${h.warnSec}s</b>` : ""}.` +
+      `<br>${srcLabel(h)}</span></li>`
+    : `<li class="bad"><span class="when">${esc(fmtWhen(h.at))}</span>` +
+      `<span class="val">no<br>angle</span>` +
+      `<span class="meta">${esc(h.fail)}` +
+      `${h.warnSec ? ` Framing warnings for <b>${h.warnSec}s</b>.` : ""}` +
+      `<br>${srcLabel(h)}</span></li>`;
+}
+
+/* How many weeks the chart and the week cards show. The change card above them
+   always compares the last two weeks, whatever is picked here. */
+let histSpan = "all", histRows = [];
+function inSpan(a){
+  const t0 = weekZero(a);
+  if(histSpan === "all" || t0 === null) return a;
+  const last = Math.max(...a.map(h => weekNo(h.at, t0)));
+  return a.filter(h => weekNo(h.at, t0) > last - Number(histSpan));
+}
+function paintWeeks(a){
+  histRows = a;
+  const t0 = weekZero(a), shown = inSpan(a);
+  const total = t0 === null ? 0 : Math.max(...a.map(h => weekNo(h.at, t0))) + 1;
+  $("histSpan").hidden = total <= 4;
+  $("histSpan").querySelector('[data-k="8"]').hidden = total <= 8;
+  for(const b of $("histSpan").querySelectorAll("button")) b.classList.toggle("on", b.dataset.k === String(histSpan));
+  drawTrend(shown, { svg: "histTrend", box: "histTrendBox", note: "histTrendNote" }, t0);
+  const stats = new Map(weeksOf(a, t0).map(w => [w.n, w]));
+  const groups = [];
+  for(const h of shown){ const n = weekNo(h.at, t0) + 1; (groups[n] = groups[n] || []).push(h); }
+  const dd = t => new Date(t).toLocaleDateString(undefined, { month:"short", day:"numeric" });
+  const cards = [];
+  groups.forEach((g, n) => {
+    if(!g) return;
+    const w = stats.get(n), start = addDays(t0, (n - 1) * 7);
+    const bad = g.filter(h => !h.ok).length, good = g.length - bad;
+    const counts = nTakes(good) + (bad ? `, ${bad} refused` : "");
+    const val = w ? `<span class="wv">${Math.round(w.median)}&deg;<small>typical</small></span>`
+                  : `<span class="wv none">no angle<small>this week</small></span>`;
+    cards.push(`<details class="wk"${cards.length ? "" : ""}><summary><span class="wl">` +
+      `<span class="wn">Week ${n}</span><span class="wm">${esc(dd(start))} &ndash; ${esc(dd(addDays(start, 6)))} &middot; ${counts}</span>` +
+      `</span>${val}</summary><ul class="hist">${g.slice().reverse().map(histLi).join("")}</ul></details>`);
+  });
+  cards.reverse();
+  if(cards.length) cards[0] = cards[0].replace('<details class="wk">', '<details class="wk" open>');
+  $("histWeeks").innerHTML = cards.join("");
+}
+$("histSpan").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-k]"); if(!b) return;
+  histSpan = b.dataset.k; paintWeeks(histRows);
+});
 
 $("histClear").addEventListener("click", () => {
   if(!confirm("Delete every measurement saved on this device? This cannot be undone.")) return;
@@ -2033,7 +2694,7 @@ function finish(){
     return;
   }
   let r;
-  try { r = measure(frames, dims.W, dims.H); }
+  try { r = measure(frames, dims.W, dims.H, runSide); }
   catch(e){
     showScreen("capture");
     fail("The measurement failed: " + (e && e.message ? e.message : e));
@@ -2058,14 +2719,28 @@ function show(r){
     $("heroFigure").innerHTML = Math.round(r.arc) + "<small>&deg;</small>";
     const sp = [r.spreadBent, r.spreadStraight].filter(v => v !== undefined);
     const worst = sp.length ? Math.max(...sp) : null;
+    /* Show the repetitions themselves, not only a summary of how they differ: "most bent
+       in each repetition: 80, 85, 92" says what was compared, which "disagree by 9.7"
+       never did. The figure after it is a standard deviation, so it says "about". */
+    /* The repetitions are the moves AWAY from rest, so list the far end of each one:
+       the most bent point when the patient rests straight, the straightest point when
+       they rest bent (a seated knee extension). Then the list has one value per
+       repetition, the same count as "over 5 repetitions". */
+    const fvAll = r.trace ? r.trace.fv : [];
+    const farIdx = r.away === -1 ? (r.straightIdx || []) : (r.bentIdx || []);
+    const farRaw = farIdx.map(i => fvAll[i]).filter(v => v !== undefined && !isNaN(v));
+    const farEach = farRaw.map(v => Math.round(v));
+    const farSd = farRaw.length >= 2 ? stdev(farRaw) : worst;
+    const pastRange = farEach.some(v => v < Math.round(r.p5) || v > Math.round(r.p95));
     $("heroRange").innerHTML =
       `from <b>${Math.round(r.p5)}&deg;</b> at the straightest to <b>${Math.round(r.p95)}&deg;</b> ` +
       `at the most bent, over <b>${r.reps}</b> repetitions` +
-      (worst === null ? "" :
-        `<br><br>The repetitions disagree with one another by up to <b>${worst.toFixed(1)}&deg;</b>. ` +
-        (worst > WEEKLY_CHANGE
-          ? `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;, so readings this spread out cannot show a week's progress yet.`
-          : `A week of recovery moves a knee about ${WEEKLY_CHANGE}&ndash;15&deg;, so a change that size would show above this spread.`));
+      (farEach.length >= 2
+        ? `<br><br>${r.away === -1 ? "Straightest" : "Most bent"} in each repetition: ` +
+          `<b>${farEach.map(v => v + "&deg;").join(", ")}</b>.` +
+          (farSd === null ? "" : ` From one repetition to the next, this varies by about <b>${farSd.toFixed(1)}&deg;</b>.`) +
+          (pastRange ? " The range above leaves out brief extremes, so one repetition can reach past it." : "")
+        : worst === null ? "" : `<br><br>From one repetition to the next, the angle varies by about <b>${worst.toFixed(1)}&deg;</b>.`);
     $("heroBox").style.borderColor = "var(--ok-line)";
     $("heroBox").style.background  = "var(--ok-bg)";
   } else {
@@ -2110,13 +2785,28 @@ function show(r){
       ? row("skip", title, UNTESTED)
       : row(v ? "pass" : "fail", title, v ? passDetail : failDetail);
 
+  /* Said, not acted on: the cross-check in measure() can be fooled by the body
+     shifting on the chair, so it never refuses a take by itself. */
+  $("legWarn").hidden = !r.otherMoved;
+  if(r.otherMoved){
+    const o = r.side === "L" ? "right" : "left";
+    $("legWarn").innerHTML = `<b>Check which knee you chose.</b> You chose your ${sideWord(r.side)} knee, `
+      + `but your ${o} leg moved more. If it was your ${o} knee you exercised, press Start over, `
+      + `choose your ${o} knee and measure again.`;
+  }
   $("checks").innerHTML = [
     chk(r.torsoSeen, "The upper body was in the picture",
       "The shoulder was found above the hip, as it is on a person sitting upright, so the hip was located from the body.",
-      "The shoulder was drawn beside the hip instead of above it. That happens when the upper body is cut off, and the hip is then a guess."),
+      (r.hipGuessed ? "For most of the recording the shoulder" : "The shoulder") + " was drawn beside the hip instead of above it. That happens when the upper body is cut off, and the hip is then a guess."),
     chk(r.plausible, "The leg is in proportion",
       "Thigh and lower leg came out close to the same length on screen, which is what a leg filmed from the side looks like.",
       "The lower leg came out " + r.ratio + " times as long as the thigh, which does not happen when a leg is filmed from the side."),
+    r.hipGuessed
+      ? row("skip", "You were side-on to the camera",
+          "Not judged. With the upper body cut off, the hips were guesses, so how far apart they sat says nothing.")
+      : chk(r.sideOn, "You were side-on to the camera",
+      "Your two hips sat almost on top of each other in the picture, as they do when you sit sideways to the camera.",
+      "Your two hips were far apart in the picture, so you were facing the camera. From there the knee bends toward the camera and the angle comes out wrong, even when it looks normal."),
     chk(r.legsApart, "Your two legs stayed apart",
       "At full stretch the two ankles were clearly apart, so each trace belongs to one leg.",
       "Your ankles overlapped the whole time, so the app could not tell your two legs apart."),
@@ -2124,7 +2814,8 @@ function show(r){
       `It swung ${Math.round(r.arc)}&deg;, which is enough to read repetitions from.`,
       `It swung ${Math.round(r.arc)}&deg;. Below ${MIN_ARC}&deg; there is no repetition to measure.`),
     chk(r.reps === undefined ? undefined : r.reps >= 2, "There was more than one repetition",
-      `${r.reps} complete bend-and-straighten cycles on the ${r.side === "L" ? "left" : "right"} leg, so the readings can be compared with one another.`,
+      `${r.reps} complete bend-and-straighten cycles on the ${r.side === "L" ? "left" : "right"} leg, so the readings can be compared with one another.`
+        + (r.cutAt !== undefined ? ` You did ${r.repsSeen}; only the first five were measured, up to ${r.cutAt}s.` : ""),
       `${r.reps} complete bend-and-straighten cycles, where two is the fewest that can be compared.`),
     r.inShot === undefined
       ? row("skip", "Hip, knee and ankle stayed in frame", UNTESTED)
@@ -2276,12 +2967,39 @@ function iceReady(p){
 const pack = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const unpack = s => JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
 
+/** What each side is told about the picture during a call through the server.
+    "" clears it; "waiting" while the two phones try to reach each other;
+    "failed"/"disconnected" when they cannot. The numbers keep coming either way. */
+let noVidT = 0;
+function noVideo(why){
+  clearTimeout(noVidT);
+  // A link that cannot be made rarely says so quickly: ICE can sit in "connecting"
+  // for half a minute. Fifteen seconds without a picture is answer enough.
+  if(why === "waiting") noVidT = setTimeout(() => {
+    if((roomWs || docWs) && !(pc && pc.connectionState === "connected")) noVideo("failed");
+  }, 15000);
+  const who = role === "patient" ? (myClin ? myClin.name : "your clinician") : "the patient";
+  const text = !why ? ""
+    : why === "waiting" ? (role === "patient"
+        ? "Your angle and the framing check are going to " + who + " through the clinic's server. Connecting the video…"
+        : "The joints, the angle and the verdict come through the clinic's server. Connecting the video…")
+    : (role === "patient"
+        ? "The video could not get from your network to " + who + "'s. The call goes on: your angle and the framing check still reach them through the clinic's server."
+        : "No video: the two networks could not connect directly. The joints, the angle and the verdict still come through the clinic's server.");
+  const el = $(role === "patient" ? "pNoVid" : "remNoVid");
+  el.hidden = !text; el.textContent = text;
+}
 function newPeer(){
   const p = new RTCPeerConnection(RTC_CONF);
   p.onconnectionstatechange = () => {
     const s = p.connectionState;
-    if(s === "connected"){ callState("connected", "on"); onConnected(); }
-    else if(s === "connecting") callState("connecting", "wait");
+    // Through the clinic's server the call is already on before the video: the
+    // numbers travel through the server, so a picture that cannot get from one
+    // network to the other costs the picture, not the call.
+    const viaServer = !!(roomWs || docWs);
+    if(s === "connected"){ callState("connected", "on"); onConnected(); noVideo(""); }
+    else if(s === "connecting"){ if(!viaServer) callState("connecting", "wait"); }
+    else if(viaServer && (s === "failed" || s === "disconnected")) noVideo(s);
     else if(s === "failed"){
       callState("could not connect", "");
       showCallErr("The two devices could not reach each other. On one machine, or on the same " +
@@ -2363,7 +3081,7 @@ function docTick(mediaTime){
     docDims = { W, H };
     const res = mpDetect(mpSource(dv, W, H), mpClock(mediaTime));
     const lms = res && res.landmarks && res.landmarks[0] ? res.landmarks[0] : null;
-    const check = checkFrame(lms, W, H);
+    const check = checkFrame(lms, W, H, kneeSide);
     const legs = lms ? { L: leg(lms,"L",W,H), R: leg(lms,"R",W,H) } : null;
     const cv = $("docOverlay");
     const c2d = cv.getContext("2d");
@@ -2422,7 +3140,7 @@ function paintVitals(fbox, fel, rbox, rel, fx, check){
                               : check && check.state === "fix" ? " bad" : "");
   }
   if(callFlex.length > 30){
-    rel.innerHTML = Math.round(pct(callFlex,95) - pct(callFlex,5)) + "<small>&deg;</small>";
+    rel.innerHTML = Math.round(pct(callFlex,5)) + "&ndash;" + Math.round(pct(callFlex,95)) + "<small>&deg;</small>";
   } else rel.innerHTML = "&mdash;";
   rbox.className = "vital";
 }
@@ -2435,7 +3153,7 @@ $("pMake").addEventListener("click", async () => {
     for(const t of docStream.getTracks()) pc.addTrack(t, docStream);
     wireChannel(pc.createDataChannel("rom"));
     await pc.setLocalDescription(await pc.createOffer());
-    callState("waiting for the clinician", "wait");
+    if(!(roomWs || docWs)) callState("waiting for the clinician", "wait");
     $("pMake").disabled = true;
     $("pMake").textContent = "Gathering…";
     await iceReady(pc);
@@ -2454,7 +3172,7 @@ $("pJoin").addEventListener("click", async () => {
     const v = $("pAnswer").value.trim();
     if(!v){ showCallErr("Paste the clinician's reply code first."); return; }
     await pc.setRemoteDescription(unpack(v));
-    callState("connecting", "wait");
+    if(!(roomWs || docWs)) callState("connecting", "wait");
   }catch(e){ showCallErr("That reply code did not read as a reply: " + (e && e.message ? e.message : e)); }
 });
 
@@ -2468,7 +3186,7 @@ $("dAccept").addEventListener("click", async () => {
     pc.ondatachannel = ev => wireChannel(ev.channel);
     await pc.setRemoteDescription(unpack(v));
     await pc.setLocalDescription(await pc.createAnswer());
-    callState("connecting", "wait");
+    if(!(roomWs || docWs)) callState("connecting", "wait");
     $("dAccept").disabled = true;
     $("dAccept").textContent = "Gathering…";
     await iceReady(pc);
@@ -2498,6 +3216,7 @@ function copyFrom(area, btn){
     Everything here is drawn, never re-measured: the numbers are theirs. */
 function onPatientFrame(m){
   remDims = { W:m.w, H:m.h };
+  $("remPlaceholder").hidden = true;   // the joints are drawn even with no picture under them
   const cv = $("remOverlay");
   const xy = a => ({ x:a[0], y:a[1] });
   const legs = m.lm ? {
@@ -2516,7 +3235,7 @@ function onPatientFrame(m){
   $("rFlexBox").className = "vital" + (m.st === "ok" ? " good" : m.st === "stop" ? " bad" : "");
 
   if(callFlex.length > 30)
-    $("rRom").innerHTML = Math.round(pct(callFlex,95) - pct(callFlex,5)) + "<small>&deg;</small>";
+    $("rRom").innerHTML = Math.round(pct(callFlex,5)) + "&ndash;" + Math.round(pct(callFlex,95)) + "<small>&deg;</small>";
 
   /* The clinician's version of the refusal: the same verdict, worded for someone
      being handed a number rather than someone holding the camera. */
@@ -2567,6 +3286,7 @@ function hangUp(){
   saveCall();
   for(const w of [roomWs, docWs]) if(w){ try{ w.close(); }catch(e){} }
   roomWs = null; docWs = null;
+  $("pUnlink").hidden = false;
   docLoop = false;
   if(chan){ try{ chan.close(); }catch(e){} chan = null; }
   if(pc){ try{ pc.close(); }catch(e){} pc = null; }
@@ -2584,8 +3304,202 @@ function hangUp(){
    too. With no server (the static GitHub Pages copy) all of this switches off
    and the app is what it was: local history, and codes pasted by hand. */
 let serverOK = false, roomWs = null, docWs = null;
+
+/* ---- the account ----
+   {token, role, name, code} for a server account; {role, name, local:true} for a
+   profile kept on this phone when there is no server. */
+const AUTH_KEY = "telerom.auth.v1";
+function authRead(){ try{ return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); }catch(e){ return null; } }
+function authWrite(a){
+  try{ a ? localStorage.setItem(AUTH_KEY, JSON.stringify(a)) : localStorage.removeItem(AUTH_KEY); }catch(e){}
+}
+function authHeaders(extra = {}){
+  const a = authRead();
+  return a && a.token ? { ...extra, Authorization: "Bearer " + a.token } : extra;
+}
+
+let authMode = "signup", authRole = "patient", codeStep = false;
+function paintAuth(){
+  const login = serverOK && authMode === "login";
+  const signup = serverOK && !login;
+  $("authEmailBox").hidden = !signup;
+  $("authCodeBox").hidden = !(signup && codeStep);
+  for(const id of ["authName","authEmail","authPw"]) $(id).disabled = signup && codeStep;
+  for(const b of $("authRole").children) b.disabled = signup && codeStep;
+  $("authNameLbl").textContent = login ? "Name or email" : "Name";
+  for(const b of $("authMode").children) b.classList.toggle("on", b.dataset.m === authMode);
+  for(const b of $("authRole").children) b.classList.toggle("on", b.dataset.r === authRole);
+  $("authRoleBox").hidden = login;
+  $("authHint").hidden = !serverOK || login;
+  $("authPw").autocomplete = login ? "current-password" : "new-password";
+  $("authGo").textContent = !serverOK ? "Start" : login ? "Log in" : codeStep ? "Create account" : "Email me a code";
+  $("authErr").hidden = true;
+}
+function showAuth(){ applyServerUI(); paintAuth(); showScreen("auth"); }
+$("authMode").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-m]"); if(!b) return;
+  authMode = b.dataset.m; codeStep = false; paintAuth();
+});
+$("authBack").addEventListener("click", () => { codeStep = false; paintAuth(); });
+/* Show or hide what was typed in the password box. The eye shows what pressing it
+   will do next: open eye = show it, crossed-out eye = hide it again. */
+function setPwShown(on){
+  $("authPw").type = on ? "text" : "password";
+  $("eyeOpen").hidden = on; $("eyeShut").hidden = !on;
+  $("authPwEye").setAttribute("aria-label", on ? "Hide password" : "Show password");
+  $("authPwEye").setAttribute("aria-pressed", on ? "true" : "false");
+}
+$("authPwEye").addEventListener("click", () => { setPwShown($("authPw").type === "password"); $("authPw").focus(); });
+$("authResend").addEventListener("click", () => sendCode());
+
+/* Signing up, step one: the details go to the server, which mails a six-digit
+   code. Nothing is made yet; the account exists only once the code comes back. */
+async function sendCode(){
+  const name = $("authName").value.trim(), email = $("authEmail").value.trim(), pw = $("authPw").value;
+  if(name.length < 2) return authFail("Please type your name (at least 2 characters).");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return authFail("Please type your email address.");
+  if(pw.length < 6) return authFail("A password is at least 6 characters.");
+  $("authGo").disabled = true; $("authResend").disabled = true;
+  try{
+    const r = await fetch(apiUrl("api/signup/start"), { method:"POST", headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ role: authRole, name, email, password: pw, code: authRole === "patient" ? patientCode() : null }) });
+    const j = await r.json().catch(() => ({}));
+    if(r.status === 404 || r.status === 405)
+      return authFail("This server is an older version that cannot make accounts yet. Restart it (server/server.py) and try again.");
+    if(!r.ok) return authFail(j.error || ("The server said " + r.status + "."));
+    codeStep = true; paintAuth();
+    $("authCodeSent").textContent = `We sent a 6-digit code to ${email}. It works for ${j.minutes || 10} minutes.`;
+    $("authOtp").value = ""; $("authOtp").focus();
+  }catch(e){ authFail("Could not reach the clinic's server. Check the connection and try again."); }
+  finally{ $("authGo").disabled = false; $("authResend").disabled = false; }
+}
+$("authRole").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-r]"); if(!b) return;
+  authRole = b.dataset.r; paintAuth();
+});
+function authFail(msg){ $("authErr").hidden = false; $("authErr").textContent = msg; }
+
+/* A patient's takes live on the server; on a new phone, or after logging out,
+   History is filled back from there. Matched on the moment each take was made. */
+async function pullHistory(a){
+  if(!a || a.role !== "patient" || !a.token || !a.code) return;
+  try{
+    const r = await fetch(apiUrl("api/patients/" + a.code + "/records"), { cache:"no-store", headers: authHeaders() });
+    if(!r.ok) return;
+    const rows = await r.json();
+    const mine = histRead(), seen = new Set(mine.map(h => h.at));
+    for(const row of rows){
+      if(seen.has(row.at)) continue;
+      const { id, hasTrack, ...entry } = row;
+      mine.push(entry);
+    }
+    mine.sort((x, y) => x.at - y.at);
+    histWrite(mine);
+  }catch(e){ /* offline: History shows what this phone has */ }
+}
+
+$("authGo").addEventListener("click", async () => {
+  const name = $("authName").value.trim(), pw = $("authPw").value;
+  if(name.length < 2) return authFail("Please type your name (at least 2 characters).");
+  if(!serverOK){
+    const a = { role: authRole, name, local: true };
+    authWrite(a); enterApp(a); return;
+  }
+  const login = authMode === "login";
+  if(!login && !codeStep) return sendCode();
+  const otp = $("authOtp").value.trim();
+  if(!login && !/^\d{6}$/.test(otp)) return authFail("The code is the 6 digits in the email.");
+  $("authGo").disabled = true;
+  try{
+    const body = login ? { name, password: pw } : { email: $("authEmail").value.trim(), otp };
+    const r = await fetch(apiUrl(login ? "api/login" : "api/signup/verify"),
+      { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) return authFail(j.error || ("The server said " + r.status + "."));
+    const a = { token: j.token, ...j.user };
+    authWrite(a);
+    // History belongs to the account: drop what this phone measured before
+    // signing in, then fill it from the account's records on the server.
+    try{ localStorage.removeItem(HIST_KEY); localStorage.removeItem(PATIENT_KEY); }catch(e){}
+    setKnee(null);
+    if(a.code) try{ localStorage.setItem(PATIENT_KEY, a.code); }catch(e){}
+    $("authPw").value = ""; $("authOtp").value = ""; codeStep = false; setPwShown(false);
+    await pullHistory(a);
+    enterApp(a);
+  }catch(e){
+    authFail("Could not reach the clinic's server. Check the connection and try again.");
+  }finally{ $("authGo").disabled = false; }
+});
+
+$("logout").addEventListener("click", async () => {
+  const a = authRead();
+  if(a && a.token){
+    if(!confirm(a.role === "clinician" ? "Log out? You stop being available for calls."
+      : "Log out? This phone's copy of your History is removed. It stays on the clinic's server, and comes back when you log in.")) return;
+    $("availSw").checked = false; stopWaiting();
+    try{ await fetch(apiUrl("api/logout"), { method:"POST", headers: authHeaders() }); }catch(e){}
+    try{ localStorage.removeItem(HIST_KEY); localStorage.removeItem(PATIENT_KEY); }catch(e){}
+    setKnee(null);
+  }
+  authWrite(null);
+  authMode = "login";
+  showAuth();
+});
+
+function paintWho(a){
+  $("homeWho").hidden = !a;
+  if(!a) return;
+  $("homeWhoText").innerHTML = `<b>${esc(a.name)}</b> &middot; ${a.role === "clinician" ? "clinician" : "patient"}` +
+    (a.local ? " &middot; on this phone" : "");
+  $("clinicWhoText").innerHTML = `<b>${esc(a.name)}</b> &middot; clinician`;
+  paintAsk();
+}
+
+/* Patient: their clinician asked for a call. Shown on Home and on the call screen
+   until the patient calls (the server clears it) or dismisses it. The patient
+   still starts the call; a request never connects anything. */
+function paintAsk(){
+  const a = authRead() || {};
+  const on = !!(serverOK && a.token && a.role === "patient" && a.asked && a.clinician);
+  for(const id of ["homeAsk", "callAsk"]){
+    const el = $(id); el.hidden = !on;
+    if(!on) continue;
+    el.querySelector(".askwho").textContent = a.clinician.name;
+    el.querySelector(".askwhen").textContent = fmtWhen(a.asked);
+  }
+}
+let meAt = 0;
+async function refreshMe(){
+  const a = authRead();
+  if(!(serverOK && a && a.token) || performance.now() - meAt < 15000) return;
+  meAt = performance.now();
+  try{
+    const r = await fetch(apiUrl("api/me"), { cache:"no-store", headers: authHeaders() });
+    if(r.ok){ authWrite({ ...authRead(), ...(await r.json()).user }); paintAsk(); }
+  }catch(e){}
+}
+for(const id of ["homeAsk", "callAsk"]){
+  $(id).querySelector(".askgo").addEventListener("click", () => openCall());
+  $(id).querySelector(".askno").addEventListener("click", async () => {
+    try{ await fetch(apiUrl("api/ask"), { method:"DELETE", headers: authHeaders() }); }catch(e){}
+    authWrite({ ...authRead(), asked: null }); paintAsk();
+  });
+}
+
+/* Into the app proper. Home-screen shortcuts from the manifest land here. */
+function enterApp(a){
+  paintWho(a);
+  applyServerUI();
+  const go = new URLSearchParams(location.search).get("go");
+  if(go === "call") openCall();
+  else if(go === "history"){ renderHistory(); showScreen("history"); }
+  else if(go === "film"){ showScreen("practice"); $("goFilm").click(); }
+  else showScreen("home");
+}
 const PATIENT_KEY = "telerom.patient.v1";
 function patientCode(){
+  const acct = authRead();
+  if(acct && acct.code) return acct.code;            // a patient account owns its code
   try{
     let c = localStorage.getItem(PATIENT_KEY);
     if(!c || !/^[A-Z0-9]{6}$/.test(c)){
@@ -2603,10 +3517,10 @@ function applyServerUI(){
   for(const el of document.querySelectorAll("[data-server]")) el.hidden = !serverOK;
   for(const el of document.querySelectorAll("[data-noserver]")) el.hidden = serverOK;
   $("pRoomBox").hidden = !serverOK; $("pManual").hidden = serverOK;
-  $("dRoomBox").hidden = !serverOK; $("dManual").hidden = serverOK;
-  $("roleR").hidden = !serverOK;
-  const code = serverOK ? patientCode() : null;
-  $("histServer").hidden = !code;
+  $("dRoomBox").hidden = true; $("dManual").hidden = serverOK;   // with a server, calls ring: no code to type
+  const acct = authRead();
+  const code = serverOK && acct && acct.role === "patient" ? patientCode() : null;
+  $("histServer").hidden = !code || EXAMPLE;
   if(code) $("histCode").textContent = code;
 }
 async function checkServer(){
@@ -2620,7 +3534,8 @@ async function checkServer(){
 /* One take, as joint positions: the hip, knee and ankle of both legs, about
    twelve times a second, plus the knee angle on the measured side. */
 function uploadTake(entry, side){
-  const code = serverOK ? patientCode() : null;
+  const acct = authRead();
+  const code = serverOK && acct && acct.token && acct.role === "patient" ? patientCode() : null;
   if(!code || !entry) return;
   const pt = q => [Math.round(q.x), Math.round(q.y)];
   const track = []; let last = -1;
@@ -2632,7 +3547,7 @@ function uploadTake(entry, side){
       fx: g ? +flexion(g.hip, g.knee, g.ankle).toFixed(1) : null,
       lm: { L:[pt(f.L.hip), pt(f.L.knee), pt(f.L.ankle)], R:[pt(f.R.hip), pt(f.R.knee), pt(f.R.ankle)] } });
   }
-  fetch(apiUrl("api/records"), { method:"POST", headers:{ "Content-Type":"application/json" },
+  fetch(apiUrl("api/records"), { method:"POST", headers: authHeaders({ "Content-Type":"application/json" }),
     body: JSON.stringify({ patient: code, record: { ...entry, frames: track } }) })
     .catch(() => { /* offline: the take is still in this phone's History */ });
 }
@@ -2650,27 +3565,110 @@ function waitValue(id, ms = 30000){
 }
 function roomSay(id, text){ $(id).hidden = !text; $(id).textContent = text || ""; }
 
-/* Patient: open a room, show its code, and when the clinician joins, do the same
-   invite / reply exchange the manual codes do -- only the server carries them. */
-$("pRoom").addEventListener("click", () => {
-  if(!docStream){ showCallErr("Turn on the camera first — there is nothing to send yet."); return; }
+/* ---------- calls between accounts ----------
+   Opening the app connects nothing. The call screen opens on the account's own side:
+   a patient sees who they call (linked once, by the clinician's clinic code) and a
+   Call button; a clinician waits for rings. Only when the patient presses Call does
+   the server open a room and ring that one clinician; only when the clinician
+   answers do the two phones set up the video between themselves. */
+function openCall(){
+  const a = authRead();
+  $("rolePick").hidden = true; $("callPill").hidden = false;
+  $("sidePatient").hidden = true; $("sideDoc").hidden = true;
+  if(a && a.role === "clinician"){
+    role = "doctor"; $("sideDoc").hidden = false; barRole = null;
+  } else if(a){
+    role = "patient"; $("sidePatient").hidden = false; barRole = null;
+    if(serverOK && a.token) paintClin(); else { $("pLinkBox").hidden = true; $("pWhoBox").hidden = true; }
+  } else {
+    $("rolePick").hidden = false; barRole = null;
+  }
+  showScreen("doctor");
+}
+
+/* Patient: who they call. */
+let myClin = null;
+async function paintClin(fresh){
+  if(!fresh){
+    try{
+      const r = await fetch(apiUrl("api/me"), { cache:"no-store", headers: authHeaders() });
+      if(r.ok){ fresh = (await r.json()).user; }
+    }catch(e){}
+  }
+  if(fresh){ authWrite({ ...authRead(), ...fresh }); }
+  myClin = (authRead() || {}).clinician || null;
+  $("pLinkBox").hidden = !!myClin; $("pWhoBox").hidden = !myClin;
+  $("pRoom").disabled = !myClin || !!roomWs;
+  $("pUnlink").hidden = !!roomWs;
+  $("pRoom").textContent = myClin ? "Call " + myClin.name : "Call";
+  if(myClin){ $("pWhoName").textContent = myClin.name; paintOnline(myClin.online); }
+  paintAsk();
+}
+function paintOnline(on){
+  $("pWhoOn").textContent = on ? "Available for calls now" : "Not available right now — a call keeps ringing until they are";
+  $("pWhoOn").classList.toggle("live", !!on);
+}
+$("pLinkGo").addEventListener("click", async () => {
+  $("docErr").hidden = true;
+  const clinic = $("pLinkIn").value.trim().toUpperCase();
+  if(!/^[A-Z0-9]{6}$/.test(clinic)) return showCallErr("The clinic code is six letters and numbers.");
+  try{
+    const r = await fetch(apiUrl("api/link"), { method:"POST",
+      headers: authHeaders({ "Content-Type":"application/json" }), body: JSON.stringify({ clinic }) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) return showCallErr(j.error || ("The server said " + r.status + "."));
+    $("pLinkIn").value = ""; paintClin(j.user);
+  }catch(e){ showCallErr("Could not reach the clinic's server."); }
+});
+$("pUnlink").addEventListener("click", async () => {
   if(roomWs) return;
-  $("pRoom").disabled = true;
-  const ws = roomWs = new WebSocket(wsUrl("role=patient&patient=" + encodeURIComponent(patientCode() || "")));
+  if(!confirm("Change your clinician? You will type a new clinic code.")) return;
+  try{
+    const r = await fetch(apiUrl("api/link"), { method:"DELETE", headers: authHeaders() });
+    if(r.ok) paintClin((await r.json()).user);
+  }catch(e){ showCallErr("Could not reach the clinic's server."); }
+});
+
+/* Patient: call. When the clinician answers, do the same invite / reply exchange
+   the manual codes do -- only the server carries them. */
+function callIdle(){
+  $("pCancel").hidden = true;
+  $("pRoom").disabled = !myClin;
+  $("pUnlink").hidden = false;   // back: changing clinician is only for between calls
+}
+$("pRoom").addEventListener("click", () => {
+  $("docErr").hidden = true;
+  if(!docStream){ showCallErr("Turn on the camera first and check the framing. Nothing is sent until you call."); return; }
+  if(roomWs || !myClin) return;
+  const a = authRead() || {};
+  $("pRoom").disabled = true; $("pCancel").hidden = false;
+  // Changing clinician mid-call cannot work, so the button is not shown at all.
+  $("pUnlink").hidden = true;
+  roomSay("pRoomState", "Calling " + myClin.name + "…");
+  const ws = roomWs = new WebSocket(wsUrl("role=patient&token=" + encodeURIComponent(a.token || "")));
   ws.onmessage = async ev => {
     let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
     if(m.k === "room"){
-      $("pRoomCode").hidden = false;
-      $("pRoomCode").textContent = m.code.slice(0,3) + " " + m.code.slice(3);
-      roomSay("pRoomState", "Waiting for your clinician to type this code.");
+      roomSay("pRoomState", m.online ? "Ringing " + myClin.name + "…"
+        : myClin.name + " does not have the app open right now. It keeps ringing until they open it, or you cancel.");
+      callState("ringing", "wait");
+      paintOnline(!!m.online);   // the line under their name, as of now
+      authWrite({ ...authRead(), asked: null }); paintAsk();   // calling answers a request
     } else if(m.k === "peer"){
-      roomSay("pRoomState", "Your clinician joined. Connecting the video…");
+      $("pCancel").hidden = true;
+      roomSay("pRoomState", myClin.name + " answered. Connecting the video…");
+      callState("connected", "on"); onConnected(); noVideo("waiting");
       try{
         if(!pc) $("pMake").click();
         ws.send(JSON.stringify({ k:"offer", code: await waitValue("pOffer") }));
       }catch(e){ showCallErr("Could not set up the call: " + e.message); }
     } else if(m.k === "answer"){
       $("pAnswer").value = m.code; $("pJoin").click();
+    } else if(m.k === "declined"){
+      roomSay("pRoomState", myClin.name + " can't take the call right now. Try again a little later.");
+      callState("not connected", ""); ws.close();
+    } else if(m.k === "error"){
+      showCallErr(m.why); roomSay("pRoomState", "");
     } else if(m.k === "saved"){
       roomSay("pRoomState", "This call was saved to your records.");
     } else if(m.k === "left"){
@@ -2678,20 +3676,185 @@ $("pRoom").addEventListener("click", () => {
     }
   };
   ws.onerror = () => showCallErr("Could not reach the clinic's server.");
-  ws.onclose = () => { if(roomWs === ws) roomWs = null; $("pRoom").disabled = false; };
+  ws.onclose = () => { if(roomWs === ws) roomWs = null; callIdle(); };
+});
+$("pCancel").addEventListener("click", () => {
+  if(roomWs){ try{ roomWs.close(); }catch(e){} roomWs = null; }
+  roomSay("pRoomState", "Call cancelled."); callState("not connected", ""); callIdle();
 });
 
-/* Clinician: join by the patient's call code. */
-$("dRoomJoin").addEventListener("click", () => {
-  const code = $("dRoomIn").value.replace(/\D/g, "");
-  if(code.length !== 6){ showCallErr("The call code is six digits."); return; }
+/* Clinician: available for calls. The switch on their Home opens one WebSocket
+   (no camera, no video) and closing it closes the socket. It starts off every
+   time the app opens: being reachable is something the clinician chooses, the
+   same way a call is something the patient chooses. A ring shows over any screen. */
+let waitWs = null, rings = new Map(), waitRetry = 0, callWith = null;
+function paintAvail(state){
+  const on = $("availSw").checked;
+  $("availCard").classList.toggle("on", on && state === "on");
+  $("availLine").textContent = !on ? "Off. Your patients see that you are not available, and nothing is connected."
+    : state === "on" ? "On. A call from one of your patients rings on this phone, on any screen."
+    : state === "lost" ? "Lost the connection to the clinic's server. Trying again…"
+    : "Connecting…";
+}
+function startWaiting(){
+  if(waitWs) return;
+  const a = authRead() || {};
+  paintAvail("connecting");
+  const ws = waitWs = new WebSocket(wsUrl("role=clinician&token=" + encodeURIComponent(a.token || "")));
+  ws.onopen = () => { waitRetry = 0; paintAvail("on"); };
+  ws.onmessage = ev => {
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if(m.k === "ready"){ rings = new Map((m.waiting || []).map(w => [w.room, w])); }
+    else if(m.k === "ring"){ rings.set(m.room, m); try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){} }
+    else if(m.k === "cancel"){ rings.delete(m.room); }
+    else if(m.k === "error"){ $("availSw").checked = false; paintAvail("off"); }
+    paintRing();
+  };
+  ws.onclose = () => {
+    if(waitWs !== ws) return;
+    waitWs = null; rings.clear(); paintRing();
+    if($("availSw").checked && waitRetry++ < 20){
+      paintAvail("lost");
+      setTimeout(() => { if($("availSw").checked) startWaiting(); }, 3000);
+    } else { $("availSw").checked = false; paintAvail("off"); }
+  };
+}
+function stopWaiting(){
+  const w = waitWs; waitWs = null; rings.clear(); waitRetry = 0;
+  if(w){ try{ w.close(); }catch(e){} }
+  paintRing(); paintAvail("off");
+}
+$("availSw").addEventListener("change", () => { if($("availSw").checked) startWaiting(); else stopWaiting(); });
+function paintRing(){
+  const last = [...rings.values()].pop();
+  $("dRing").hidden = !last;
+  if(!last) return;
+  $("dRing").dataset.room = last.room;
+  $("dRingName").textContent = last.name;
+  const busy = !!docWs;
+  $("dPick").disabled = busy; $("dRingBusy").hidden = !busy;
+}
+$("dPick").addEventListener("click", () => {
+  const room = $("dRing").dataset.room, w = rings.get(room);
+  if(!w || docWs) return;
+  rings.delete(room); paintRing();
+  stopReplay(); callWith = { code: w.code, name: w.name };
+  openCall();                                   // the clinician side of the call screen
+  barRole = "With " + w.name; $("pageTitle").textContent = barRole;
+  joinRoom(room);
+});
+$("dDecline").addEventListener("click", () => {
+  const room = $("dRing").dataset.room; if(!room) return;
+  if(waitWs && waitWs.readyState === 1) waitWs.send(JSON.stringify({ k:"decline", room }));
+  rings.delete(room); paintRing();
+});
+
+/* Clinician Home: their patients, newest activity first. */
+let clinicRows = [];
+async function renderClinic(){
+  const a = authRead() || {};
+  $("clinicCode").textContent = a.clinic || "—";
+  paintAvail(waitWs && waitWs.readyState === 1 ? "on" : waitWs ? "connecting" : "off");
+  try{
+    const r = await fetch(apiUrl("api/my-patients"), { cache:"no-store", headers: authHeaders() });
+    if(!r.ok) return;
+    clinicRows = await r.json();
+  }catch(e){ return; }
+  $("clinicList").innerHTML = clinicRows.length ? clinicRows.map(p => {
+    const l = p.last, c = changeCheck(p.measured || []);
+    const val = l ? (l.ok && l.arc != null ? `${Math.round(l.arc)}&deg;` : "no<br>angle") : "&mdash;";
+    return `<li class="pick${l && !l.ok ? " bad" : ""}" data-code="${esc(p.code)}">` +
+      `<span class="when">${l ? esc(fmtWhen(l.at)) : "&mdash;"}</span><span class="val">${val}</span>` +
+      `<span class="meta"><b>${esc(p.name)}</b> ${l ? "&middot; " + srcLabel(l) : ""}` +
+      `${c ? `<span class="chg${c.cleared ? " up" : ""}">${esc(c.short)}</span>` : l ? "" : "<br>Nothing saved yet."}` +
+      `${p.asked ? `<span class="asked">call asked</span>` : ""}</span></li>`;
+  }).join("") : `<li><span class="meta">No patients yet. A patient appears here once they type your clinic code.</span></li>`;
+}
+$("clinicList").addEventListener("click", ev => {
+  const li = ev.target.closest("li[data-code]"); if(!li) return;
+  const p = clinicRows.find(r => r.code === li.dataset.code);
+  openPatient(li.dataset.code, p ? p.name : li.dataset.code);
+});
+$("clinicLogout").addEventListener("click", () => $("logout").click());
+
+/* One patient: change since the take before, the run of takes, every record. */
+let ptNow = null;
+function openPatient(code, name){
+  ptNow = { code, name };
+  $("ptName").textContent = name; $("ptCode").textContent = "Patient code " + code;
+  const row = clinicRows.find(r => r.code === code);
+  paintAsked(row && row.asked);
+  showScreen("patient");
+  loadRecords(code);
+  // The list can be stale (a call since clears the request), so ask the server again.
+  fetch(apiUrl("api/my-patients"), { cache:"no-store", headers: authHeaders() })
+    .then(r => r.ok ? r.json() : null).then(rows => {
+      if(!rows || !ptNow || ptNow.code !== code) return;
+      clinicRows = rows; const r = rows.find(x => x.code === code); paintAsked(r && r.asked);
+    }).catch(() => {});
+}
+function paintAsked(at){
+  $("ptAskState").hidden = !at;
+  if(at) $("ptAskState").textContent = "Asked " + fmtWhen(at) + ". It shows on " + (ptNow ? ptNow.name : "the patient") +
+    "'s phone until they call or dismiss it.";
+  $("ptAsk").textContent = at ? "Ask again" : "Ask for a call";
+}
+$("ptAsk").addEventListener("click", async () => {
+  if(!ptNow) return;
+  try{
+    const r = await fetch(apiUrl("api/patients/" + ptNow.code + "/ask"), { method:"POST", headers: authHeaders() });
+    if(!r.ok) throw new Error("the server said " + r.status);
+    const j = await r.json(); paintAsked(j.asked);
+    const row = clinicRows.find(x => x.code === ptNow.code); if(row) row.asked = j.asked;
+  }catch(e){ $("ptAskState").hidden = false; $("ptAskState").textContent = "Could not send the request: " + e.message; }
+});
+$("backFromPatient").addEventListener("click", () => { stopReplay(); showScreen("home"); });
+
+/* Week by week: a small dot for every take, placed at its day, and a line through
+   each week's middle take. Shared by the patient's History and the clinician. */
+function drawTrend(rows, ids, week0){
+  ids = ids || { svg: "ptTrend", box: "ptTrendBox", note: "ptTrendNote" };
+  const svg = $(ids.svg), W7 = weeksOf(rows, week0);
+  const pts = W7.flatMap(w => w.takes);
+  $(ids.box).hidden = pts.length < 2;
+  if(pts.length < 2){ svg.innerHTML = ""; return; }
+  const W = svg.clientWidth || 340, H = 190, L = 34, R = 12, T = 12, B = 26;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const t0 = W7[0].start, t1 = addDays(W7[W7.length-1].start, 7), span = t1 - t0;
+  let lo = Math.min(...pts.map(p => p.arc)), hi = Math.max(...pts.map(p => p.arc));
+  if(hi - lo < 20){ const m = (hi + lo) / 2; lo = m - 10; hi = m + 10; }
+  lo = Math.floor(lo / 5) * 5; hi = Math.ceil(hi / 5) * 5;
+  const x = t => L + (W - L - R) * (t - t0) / span, y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const mid = w => w.start + 3.5 * DAY_MS;
+  const line = W7.map((w, i) => (i ? "L" : "M") + x(mid(w)).toFixed(1) + " " + y(w.median).toFixed(1)).join(" ");
+  svg.innerHTML =
+    `<line x1="${L}" y1="${y(lo)}" x2="${W-R}" y2="${y(lo)}" stroke="var(--line)"/>` +
+    `<line x1="${L}" y1="${y(hi)}" x2="${W-R}" y2="${y(hi)}" stroke="var(--line)" stroke-dasharray="3 4"/>` +
+    `<text x="${L-6}" y="${y(hi)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${hi}&deg;</text>` +
+    `<text x="${L-6}" y="${y(lo)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${lo}&deg;</text>` +
+    /* Past five weeks "week N" no longer fits under each point: the numbers stand alone and one "week" labels the row. */
+    (W7.length > 5 ? `<text x="${L-6}" y="${H-7}" text-anchor="end" font-size="11" fill="var(--mute)">week</text>` : "") +
+    W7.map(w => `<text x="${x(mid(w)).toFixed(1)}" y="${H-7}" text-anchor="middle" font-size="11" fill="var(--mute)">${W7.length > 5 ? "" : "week "}${w.n}</text>`).join("") +
+    pts.map(p => `<circle cx="${x(p.at).toFixed(1)}" cy="${y(p.arc).toFixed(1)}" r="3" fill="var(--mute)" opacity="0.6"/>`).join("") +
+    `<path d="${line}" fill="none" stroke="var(--fg)" stroke-width="2.5"/>` +
+    W7.map(w => `<circle cx="${x(mid(w)).toFixed(1)}" cy="${y(w.median).toFixed(1)}" r="5" fill="var(--fg)"/>`).join("");
+  const refused = rows.length - pts.length;
+  $(ids.note).textContent = "Small dots are single takes; the line joins each week's middle take." +
+    (refused ? ` ${refused} ${refused === 1 ? "take was" : "takes were"} refused and ${refused === 1 ? "is" : "are"} not drawn.` : "");
+}
+
+/* Clinician: join the call they answered. */
+function joinRoom(code){
   if(docWs) return;
   $("docErr").hidden = true; $("dErr").hidden = true;
-  const ws = docWs = new WebSocket(wsUrl("role=doctor&room=" + code));
+  const a = authRead() || {};
+  const ws = docWs = new WebSocket(wsUrl("role=doctor&room=" + code + "&token=" + encodeURIComponent(a.token || "")));
   ws.onmessage = async ev => {
     let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
     if(m.k === "error"){ showCallErr(m.why); }
-    else if(m.k === "joined"){ roomSay("dRoomState", "Joined. Waiting for the patient's video…"); }
+    else if(m.k === "joined"){ roomSay("dRoomState", "Joined. Waiting for the patient's video…");
+      if(m.code) callWith = { code: m.code, name: m.name };
+      callState("connected", "on"); onConnected(); noVideo("waiting"); }
     else if(m.k === "offer"){
       try{
         $("dOffer").value = m.code; $("dAccept").click();
@@ -2699,31 +3862,46 @@ $("dRoomJoin").addEventListener("click", () => {
       }catch(e){ showCallErr("Could not set up the call: " + e.message); }
     }
     else if(m.k === "f"){ onPatientFrame(m); }
-    else if(m.k === "left"){ callState("call ended", ""); roomSay("dRoomState", "The patient ended the call."); }
+    else if(m.k === "left"){ callState("call ended", ""); showCallErr("The patient ended the call."); endDocCall(); }
   };
   ws.onerror = () => showCallErr("Could not reach the clinic's server.");
-  ws.onclose = () => { if(docWs === ws) docWs = null; };
+  ws.onclose = () => { if(docWs === ws) docWs = null; paintRing(); };
+}
+/* After a call the clinician lands on that patient's page, where the call is now
+   one of the records (the server writes it a moment after the call closes). */
+function endDocCall(){
+  const w = callWith; callWith = null;
+  hangUp();
+  $("dLog").innerHTML = ""; $("dLogBox").hidden = true; $("dHang").hidden = true;
+  $("remPlaceholder").hidden = false; $("remVideo").srcObject = null; noVideo("");
+  paintRing();
+  if(isClinic() && w) setTimeout(() => openPatient(w.code, w.name), 1200);
+  else if(isClinic()) setTimeout(() => showScreen("home"), 1200);
+}
+$("dRoomJoin").addEventListener("click", () => {
+  const code = $("dRoomIn").value.replace(/\D/g, "");
+  if(code.length !== 6){ showCallErr("The call code is six digits."); return; }
+  joinRoom(code);
 });
 
 /* ---------- clinician: a patient's records ---------- */
 let recRows = [], recCodeNow = "", replayRaf = 0;
-$("roleR").addEventListener("click", () => {
-  $("rolePick").hidden = true; $("sideRec").hidden = false; $("callPill").hidden = true;
-  barRole = "Clinician — records";
-  $("pageTitle").textContent = barRole;
-});
-$("recLoad").addEventListener("click", async () => {
-  const code = $("recCode").value.trim().toUpperCase();
-  $("recErr").hidden = true;
-  if(!/^[A-Z0-9]{6}$/.test(code)){ $("recErr").hidden = false; $("recErr").textContent = "A patient code is six letters and numbers."; return; }
+async function loadRecords(code){
+  $("recErr").hidden = true; stopReplay(); $("recView").hidden = true;
+  $("recListBox").hidden = true; $("ptChangeBox").hidden = true; $("ptTrendBox").hidden = true;
   try{
-    const r = await fetch(apiUrl("api/patients/" + code + "/records"), { cache:"no-store" });
+    const r = await fetch(apiUrl("api/patients/" + code + "/records"), { cache:"no-store", headers: authHeaders() });
+    if(r.status === 401) throw new Error("your login has run out. Log out and log in again.");
+    if(r.status === 403) throw new Error("this patient is not linked to you.");
     if(!r.ok) throw new Error("the server said " + r.status);
     recRows = await r.json(); recCodeNow = code;
   }catch(e){ $("recErr").hidden = false; $("recErr").textContent = "Could not load records: " + e.message; return; }
-  stopReplay(); $("recView").hidden = true;
+  const c = changeCheck(recRows);
+  $("ptChangeBox").hidden = !c;
+  if(c){ $("ptLabel").textContent = c.label; $("ptFigure").innerHTML = c.figure; $("ptWhy").innerHTML = c.why; }
+  drawTrend(recRows);
   $("recListBox").hidden = false;
-  $("recListTitle").textContent = recRows.length ? `${recRows.length} records for ${code}` : `No records yet for ${code}`;
+  $("recListTitle").textContent = recRows.length ? `Every record (${recRows.length})` : "Nothing saved yet";
   $("recList").innerHTML = recRows.slice().reverse().map(h => {
     const val = h.ok ? `${Math.round(h.arc)}&deg;` : "no<br>angle";
     const meta = h.ok ? `${Math.round(h.p5)}&deg; to ${Math.round(h.p95)}&deg;.` : esc(h.fail || "Not measurable.");
@@ -2731,11 +3909,11 @@ $("recLoad").addEventListener("click", async () => {
       `<span class="val">${val}</span><span class="meta">${meta}` +
       `${h.warnSec ? ` Framing warnings for <b>${h.warnSec}s</b>.` : ""}<br>${srcLabel(h)}</span></li>`;
   }).join("");
-});
+}
 $("recList").addEventListener("click", async ev => {
   const li = ev.target.closest("li[data-id]"); if(!li) return;
   try{
-    const r = await fetch(apiUrl(`api/records/${li.dataset.id}?patient=${recCodeNow}`), { cache:"no-store" });
+    const r = await fetch(apiUrl(`api/records/${li.dataset.id}?patient=${recCodeNow}`), { cache:"no-store", headers: authHeaders() });
     if(!r.ok) throw new Error("the server said " + r.status);
     const rec = await r.json();
     $("recView").hidden = false;
@@ -2796,7 +3974,7 @@ function replay(fr){
 }
 
 $("docHang").addEventListener("click", () => { hangUp(); location.reload(); });
-$("dHang").addEventListener("click", () => { hangUp(); location.reload(); });
+$("dHang").addEventListener("click", () => endDocCall());
 
 /* ---- installed-app plumbing ----------------------------------------
    The worker is what makes this openable with no network: it keeps the shell,
@@ -2818,15 +3996,37 @@ if("serviceWorker" in navigator && window.isSecureContext){
   });
 }
 
-/* Home-screen shortcuts from the manifest land here. */
-{
-  const go = new URLSearchParams(location.search).get("go");
-  if(go === "call") showScreen("doctor");
-  else if(go === "history"){ renderHistory(); showScreen("history"); }
-  else if(go === "film") $("goFilm").click();
-  else renderHome();
-  checkServer();
-}
+/* Opening: the splash stays up while the app asks whether a server is there and
+   whether the stored login still holds, and for at least a moment so the mark is
+   seen rather than flashed. Then sign-up, or straight into the app. */
+(async function boot(){
+  const t0 = performance.now();
+  await checkServer();
+  let a = authRead();
+  if(a && a.token && serverOK){
+    try{
+      const r = await fetch(apiUrl("api/me"), { cache:"no-store", headers: authHeaders() });
+      if(r.status === 401){ authWrite(null); a = null; }
+      else if(r.ok){
+        const was = a.code;
+        a = { ...a, ...(await r.json()).user }; authWrite(a);
+        // The account's code changed on the server: this phone's History is someone else's.
+        if(a.code !== was){
+          try{ localStorage.removeItem(HIST_KEY); if(a.code) localStorage.setItem(PATIENT_KEY, a.code); }catch(e){}
+        }
+        // Every open, not only at sign-in: takes saved from another phone or kept by a
+        // call reach this one too. The merge goes by time, so nothing is added twice.
+        await pullHistory(a);
+      }
+    }catch(e){ /* offline: keep the stored login */ }
+  }
+  // A profile from a time with no server does not count once there is one.
+  if(a && a.local && serverOK) a = null;
+  await new Promise(r => setTimeout(r, Math.max(0, 1100 - (performance.now() - t0))));
+  if(a) enterApp(a); else showAuth();
+  $("splash").classList.add("gone");
+  setTimeout(() => { $("splash").hidden = true; }, 400);
+})();
 
 /* A call needs a secure context for the camera, exactly as filming does. Said on
    the two role cards, before the click, rather than as an error afterwards. */

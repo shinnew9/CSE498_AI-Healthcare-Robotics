@@ -3,22 +3,17 @@
 It answers two questions, with different evidence behind each, and the distinction matters when
 reporting.
 
-**Question 1, framing.** Deterministic checks on the keypoints: is every joint the angle needs
-inside the frame, are the limb segments anatomically plausible, is the estimator tracking two
+**Question 1, framing.** Deterministic checks on the keypoints: is every joint the angle needs inside the frame, are the limb segments anatomically plausible, is the estimator tracking two
 distinct legs, is the confidence above floor. These caught every failure in the 2026-11-15 pilot.
 
-They cannot be evaluated on UI-PRMD or IntelliRehabDS, because both are synthetic projections of
-3D skeletons with the camera aimed perfectly — a joint never leaves the frame, so the checks never
-fire. They *can* be evaluated on REHAB24-6, which is real video from two real cameras with an
-OptiTrack reference (src/24_rehab_measure.py), and that is where their evidence beyond the four
+They cannot be evaluated on UI-PRMD or IntelliRehabDS, because both are synthetic projections of 3D skeletons with the camera aimed perfectly — a joint never leaves the frame, so the checks never
+fire. They *can* be evaluated on REHAB24-6, which is real video from two real cameras with an OptiTrack reference (src/24_rehab_measure.py), and that is where their evidence beyond the four
 pilot clips comes from.
 
-**Question 2, viewpoint.** A learned estimate of the error this view will produce, plus the
-camera's offset from side-on so the refusal can carry an instruction. Evaluated subject-disjoint
+**Question 2, viewpoint.** A learned estimate of the error this view will produce, plus the camera's offset from side-on so the refusal can carry an instruction. Evaluated subject-disjoint
 on UI-PRMD.
 
-A clip passes only if both pass. The two are not interchangeable: on REHAB24-6 the framing checks
-accept frontal views that are tens of degrees wrong, because nothing is off-frame or merged in
+A clip passes only if both pass. The two are not interchangeable: on REHAB24-6 the framing checks accept frontal views that are tens of degrees wrong, because nothing is off-frame or merged in
 them — they are simply the wrong angle, which is question 2's job.
 """
 import numpy as np
@@ -26,8 +21,7 @@ import numpy as np
 MARGIN      = 20     # px from the frame border; nearer than this is a clamp, not a measurement
 MIN_KP      = 2.0    # Keypoint R-CNN scores are logits; a tracked joint sits near 10
 MIN_KP_PROB = 0.5    # YOLOv8-Pose returns 0-1 probabilities; a tracked joint sits near 0.98.
-                     # Passing MIN_KP against those would mark every frame unreliable and the
-                     # gate would refuse all 736 clips, so the caller states the scale.
+                     # Passing MIN_KP against those would mark every frame unreliable and the gate would refuse all 736 clips, so the caller states the scale.
 SEG_RATIO   = (0.55, 1.75)
 SEG_MIN     = 0.55
 MERGE_FRAC  = 0.25

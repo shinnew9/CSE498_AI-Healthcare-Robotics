@@ -20,10 +20,14 @@ screen says what the app is for instead of opening on a sub-step.
 
 | screen | what it is |
 |---|---|
+| **Opening** | the teleROM mark (a person on a chair straightening the knee, `src/40_logo.py`) while the app checks for a server and a stored login |
+| **Sign up / Log in** | before the app, with no tab bar. With the server: *Patient* or *Clinician*, a name and a password (at least 6 characters). Without one: a role and a name, kept on this phone |
 | **Home** | the two ways in, *Measure my knee* (on your own) and *Clinician call* (F3), and a *History* card (F4) with the latest entry. No feature numbers on screen; they are the deck's labels |
 | **Self-measure** | the one question left: camera, a file you filmed, or the example clip |
-| **Clinician call (F3)** | patient side or clinician side. When the patient ends the call, the call's range is saved to History on the patient's phone |
-| **History (F4)** | every take and every call kept on this device, each marked *On your own* or *With clinician*, and whether the change between two of them clears their own spread |
+| **Clinician call (F3)** | opens on the account's own side; there is no role to pick. A patient sees *Your clinician* (linked once by a clinic code) and, after turning on the camera, *Call Dr ...*. For a clinician it is only the call itself, reached by answering. When the patient ends the call, the call's range is saved to History |
+| **Your patients** (clinician) | a clinician account's Home, in place of the patient's: an *Available for calls* switch, every linked patient with their latest angle and the F4 line (changed by more than the spread, or not), and the clinic code to give out. No *History* tab: a clinician has none of their own |
+| **Patient** (clinician) | one patient: *Ask for a call*, the change since the take before (the same F4 check as the patient's History), the measured takes over time, and every record, each replayable from its joint positions |
+| **History (F4)** | every take and every call kept on this device, each marked *On your own* or *With clinician*, grouped into weeks, each week summed up by its middle take, a week-by-week chart with a *Last 4 weeks / Last 8 weeks / All* choice, one card per week (newest on top, tap to open its takes, refused ones included), and whether the change from one week to the next is more than the takes vary. Week 1 starts on the day of the first take. `?example=history` fills it with eight labelled made-up weeks |
 | **Guide** | the warnings, what this is and is not, how to film it |
 
 **History is the one that was missing.** The result screen ends by telling you to treat the angle
@@ -33,14 +37,52 @@ ones, because a history that drops them flatters the app, and the pattern in the
 useful half for a clinician. It is `localStorage`, so it is this browser on this device and
 nowhere else -- not the clinician's screen, not a server.
 
-The change it reports is judged against the disagreement *between repetitions inside the two
-takes*, which is the only uncertainty this app has measured. It is not a validated error bar, and
-the wording never claims it is: a change that clears it is "not simply the spread", never "a real
-improvement".
+The change it reports compares two weeks, each summed up by its middle take (the median), and is
+judged against how much the takes *within a week* vary: the change must be larger than
+2·sqrt(s1²/n1 + s2²/n2), so more takes a week make smaller changes visible. A week with one take
+falls back on that take's spread between repetitions. This is the app's own variation, not a
+validated error bar, and the wording never claims it is: a change that clears it is "not simply
+the variation", never "a real improvement". `?example=history` shows History filled with four
+labelled, made-up weeks, for screenshots; nothing is saved or sent.
 
 A result never asserts a check it did not reach. When a take is refused early -- too short, or
 nobody in shot -- the checks that were never tested say *not checked* rather than passing or
 failing from an unset field.
+
+## Accounts
+
+Since 2026-12-05 the server has accounts. Signing up takes a name, an email address and a
+password; the server mails a six-digit code, and the account is made only when the code is typed
+back (ten minutes, five tries, a new code at most once a minute). After that you log in with the
+name or the email and the password. Mail settings are in `server/mail.env`, which stays private;
+with none, the code is printed on the server's console instead. `mail.lehigh.edu` takes codes for
+@lehigh.edu addresses without a login; other domains need a mail account set there.
+
+A **patient** account owns one patient code, and the
+takes and calls filed under it. A new account always gets a fresh code and an empty History:
+what the phone measured before signing up stays with the phone's old code, and logging in
+replaces the phone's History with the account's own records. A **clinician** account can read any patient's
+records of the patients linked to them; a patient can read and add to their own only. The password is stored as
+a salted scrypt hash, and each login is a random token the app sends as
+`Authorization: Bearer ...`. Logging out removes this phone's copy of History; logging in again,
+on any phone, fills it back from the server.
+
+**Calls.** Opening the app connects nothing. Each clinician account has a *clinic code*; a
+patient types it once, on the call screen, and is linked to that clinician. A clinician who turns
+on *Available for calls* holds one WebSocket to the server, no camera, no video; the switch starts
+off each time the app opens, and a ring appears over whatever screen is open. When the patient
+turns on the camera, checks the framing, and presses *Call*, the server opens a room and rings
+only the linked clinician, who answers or declines (the patient can also cancel). Only after
+*Answer* do the two phones set up the video between themselves; the server then carries the
+joint positions and verdicts and keeps the call as a record. If the clinician is not available,
+the call keeps ringing until they are, or until the patient cancels. A clinician cannot start a
+call, only *Ask for a call*: the request shows on the patient's Home and call screen until the
+patient calls or dismisses it. After a call the clinician lands on that patient's page, with the
+call among the records. Nobody types a call code
+any more, and a call cannot be opened without a patient account.
+
+Prototype limits: no password reset, no limit on login attempts (only on code tries), and the server is meant to
+run on the lab machine, not on the open internet.
 
 ## Run it
 
@@ -81,9 +123,17 @@ there if they are present and from the CDN if they are not, so a checkout with `
 works with the cable pulled out. Nothing is uploaded in either case — the video never
 leaves the device.
 
-`sample/clip.mp4` is optional. When it is there the page offers **Use the example clip**;
-when it is not, that button never appears. It is gitignored, because it is footage of a
-person and a public repo publishes it permanently.
+`sample/left_knee.mp4` and `sample/right_knee.mp4` are optional. Each is a pilot take
+(FrameOut_LeftVertical, FrameOut_RightVertical) cut to its first five bends, from the
+original recordings. The head is outside the picture in these takes; the face-masked copies
+put their box where the head was guessed to be, which covers the shoulders, and the tracker
+then refuses both. When a file is there the page offers **Example: left knee** or
+**Example: right knee**; when it is not, that button never appears. The folder is left out
+of the public copy, because it is footage of a person and a public repo publishes it
+permanently.
+
+A video you pick is read frame by frame, 15 frames to each second of video, and can be
+paused. Only the first five bends are measured; the result says so when there were more.
 
 ## What it checks
 

@@ -459,9 +459,7 @@ def fig_pilot_viewpoint_real():
     """The viewpoint effect measured on two real phones filming the same reps,
     rather than on a virtual camera."""
     G = PILOT / "ground_truth"
-    # The clock offset between the two phones is not a constant we chose: it is
-    # the cross-correlation peak that src/11_pilot_ground_truth.py found, read
-    # back from its own output so the figure cannot drift away from it.
+    # The clock offset between the two phones is not a constant we chose: it is the cross-correlation peak that src/11_pilot_ground_truth.py found, read back from its own output so the figure cannot drift away from it.
     PAIRS = [("RightVertical", "RightHorizontal", "Right leg", 5.10),
              ("LeftVertical", "LeftHorizontal", "Left leg", -6.00)]
     pv = RESULTS / "pilot_paired_views.csv"

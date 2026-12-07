@@ -19,27 +19,18 @@ code is in [`app/`](app/), and [`app/README.md`](app/README.md) explains every c
 
 ## What the project found
 
-1. **The camera angle matters more than people expect.** Real 3D recordings of people doing
-   rehabilitation exercises were viewed again from eighteen directions around them, and the
-   knee angle was measured each time. Turning the camera by less than you would turn a chair
-   is already enough to push many measurements outside what a clinician would accept.
-   [`docs/SIMULATED-CAMERA.md`](docs/SIMULATED-CAMERA.md) explains how this was done. It uses
-   real measured joints only, with no virtual scene and no rendered images.
-2. **Real video fails in ways that study cannot show.** On self-filmed phone video the ankle
-   leaves the picture, the two legs get mixed up when they overlap, and with the upper body cut
-   off the tracker puts the hip on the thigh. Each of these gives a wrong angle that still looks
-   believable, so the viewing-angle study is a best case.
-3. **The pose model's own confidence score does not say when it is wrong.** It gave low scores
-   to correct joints and high scores to misplaced ones. So the app judges a recording by its
-   geometry: whether the joints stayed in the picture, whether the leg has the shape of a leg,
-   whether the upper body is in shot, and whether the knee actually moved.
+1. **The camera angle matters more than people expect.** Real 3D recordings of people doing rehabilitation exercises were viewed again from eighteen directions around them, and the
+   knee angle was measured each time. Turning the camera by less than you would turn a chair is already enough to push many measurements outside what a clinician would accept.
+   [`docs/SIMULATED-CAMERA.md`](docs/SIMULATED-CAMERA.md) explains how this was done. It uses real measured joints only, with no virtual scene and no rendered images.
+2. **Real video fails in ways that study cannot show.** On self-filmed phone video the ankle leaves the picture, the two legs get mixed up when they overlap, and with the upper body cut
+   off the tracker puts the hip on the thigh. Each of these gives a wrong angle that still looks believable, so the viewing-angle study is a best case.
+3. **The pose model's own confidence score does not say when it is wrong.** It gave low scores to correct joints and high scores to misplaced ones. So the app judges a recording by its
+   geometry: whether the joints stayed in the picture, whether the leg has the shape of a leg, whether the upper body is in shot, and whether the knee actually moved.
 
-Not yet done: no measurement has been compared with a clinician's protractor, and the
-self-filmed pilot is one person in one room. The app reports when repetitions agree with each
+Not yet done: no measurement has been compared with a clinician's protractor, and the self-filmed pilot is one person in one room. The app reports when repetitions agree with each
 other, never that its angle is the true angle.
 
 ## What is in here
-
 | | |
 |---|---|
 | [`app/`](app/) | the app: one web page, with the pose model in `app/vendor/` |
@@ -63,7 +54,6 @@ The scripts in `src/`, roughly:
 | 37–39 | making the public copy of this folder in the class repository, and covering the face in the pilot videos |
 
 ## What is not in here
-
 | | why | where to get it |
 |---|---|---|
 | the original pilot videos | they show the author's face | only the masked copies above are shared |
