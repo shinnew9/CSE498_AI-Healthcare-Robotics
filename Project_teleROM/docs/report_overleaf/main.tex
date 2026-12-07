@@ -41,10 +41,8 @@ films the knee at home; the app measures how far it bends, and tells both the pa
 and the clinician whether that angle can be trusted, so that the clinician can decide
 on the next step of care.
 
-\paragraph{Why measure at home.} After knee surgery, recovery is judged by how far the knee can bend. Usually, the
-patient has to visit a hospital, where a clinician measures it. But a patient who can
-barely bend the knee feels pain with every step, so even the trip to the hospital is
-hard, and some patients live far from one. teleROM lets the patient film the knee at
+\paragraph{Why measure at home.} After knee surgery, recovery is judged by how far the knee can bend. Usually, the patient has to visit a hospital, where a clinician measures it. But a patient who can
+barely bend the knee feels pain with every step, so even the trip to the hospital is hard, and some patients live far from one. teleROM lets the patient film the knee at 
 home instead, and call the clinician from home to be assessed remotely.
 
 \paragraph{Why precision matters.} A reading taken at home, with no clinician in the room, has to be as precise as one
@@ -131,7 +129,7 @@ changed the app:
   \item \emph{Lab videos next.} REHAB24-6 gave an answer key (motion capture), so the
   angle could be scored. It showed that from the front the angle is far off but looks
   normal, and that the first checks let front views through. A 7th check was added.
-  \item \emph{Feedback last.} A roommate pointed out that only one knee matters after
+  \item \emph{Feedback last.} My roommate, Ankit, pointed out that only one knee matters after
   surgery. The patient now names the knee first, and the app follows only that leg.
 \end{enumerate}
 
@@ -375,8 +373,25 @@ check is not proven yet: its cut-off was set on the same lab clips it was tested
 On my home videos it let every well-framed side view through, but told one close-up,
 hip cut off, to turn sideways.
 
+\paragraph{Extra check: the phone tilted up or down.}\label{sec:tilt} A friend asked
+how the app handles a phone that is not held straight (Section~\ref{sec:feedback}).
+A phone can be off in three ways. Turned within its own screen, the whole picture
+turns, so the knee angle does not change. Turned around the person, so that it no
+longer sees the leg from the side, it gives the large errors of E2; no sensor can tell
+which way the person faces, so only the filming guide and the 7th check deal with it.
+Tilted up or down, it can be measured: the phone's own sensor reads the tilt against
+gravity. To test this, I used UI-PRMD, a second public dataset with 3D joints from a
+Kinect depth camera. A virtual phone was placed beside the person, close to side-on,
+and tilted up to $30\dg$ up or down; the angle in the flat picture was compared with
+the 3D angle (Eq.~\ref{eq:err}). Up to about $20\dg$ either way, the tilt barely
+changed the error, and it stayed within the $5\dg$ bar. Tilted $30\dg$ down, the
+error grew past it. Undoing the tilt with the angle the sensor would report brought
+every tilt back to the level phone, and a sensor $2\dg$ off changed little. Not
+tested yet: a phone that is also set higher or lower, and real sensor readings. The
+app does not read the sensor yet.
+
 % ---------------------------------------------------------------------------
-\section{Feedback}
+\section{Feedback}\label{sec:feedback}
 
 Each row is one person's feedback on the app, in their own words where possible, and
 what it changed.
@@ -387,27 +402,60 @@ what it changed.
 \toprule
 \textbf{\#} & \textbf{Who, when} & \textbf{What they said} & \textbf{What it changed}\\
 \midrule
-1 & Roommate, 2026-12-07 &
-  The idea is good, but the system needs improvement. An error range of $5\dg$ to
-  $15\dg$ is too large to be useful. The angle on self-filmed home videos has no
-  ground truth, so nobody can tell it is right without a goniometer. On some videos
-  the app cannot even find the hip, knee and ankle. After knee surgery only one knee
-  matters, so the app must follow that leg, especially when the legs overlap. &
-  MediaPipe, the app's own model, was tested on the lab videos against motion capture
-  for the first time. Every home video was checked for frames where the hip, knee or
-  ankle is missed. The patient now names the knee first; the app measures only that
-  leg, asks the patient to sit with it nearer the phone, and warns if the other leg
-  moved more.\\
+1 & Ankit, roommate, 2026-12-07 &
+  The idea is good, but the system needs improvement. How exactly does the app measure
+  its error? An error of $5\dg$ to $15\dg$ is too large to be useful; think about how to
+  make it smaller. The angle on self-filmed home videos has no ground truth, so nobody
+  can tell it is right without a goniometer. On some videos the app cannot even find
+  the hip, knee and ankle. After knee surgery only one knee matters, so the app must
+  follow that leg, especially when the legs overlap. &
+  The report now says exactly how the error is measured (Eq.~\ref{eq:err}) and why
+  $5\dg$ is the bar. MediaPipe, the app's own model, was tested on the lab videos against
+  motion capture for the first time. To make the error smaller, the patient now names
+  the knee first; the app measures only that leg, asks the patient to sit with it nearer
+  the phone, and warns if the other leg moved more. Since then, a 7th check refuses the front
+  view, so most angles the app gives are now within $5\dg$ (E3). Every home video was
+  checked for frames where the hip, knee or ankle is missed.\\
 \addlinespace
-2 & [Name, date] & [What they said] & [What it changed]\\
+2 & Chaeyoung, friend, 2026-12-07 &
+  Whether someone holds the phone or the patient films alone, the phone can end up
+  tilted; how does the app correct for that? On Home, a first-time user should be told
+  more clearly what to do. A patient with a painful knee cannot keep getting up to check
+  the camera, so the app should speak its guidance and start recording after a
+  countdown. When a video is refused, the app should not say the measurement failed, or
+  the patient may think they did the exercise wrong; it should say what to fix. &
+  The tilt had been tested the day before (Section~\ref{sec:tilt}): a tilt up or down
+  barely matters unless it is large, and the phone's own sensor can undo it; a phone
+  that does not see the leg from the side is refused. A refused video already gets no
+  number, and the app names the cause and the fix, for example that the ankle is out
+  of the picture, so the video must be filmed again. Spoken guidance, a countdown, a
+  first-use guide on Home and reading the tilt sensor are not in the app yet; they are
+  next steps (Section~\ref{sec:limits}).\\
 \addlinespace
-3 & [Name, date] & [What they said] & [What it changed]\\
+3 & Sanghyun, friend, developer and coding teacher, 2026-12-07 &
+  Most projects show how often the AI is right; this one decides when the AI should not
+  trust its own answer, which matters a lot in medical AI. But passing every check does
+  not make an angle accurate: in the project's own notes, the same video at a lower
+  resolution gave a much smaller range and still passed. So keep three things apart:
+  the video passes the checks, repeated takes agree, and the angle matches the true
+  angle; do not claim the last without a goniometer. The call is more than a video
+  call: also show the clinician the repetition count, each repetition's most and least
+  bent angle, when a video was refused and whether the joints are tracked, and keep a
+  record of the session. History may be what people open most: let them compare takes
+  made alone with takes made in a call, and keep the left and right knee apart. &
+  The app already keeps the first two apart and does not claim the third: Measurable
+  means the checks passed, the spread says whether the repetitions agree, and nothing is
+  called accurate without a goniometer. The call screen already shows the angle now, the
+  range so far, whether to trust it and why, and the framing warnings, and the take is
+  saved to History after the call. The rest is not in the app yet; the resolution test,
+  the repetition counts in a call and the History filters are next steps
+  (Section~\ref{sec:limits}).\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 % ---------------------------------------------------------------------------
-\section{Limitations and next steps}
+\section{Limitations and next steps}\label{sec:limits}
 
 The angle is right from the side, and the app refuses the front view; nothing yet
 checks the app's angle against a goniometer.
@@ -417,15 +465,23 @@ checks the app's angle against a goniometer.
   with one another, not that the angle is the true angle. Next, for all four features:
   check the app's angle against a goniometer.
   \item \textbf{F1.} E1 used only my home video, which has no answer key. Next: the
-  same test on the lab videos, against motion capture.
+  same test on the lab videos, against motion capture. A phone tilted up or down is
+  not corrected yet. Next: read the phone's tilt sensor and undo the tilt. The guide is
+  only shown on screen. Next: speak it aloud and start recording after a countdown, so
+  a patient does not have to get up to look at the phone, and show a first-time user
+  where to start on Home.
   \item \textbf{F2.} The 7th check was set on the same lab clips it was tested on.
   Next: test it on videos it was not set on. Close-ups with the upper body cut off are
-  refused, because the hip would be a guess.
+  refused, because the hip would be a guess. The same video at a lower resolution gave a
+  much smaller range and still passed every check. Next: test resolution on the lab
+  videos, and refuse video that is too small.
   \item \textbf{F3.} The call works between two browsers, with a recorded video as the
-  camera. Next: a clinician and a patient on two real phones.
+  camera. Next: a clinician and a patient on two real phones, and show the clinician
+  the repetition count and each repetition's most and least bent angle during the call.
   \item \textbf{F4.} How much a week's change has to be before it counts as real is
   not measured yet. Next: film one person doing the same exercise many times in a day,
-  and see how much the angle moves when the knee has not changed.
+  and see how much the angle moves when the knee has not changed. Also: compare takes
+  made alone with takes made in a call, and keep the left and right knee apart.
 \end{itemize}
 
 \end{document}
